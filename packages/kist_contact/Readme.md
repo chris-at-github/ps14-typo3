@@ -17,6 +17,10 @@ und PLZ, vCard-Download und CSV-Import der PLZ-Zuordnung.
 
 - Liegt versioniert im KIST-Hauptrepo (`packages/kist_contact`),
   Path-Install über `composer.json` (`kist/contact`).
+- Site Set `kist/contact`, eingetragen in `site/settings` vor
+  `foundation/settings`. Settings: `kistContact.storagePid`,
+  `kistContact.searchRequestPage`, `kistContact.searchRequestPageType`,
+  `kistContact.vcardPageType`, `kistContact.mapFilepath`.
 - Datenübernahme aus v12: Pre-/Post-SQL in `config/migration/sql/`,
   Upgrade-Wizards `kistContact_pluginMigration` und
   `kistContact_recordTypeMigration`.

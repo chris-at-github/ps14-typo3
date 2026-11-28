@@ -2849,16 +2849,16 @@
         },
         {
             "name": "ps14/ps14_foundation",
-            "version": "14.0.1",
+            "version": "14.1.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:chris-at-github/ps14-foundation.git",
-                "reference": "8c7d2b71484a572171f40e75e331c65a62835d32"
+                "reference": "299b8d54ccb4f61cf42069b040a739584d616360"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/chris-at-github/ps14-foundation/zipball/8c7d2b71484a572171f40e75e331c65a62835d32",
-                "reference": "8c7d2b71484a572171f40e75e331c65a62835d32",
+                "url": "https://api.github.com/repos/chris-at-github/ps14-foundation/zipball/299b8d54ccb4f61cf42069b040a739584d616360",
+                "reference": "299b8d54ccb4f61cf42069b040a739584d616360",
                 "shasum": ""
             },
             "require": {
@@ -2898,10 +2898,10 @@
                 "extension"
             ],
             "support": {
-                "source": "https://github.com/chris-at-github/ps14-foundation/tree/14.0.1",
+                "source": "https://github.com/chris-at-github/ps14-foundation/tree/14.1.0",
                 "issues": "https://github.com/chris-at-github/ps14-foundation/issues"
             },
-            "time": "2026-11-24T05:51:54+00:00"
+            "time": "2026-11-28T12:57:22+00:00"
         },
         {
             "name": "ps14/ps14_menu",
@@ -11168,7 +11168,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/ps14_migration",
-                "reference": "05dd7e10ba43cc1371ef5f64c6dc46baf12bc790"
+                "reference": "21f87d3766f76c8dbca9c5e0468de2cb98fe118d"
             },
             "require": {
                 "php": "^8.4",

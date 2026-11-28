@@ -20,3 +20,9 @@ pages.individualProduct: 183
 address.provider: 14
 news.pages.detail: 248
 news.preview.page: 248
+news.sitemap.detail: 248
+news.sitemap.startingpoint: 246
+news.sitemap.additionalWhere: 'tx_kistnews_no_detail = 0'
+kistContact.storagePid: 115
+kistContact.searchRequestPage: 118
+kistContact.mapFilepath: /fileadmin/Bilder/04_Unternehmen/contact/world-map.svg

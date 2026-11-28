@@ -5,13 +5,13 @@ plugin.tx_kistcontact {
     layoutRootPaths.50 = EXT:kist_contact/Resources/Private/Layouts/
   }
 
-  persistence.storagePid = {$plugin.tx_kistcontact.persistence.storagePid}
+  persistence.storagePid = {$kistContact.storagePid}
 
   settings {
-    searchRequestPageUid = {$plugin.tx_kistcontact.settings.searchRequestPageUid}
-    searchRequestPageType = {$plugin.tx_kistcontact.settings.searchRequestPageType}
-    vcardPageType = {$plugin.tx_kistcontact.settings.vcardPageType}
-    listingMapFilepath = {$plugin.tx_kistcontact.settings.listingMapFilepath}
+    searchRequestPageUid = {$kistContact.searchRequestPage}
+    searchRequestPageType = {$kistContact.searchRequestPageType}
+    vcardPageType = {$kistContact.vcardPageType}
+    listingMapFilepath = {$kistContact.mapFilepath}
   }
 }
 
@@ -31,7 +31,7 @@ tt_content.kistcontact_search {
 }
 
 // AJAX search (page with the search plugin, page type of ps14_foundation): only the plugin output
-[request && request.getPageArguments()?.getPageType() == {$plugin.tx_kistcontact.settings.searchRequestPageType}]
+[request && request.getPageArguments()?.getPageType() == {$kistContact.searchRequestPageType}]
   tt_content.kistcontact_search >
   tt_content.kistcontact_search = EXTBASEPLUGIN
   tt_content.kistcontact_search {
@@ -43,7 +43,7 @@ tt_content.kistcontact_search {
 // vCard download
 kistContactVcard = PAGE
 kistContactVcard {
-  typeNum = {$plugin.tx_kistcontact.settings.vcardPageType}
+  typeNum = {$kistContact.vcardPageType}
 
   config {
     disableAllHeaderCode = 1

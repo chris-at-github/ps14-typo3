@@ -1,0 +1,4 @@
+name: kist/news
+label: 'KIST News'
+dependencies:
+  - georgringer/news

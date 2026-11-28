@@ -59,14 +59,6 @@ routeEnhancers:
         routeFieldName: path_segment
 routes:
   -
-    route: /de/sitemap.xml
-    type: uri
-    source: 't3://page?type=1533906435'
-  -
-    route: /en/sitemap.xml
-    type: uri
-    source: 't3://page?type=1533906435'
-  -
     route: robots.txt
     type: staticText
     content: |
@@ -78,5 +70,3 @@ routes:
       Sitemap: https://www.kist-escherich.com/en/sitemap.xml
 dependencies:
   - site/settings
-  - ps14/address
-  - georgringer/news

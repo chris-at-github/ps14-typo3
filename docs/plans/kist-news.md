@@ -174,7 +174,6 @@ Step2-Dateien, Optimierungen R2/R5 abhaken, Plan, Merge.
 
 ### Offene Punkte (Entscheidung Nutzer)
 
-- **`sys_template` mit `clear = 3`** (wie in der Vorlage): löscht das TypoScript aller Site Sets. Entschieden 2026-11-27: KIST bleibt so (`@import` des news-Setups); die Vorlage stellt auf Site Sets um (Plan `site-sets-typoscript.md` auf `main`, Branch `feature/site-sets-typoscript`), danach `@import` hier entfernen.
-- **Set `georgringer/news-sitemap`** nicht genutzt: es lädt `typo3/seo-sitemap`, dessen `PageTypeSuffix` (`sitemap.xml`) mit der statischen Route `/de/sitemap.xml` (Typ `uri`) eine Endlosschleife bildet (alle PHP-Worker belegt). Langfristig: statische Routen durch das Set ersetzen?
+- **`sys_template` / Site Sets:** erledigt 2026-11-28 mit dem Umbau der Vorlage auf Site Sets (Branch `feature/site-sets`): `@import` des news-Setups entfernt, Sets `georgringer/news`, `georgringer/news-sitemap`, `kist/news` in `site/settings`; Breadcrumb in `ps14_site` (`News.setup.typoscript`), weil `navigation.breadcrumb` aus `ps14_foundation` kommt.
 - Backend (News/Event anlegen, Vorgaben 246/249, LinkHandler, Hook `datetime`): MCP-Key nach dem Pull neu erzeugen.
 

@@ -1,7 +1,0 @@
-@import 'EXT:kist_contact/Configuration/TypoScript/constants.typoscript'
-
-plugin.tx_kistcontact {
-  persistence.storagePid = 115
-  settings.searchRequestPageUid = 118
-  settings.listingMapFilepath = /fileadmin/Bilder/04_Unternehmen/contact/world-map.svg
-}

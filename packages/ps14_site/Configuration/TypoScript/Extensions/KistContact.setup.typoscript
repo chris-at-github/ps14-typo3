@@ -1,7 +1,5 @@
-@import 'EXT:kist_contact/Configuration/TypoScript/setup.typoscript'
-
-// ---------------------------------------------------------------------------------------------------------------------
-// Ansprechpartner: Bausteine Header (ps14_foundation) und Components/Person, Components/Address (ps14_site)
+// Ansprechpartner (Set kist/contact, Einstellungen in config/sites/ps14/settings.yaml):
+// Bausteine Header (ps14_foundation) und Components/Person, Components/Address (ps14_site)
 plugin.tx_kistcontact.view.partialRootPaths {
   100 = EXT:ps14_foundation/Resources/Private/Partials/
   110 = EXT:ps14_site/Resources/Private/Partials/

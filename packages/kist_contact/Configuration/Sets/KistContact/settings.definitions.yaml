@@ -1,0 +1,30 @@
+categories:
+  kistContact:
+    label: 'KIST Contact'
+
+settings:
+  kistContact.storagePid:
+    type: int
+    default: 0
+    label: 'Storage folder of the contact persons'
+    category: kistContact
+  kistContact.searchRequestPage:
+    type: int
+    default: 0
+    label: 'Page with the search plugin that answers the AJAX request'
+    category: kistContact
+  kistContact.searchRequestPageType:
+    type: int
+    default: 1548191072
+    label: 'Page type of the AJAX search (only the plugin is rendered)'
+    category: kistContact
+  kistContact.vcardPageType:
+    type: int
+    default: 1610142287
+    label: 'Page type of the vCard download'
+    category: kistContact
+  kistContact.mapFilepath:
+    type: string
+    default: ''
+    label: 'Path to the SVG file of the world map'
+    category: kistContact

@@ -1,4 +1,12 @@
 name: site/settings
 label: 'Site Settings (KIST + ESCHERICH)'
+# Load order: extensions > ps14_foundation > ps14_site (later sets override earlier ones).
+# Add the sets of the extensions of the project in front of foundation/settings
+# (ps14/address depends on foundation/settings itself, so it comes after the extensions).
 dependencies:
+  - georgringer/news
+  - georgringer/news-sitemap
+  - kist/news
+  - kist/contact
+  - ps14/address
   - foundation/settings
