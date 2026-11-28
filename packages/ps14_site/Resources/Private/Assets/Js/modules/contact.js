@@ -51,9 +51,12 @@
       let country = node.querySelector('.contact-search--countries');
       let zipRegex = '';
 
-      if(xna.data.countries) {
+      // Laender mit PLZ-Pruefung (JSON aus dem Template, Schluessel = uid)
+      let countryData = JSON.parse(form.dataset.countries || '{}');
+
+      if(countryData) {
         // Laender nach dem sorting (aus PHP) sortieren
-        let countries = Object.values(xna.data.countries);
+        let countries = Object.values(countryData);
 
         if(countries.length !== 0) {
           countries.sort(function(a, b) {
@@ -96,15 +99,15 @@
           // Button sperren
           target.button.disabled = true;
 
-        } else if(typeof(xna.data.countries[value]) !== 'undefined') {
+        } else if(typeof(countryData[value]) !== 'undefined') {
 
           // es wurde ein Eintrag ausgewaehlt zu dem es nur eine Konfiguration gibt -> also keine PLZ-Eingabe noetig
           // 1. Zip Feld freischalten
           // 2. Ober-Variable zipRegex beschreiben
-          if(xna.data.countries[value].zipRegex !== '') {
+          if(countryData[value].zipRegex !== '') {
             target.zip.disabled = false;
             target.zip.focus();
-            zipRegex = xna.data.countries[value].zipRegex;
+            zipRegex = countryData[value].zipRegex;
 
             // Button freigeben
             target.button.disabled = false;
@@ -148,7 +151,10 @@
           }
         }
       });
+    });
 
+    // Weltkarte: aktiver Kontinent folgt dem Tab und umgekehrt
+    document.querySelectorAll('.ce-contact-frontend').forEach(function() {
       // Abfrage aktiver Tab
       // @see: https://getbootstrap.com/docs/5.0/components/navs-tabs/
       document.querySelectorAll('#tab--continents button[data-bs-toggle="tab"]').forEach(function(node) {

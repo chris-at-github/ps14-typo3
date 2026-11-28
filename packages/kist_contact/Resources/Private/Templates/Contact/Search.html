@@ -1,0 +1,36 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{contacts -> f:count()}">
+        <f:then>
+            <f:for each="{contacts}" as="contact">
+                <f:render section="Item" arguments="{contact: contact, settings: settings}" />
+            </f:for>
+        </f:then>
+        <f:else>
+            <div class="contact-search--result-error"><f:translate key="contact.no-result" domain="kist_contact.messages" /></div>
+        </f:else>
+    </f:if>
+</f:section>
+
+<f:section name="Item">
+    <div class="address contact-item">
+        <div class="address--name">
+            <f:render partial="Components/Person" section="Fullname" arguments="{person: contact}" />
+        </div>
+
+        <f:if condition="{contact.company}">
+            <div class="address--item address--company">{contact.company}</div>
+        </f:if>
+
+        <f:render partial="Components/Address" section="Phone" arguments="{address: contact}" />
+        <f:render partial="Components/Address" section="Mail" arguments="{address: contact}" />
+
+        <div class="contact-item--vcard">
+            <f:link.action action="vcard" arguments="{contact: contact.uid}" pageType="{settings.vcardPageType}">
+                <span class="badge badge--default">vcf</span><f:translate key="contact.vcard" domain="kist_contact.messages" />
+            </f:link.action>
+        </div>
+    </div>
+</f:section>
+</html>

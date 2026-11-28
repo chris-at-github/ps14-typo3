@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2026-11-27T00:00:00Z" product-name="kist_contact">
+    <header/>
+    <body>
+      <trans-unit id="plugin.frontend">
+        <source>Contact persons world map</source>
+      </trans-unit>
+      <trans-unit id="plugin.frontend.description">
+        <source>World map with the sales partners per continent and country.</source>
+      </trans-unit>
+      <trans-unit id="plugin.search">
+        <source>Contact person search</source>
+      </trans-unit>
+      <trans-unit id="plugin.search.description">
+        <source>Search for contact persons by country and postal code.</source>
+      </trans-unit>
+      <trans-unit id="tt_address.record-type">
+        <source>Record type</source>
+      </trans-unit>
+      <trans-unit id="tt_address.record-type.address">
+        <source>Address</source>
+      </trans-unit>
+      <trans-unit id="tt_address.record-type.contact">
+        <source>Contact person</source>
+      </trans-unit>
+      <trans-unit id="tt_address.name-internal">
+        <source>Name (internal)</source>
+      </trans-unit>
+      <trans-unit id="tt_address.palette.relation">
+        <source>Assignment</source>
+      </trans-unit>
+      <trans-unit id="tt_address.continent">
+        <source>Continent</source>
+      </trans-unit>
+      <trans-unit id="tt_address.country">
+        <source>Country</source>
+      </trans-unit>
+      <trans-unit id="tt_address.locations">
+        <source>Postal code areas</source>
+      </trans-unit>
+      <trans-unit id="location">
+        <source>Postal code area</source>
+      </trans-unit>
+      <trans-unit id="location.zip">
+        <source>Postal code</source>
+      </trans-unit>
+      <trans-unit id="location.contact">
+        <source>Contact person</source>
+      </trans-unit>
+      <trans-unit id="location.country">
+        <source>Country</source>
+      </trans-unit>
+      <trans-unit id="sys_category.zip-regex">
+        <source>Postal code check (regular expression)</source>
+      </trans-unit>
+      <trans-unit id="sys_category.zip-regex.description">
+        <source>Only for countries of the contact person search, e.g. ^[0-9]{5}$.</source>
+      </trans-unit>
+      <trans-unit id="sys_category.country-description">
+        <source>Country description</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

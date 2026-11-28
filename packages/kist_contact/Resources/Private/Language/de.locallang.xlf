@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2026-11-27T00:00:00Z" product-name="kist_contact" target-language="de">
+    <header/>
+    <body>
+      <trans-unit id="contact.country">
+        <target>Land</target>
+      </trans-unit>
+      <trans-unit id="contact.provider">
+        <target>Ansprechpartner</target>
+      </trans-unit>
+      <trans-unit id="contact.contact">
+        <target>Kontakt</target>
+      </trans-unit>
+      <trans-unit id="contact.zip">
+        <target>Postleitzahl</target>
+      </trans-unit>
+      <trans-unit id="contact.select-country">
+        <target>Land wählen</target>
+      </trans-unit>
+      <trans-unit id="contact.enter-zip">
+        <target>Postleitzahl eingeben</target>
+      </trans-unit>
+      <trans-unit id="contact.search">
+        <target>Ansprechpartner suchen</target>
+      </trans-unit>
+      <trans-unit id="contact.no-result">
+        <target>Keine Kontakte gefunden. Bitte geben Sie eine korrekte Postleitzahl an.</target>
+      </trans-unit>
+      <trans-unit id="contact.vcard">
+        <target>vCard downloaden</target>
+      </trans-unit>
+      <trans-unit id="contact.salutation.m">
+        <target>Herr</target>
+      </trans-unit>
+      <trans-unit id="contact.salutation.f">
+        <target>Frau</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

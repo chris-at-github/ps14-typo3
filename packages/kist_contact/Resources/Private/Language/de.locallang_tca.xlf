@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2026-11-27T00:00:00Z" product-name="kist_contact" target-language="de">
+    <header/>
+    <body>
+      <trans-unit id="plugin.frontend">
+        <target>Ansprechpartner Weltkarte</target>
+      </trans-unit>
+      <trans-unit id="plugin.frontend.description">
+        <target>Weltkarte mit den Vertriebspartnern je Kontinent und Land.</target>
+      </trans-unit>
+      <trans-unit id="plugin.search">
+        <target>Ansprechpartner-Suche</target>
+      </trans-unit>
+      <trans-unit id="plugin.search.description">
+        <target>Suche nach Ansprechpartnern nach Land und PLZ.</target>
+      </trans-unit>
+      <trans-unit id="tt_address.record-type">
+        <target>Datensatztyp</target>
+      </trans-unit>
+      <trans-unit id="tt_address.record-type.address">
+        <target>Adresse</target>
+      </trans-unit>
+      <trans-unit id="tt_address.record-type.contact">
+        <target>Ansprechpartner</target>
+      </trans-unit>
+      <trans-unit id="tt_address.name-internal">
+        <target>Name (intern)</target>
+      </trans-unit>
+      <trans-unit id="tt_address.palette.relation">
+        <target>Zuordnung</target>
+      </trans-unit>
+      <trans-unit id="tt_address.continent">
+        <target>Kontinent</target>
+      </trans-unit>
+      <trans-unit id="tt_address.country">
+        <target>Land</target>
+      </trans-unit>
+      <trans-unit id="tt_address.locations">
+        <target>PLZ-Gebiete</target>
+      </trans-unit>
+      <trans-unit id="location">
+        <target>PLZ-Gebiet</target>
+      </trans-unit>
+      <trans-unit id="location.zip">
+        <target>PLZ</target>
+      </trans-unit>
+      <trans-unit id="location.contact">
+        <target>Ansprechpartner</target>
+      </trans-unit>
+      <trans-unit id="location.country">
+        <target>Land</target>
+      </trans-unit>
+      <trans-unit id="sys_category.zip-regex">
+        <target>PLZ-Prüfung (regulärer Ausdruck)</target>
+      </trans-unit>
+      <trans-unit id="sys_category.zip-regex.description">
+        <target>Nur für Länder der Ansprechpartner-Suche, z. B. ^[0-9]{5}$.</target>
+      </trans-unit>
+      <trans-unit id="sys_category.country-description">
+        <target>Länderbeschreibung</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

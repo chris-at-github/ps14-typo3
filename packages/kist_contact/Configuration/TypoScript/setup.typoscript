@@ -1,0 +1,59 @@
+plugin.tx_kistcontact {
+  view {
+    templateRootPaths.50 = EXT:kist_contact/Resources/Private/Templates/
+    partialRootPaths.50 = EXT:kist_contact/Resources/Private/Partials/
+    layoutRootPaths.50 = EXT:kist_contact/Resources/Private/Layouts/
+  }
+
+  persistence.storagePid = {$plugin.tx_kistcontact.persistence.storagePid}
+
+  settings {
+    searchRequestPageUid = {$plugin.tx_kistcontact.settings.searchRequestPageUid}
+    searchRequestPageType = {$plugin.tx_kistcontact.settings.searchRequestPageType}
+    vcardPageType = {$plugin.tx_kistcontact.settings.vcardPageType}
+    listingMapFilepath = {$plugin.tx_kistcontact.settings.listingMapFilepath}
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Content elements: frame of lib.contentElement, the plugin renders its header itself (markup v12).
+// The frame class stays "ce-contact-*" as in v12 (JavaScript and styles).
+tt_content.kistcontact_frontend {
+  templateName = Plugin
+  templateRootPaths.50 = EXT:kist_contact/Resources/Private/Templates/Content/
+  dataProcessing.100.frameTypeClass.override = ce-contact-frontend
+}
+
+tt_content.kistcontact_search {
+  templateName = Plugin
+  templateRootPaths.50 = EXT:kist_contact/Resources/Private/Templates/Content/
+  dataProcessing.100.frameTypeClass.override = ce-contact-search
+}
+
+// AJAX search (page with the search plugin, page type of ps14_foundation): only the plugin output
+[request && request.getPageArguments()?.getPageType() == {$plugin.tx_kistcontact.settings.searchRequestPageType}]
+  tt_content.kistcontact_search >
+  tt_content.kistcontact_search = EXTBASEPLUGIN
+  tt_content.kistcontact_search {
+    extensionName = KistContact
+    pluginName = Search
+  }
+[END]
+
+// vCard download
+kistContactVcard = PAGE
+kistContactVcard {
+  typeNum = {$plugin.tx_kistcontact.settings.vcardPageType}
+
+  config {
+    disableAllHeaderCode = 1
+    admPanel = 0
+    debug = 0
+  }
+
+  10 = EXTBASEPLUGIN
+  10 {
+    extensionName = KistContact
+    pluginName = Search
+  }
+}

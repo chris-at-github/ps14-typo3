@@ -35,6 +35,7 @@
         "georgringer/news": "^14.1",
         "helhum/dotenv-connector": "^3.0",
         "in2code/in2mcp": "^2.4",
+        "kist/contact": "^14.0@dev",
         "kist/news": "^14.0@dev",
         "praetorius/vite-asset-collector": "^1.18",
         "ps14/ps14_address": "^14.0@dev",
@@ -80,6 +81,7 @@
             "options": {
                 "symlink": true,
                 "versions": {
+                    "kist/contact": "14.x-dev",
                     "kist/news": "14.x-dev",
                     "ps14/ps14_address": "14.x-dev",
                     "ps14/ps14_component": "14.x-dev",

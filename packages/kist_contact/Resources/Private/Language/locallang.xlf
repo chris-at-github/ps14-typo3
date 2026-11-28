@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2026-11-27T00:00:00Z" product-name="kist_contact">
+    <header/>
+    <body>
+      <trans-unit id="contact.country">
+        <source>Country</source>
+      </trans-unit>
+      <trans-unit id="contact.provider">
+        <source>Contact person</source>
+      </trans-unit>
+      <trans-unit id="contact.contact">
+        <source>Contact</source>
+      </trans-unit>
+      <trans-unit id="contact.zip">
+        <source>Zip</source>
+      </trans-unit>
+      <trans-unit id="contact.select-country">
+        <source>Select country</source>
+      </trans-unit>
+      <trans-unit id="contact.enter-zip">
+        <source>Enter zip</source>
+      </trans-unit>
+      <trans-unit id="contact.search">
+        <source>Search contact person</source>
+      </trans-unit>
+      <trans-unit id="contact.no-result">
+        <source>No contacts found. Please enter a valid zip.</source>
+      </trans-unit>
+      <trans-unit id="contact.vcard">
+        <source>vCard download</source>
+      </trans-unit>
+      <trans-unit id="contact.salutation.m">
+        <source>Mr.</source>
+      </trans-unit>
+      <trans-unit id="contact.salutation.f">
+        <source>Ms.</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

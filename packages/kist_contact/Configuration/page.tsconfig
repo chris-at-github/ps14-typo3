@@ -1,0 +1,4 @@
+# New records in the contact person folder are contact persons
+[115 in tree.rootLineIds]
+    TCAdefaults.tt_address.record_type = contact
+[END]

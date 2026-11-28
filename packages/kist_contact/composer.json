@@ -1,0 +1,36 @@
+{
+    "name": "kist/contact",
+    "type": "typo3-cms-extension",
+    "description": "Contact persons of KIST: world map of the sales partners, search by country and postal code, vCard download and CSV import of the postal code assignments.",
+    "keywords": [
+        "TYPO3",
+        "extension",
+        "tt_address"
+    ],
+    "homepage": "https://ps14.de/",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Christian Pschorr",
+            "email": "pschorr.christian@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "friendsoftypo3/tt-address": "^10.0",
+        "ps14/ps14_address": "^14.0",
+        "ps14/ps14_foundation": "^14.0",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-extbase": "^14.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kist\\Contact\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "kist_contact"
+        }
+    }
+}

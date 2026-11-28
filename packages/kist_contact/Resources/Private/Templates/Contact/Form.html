@@ -1,0 +1,48 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fo="http://typo3.org/ns/Ps14/Foundation/ViewHelpers" xmlns:vite="http://typo3.org/ns/Praetorius/ViteAssetCollector/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Main">
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/modules/contact.scss" />
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Js/modules/contact.js" />
+
+    <f:if condition="{record.header}">
+        <f:comment>v12: header without layout modifier (the layout classes would change the look)</f:comment>
+        <header class="ce-header">
+            <f:render partial="Header/Header" arguments="{header: record.header, layout: record.header_layout}" />
+        </header>
+    </f:if>
+
+    <f:form action="search" class="form--layout-0 contact-search--form-container" pageUid="{settings.searchRequestPageUid}" pageType="{settings.searchRequestPageType}" additionalAttributes="{data-countries: countries}">
+        <div class="row">
+            <div class="col-12 col-lg-6 contact-search--form">
+                <f:if condition="{record.bodytext}">
+                    <f:format.html>{record.bodytext}</f:format.html>
+                </f:if>
+
+                <div class="row">
+                    <div class="col-12 col-sm-6 form-item">
+                        <label class="form-label" for="location-country-{record.uid}"><f:translate key="contact.country" domain="kist_contact.messages" /></label>
+                        <f:form.select name="country" class="form-field contact-search--countries" id="location-country-{record.uid}" prependOptionLabel="{f:translate(key: 'contact.select-country', domain: 'kist_contact.messages')}" prependOptionValue="0" />
+                    </div>
+
+                    <div class="col-12 col-sm-6 form-item">
+                        <label class="form-label" for="location-zip-{record.uid}"><f:translate key="contact.zip" domain="kist_contact.messages" /></label>
+                        <f:form.textfield name="zip" class="form-field contact-search--zip" id="location-zip-{record.uid}" disabled="disabled" additionalAttributes="{autocomplete: 'off'}" placeholder="{f:translate(key: 'contact.enter-zip', domain: 'kist_contact.messages')}" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-2 contact-search--submit">
+                <button type="submit" disabled="disabled" aria-label="{f:translate(key: 'contact.search', domain: 'kist_contact.messages')}">
+                    <fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/arrow-right.svg" />
+                </button>
+            </div>
+
+            <div class="col-12 col-lg-4">
+                <div class="contact-search--result">
+                    <div class="contact-search--result-container"></div>
+                </div>
+            </div>
+        </div>
+    </f:form>
+</f:section>
+</html>
