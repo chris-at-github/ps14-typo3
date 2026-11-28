@@ -116,6 +116,11 @@ git merge FETCH_HEAD -m "chore: merge main into <branch>"
 - Conflicts: keep the customer values (DDEV project name, hostnames,
   `config/sites/*/config.yaml`: `websiteTitle`, `baseVariants`, robots.txt),
   take everything else from `main`.
+- A template feature that was tested in the customer branch before it was
+  squashed into `main` (merge of the template feature branch) conflicts
+  with its own squash commit (add/add). Keep the customer version, check
+  that `git diff HEAD` only contains real template changes, and merge `main`
+  right after the squash so the next merge is clean.
 - After a legacy migration (step 3), compare the merged files with the backup:
   `diff -r --exclude=.git temp/ps14_site-repo packages/ps14_site`
   (ignored build artifacts like the iconfont may differ).
@@ -123,6 +128,15 @@ git merge FETCH_HEAD -m "chore: merge main into <branch>"
 ### 5. Dependencies and generated files
 
 - `ddev composer install` (installs according to the merged `composer.lock`).
+- New releases of shared packages: a clone under `packages/<key>` shadows
+  the tag (path repository, `14.x-dev`). Move the clone to `temp/` before
+  `ddev composer update ps14/<key>`, check `npm run lint:composer-lock`,
+  commit `composer.lock` and put the clone back (or clone again later).
+- Package with a new site set: add `ps14/<name>` to
+  `packages/ps14_site/Configuration/Sets/Site/config.yaml` after
+  `foundation/settings` and remove the `@import` from
+  `Extensions/<Name>.setup.typoscript` in the same commit — otherwise the
+  TypoScript is missing or loaded twice.
 - `package-lock.json` changed → `ddev npm install` (ask first, not on the
   allowed list).
 - Iconfont: `ddev exec node build/build-iconfont.js`.
@@ -190,3 +204,5 @@ While a project is still being migrated (`config/migration/` exists), check
 | Squash-merging `main` into the customer branch | Normal merge; squash is only for feature branches into `main` |
 | Taking `main`'s hostnames or site title on conflicts | Customer values win in DDEV and site config |
 | Treating the static 404 as a routing problem | Check the `public/.htaccess` symlink first |
+| Committing `composer.lock` with a path entry of a shared package | Move the clone to `temp/`, update to the tag, `npm run lint:composer-lock` |
+| Third-party set in front of `foundation/settings`, own package set after it — or the other way round | Order: third-party > `foundation/settings` > own extensions > `ps14_site` |

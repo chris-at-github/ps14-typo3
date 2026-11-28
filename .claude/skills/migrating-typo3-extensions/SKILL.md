@@ -258,6 +258,19 @@ database schema exists.
 - **Turning an optional integration into a hard `require`** just to satisfy PHPStan —
   guarded usage of another extension's class is a soft dependency (`suggest` / `suggests`
   plus a scoped `ignoreErrors`), not a required one.
+- **Keeping TypoScript for `@import`** — a ps14 extension provides its TypoScript via a
+  site set (`Configuration/Sets/<Name>/`, `name: ps14/<name>`, depends on
+  `foundation/settings`, settings instead of constants); projects add the set to
+  `site/settings` after `foundation/settings`. See `.claude/rules/typo3/own-extensions.md`.
+- **Writing an own list_type → CType wizard** — extend the core
+  `AbstractListTypeToCTypeUpdate` (it also migrates `be_groups`).
+- **Expecting a plugin tab on CType plugins** — `registerPlugin()` copies the `header`
+  type; add fields (e.g. `bodytext`) with `addToAllTCAtypes(…, 'after:palette:headers')`
+  and check whether the old plugin tab (`pages`, `recursive`) was used at all.
+- **Select fields with `itemsProcFunc` but without `foreign_table`** — Extbase needs the
+  relation for joins and orderings (`relation information … is missing`).
+- **Data processors referenced by class name in TypoScript** must be `public: true` in
+  `Services.yaml`, otherwise `Too few arguments to function __construct()`.
 - **Proving load but not render** — `cache:warmup` does not execute request code paths, so
   runtime-only breaks surface only when an actual page is rendered. Chief v14 example:
   string callbacks (stdWrap `userFunc` / `postUserFunc`) fatal unless their target method

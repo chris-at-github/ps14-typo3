@@ -72,6 +72,18 @@ Plans live in `<project>/docs/plans/`, one feature branch per task.
 - TSconfig: `[field('CType') …]` → `….types.<CType>`; fixed page ids → Site
   Settings (own set in `ps14_site`).
 
+- Project-specific old extensions (e.g. a contact search) become own
+  extensions in the main repo: `packages/<vendor>_<name>`, versioned like
+  `ps14_site` (exception in `.gitignore`, path install, no releases), with a
+  site set that depends on `foundation/settings`. Rename tables and fields
+  to the new key prefix (`tx_<vendor><name>_*`) by pre SQL
+  (`RENAME TABLE IF EXISTS`, `RENAME COLUMN IF EXISTS`), drop leftovers
+  (backup tables, columns without TCA) by post SQL.
+- Plugins of the old extension: `list_type` → CType with a wizard that
+  extends the core `AbstractListTypeToCTypeUpdate` (also migrates
+  `be_groups`). A type field with Extbase class names (`record_type`) gets
+  its own wizard to the new type values.
+
 ### 4. Production data
 
 - DDEV provider `.ddev/providers/<provider>.yaml` with a dump script that
@@ -97,6 +109,10 @@ ddev exec vendor/bin/ps14-migrate
 
 - **Never** run `extension:setup` or `update-system.sh` on an old database
   first (see pitfalls).
+- `ddev snapshot --name <step>-<date>` before every pull. Pull and migrate
+  as soon as the backend part of a step (TCA, pre/post SQL, wizards) exists —
+  the frontend part needs the real data (renamed tables are empty
+  otherwise).
 - Before the first real run: `ddev typo3 ps14:migration:update-schema
   --dry-run` and compare every type change with the data (VARCHAR → INT,
   shorter columns). Convert values in `config/migration/sql/pre/`, or protect
@@ -142,6 +158,14 @@ ddev exec vendor/bin/ps14-migrate
 - Compare markup with the live site per element id and in every language:
   normalise whitespace, hide SVGs, compare JSON-LD as parsed data instead of
   text. Old bugs that are fixed on purpose go into the plan as deviations.
+- Script the comparison: fetch every page (de/en) before and after a change
+  into `temp/<topic>-reference/`, normalise random ids (`fo:randomId`),
+  `cHash`, processed image paths and ±1 px image heights, then diff per
+  element (`id="c<uid>"`) at tag level. Sitemaps: compare the URL lists of
+  every sub-sitemap, not the index.
+- AJAX plugins: POST to the form action of the live page and of the new page
+  with the same arguments (several combinations, every language) and compare
+  the responses; download the same files (e.g. vCard) from both.
 - Browser check by the user (layout, JS); later visual regression with
   Playwright.
 
@@ -178,6 +202,17 @@ ddev exec vendor/bin/ps14-migrate
 | `50.97784000` instead of `50.97784` in links or JSON-LD | v12 Extbase models returned floats, raw rows return the DECIMAL string | Cast to float in the processor |
 | `settings.php` suddenly contains local values (e.g. in2mcp `mcpServer = 1`) | When TYPO3 writes extension configuration (e.g. after installing an extension), it stores the effective values, including those from `additional.php` | Check the diff of `settings.php` before every commit; environment values only in `additional.php` |
 | A later step needs an old column that no extension defines anymore (e.g. `tt_address.record_type` of contact persons) | Column is in no TCA/SQL and disappears when the schema is cleaned up | Keep it temporarily in `ps14_site` as `passthrough` TCA plus SQL until the step takes it over |
+| Extbase: `The relation information for property "…" is missing` | Select field with `itemsProcFunc` but no `foreign_table` — Extbase needs it for joins and orderings | Add `foreign_table` plus `itemsProcConfig.filter` (the processor replaces the items) |
+| AJAX plugin answers with the whole content element frame | `pageType.ajaxContent` of `ps14_foundation` renders `tt_content` with `lib.contentElement` | Condition on the page type that replaces `tt_content.<CType>` by a bare `EXTBASEPLUGIN` |
+| New CType changes the frame class (`ce-contact-search` → `ce-kistcontact-search`), JS/SCSS no longer match | Frame class is derived from the CType | `tt_content.<CType>.dataProcessing.100.frameTypeClass.override = ce-<old>` |
+| Extbase search over a relation finds nothing in the translation | Related records exist only in the default language; the language restriction applies to the join, the strict fallback drops untranslated records | `setRespectSysLanguage(false)` plus a `LanguageAspect` with `OVERLAYS_MIXED` (as v12) |
+| A value that belongs to the record (e.g. a postal code regex) is empty in the translation | Language overlay overwrites it with the empty translated field | Read it before the overlay; `l10n_mode = exclude` in the TCA |
+| File download (e.g. vCard) is embedded in the page | Extbase action response is rendered into the page object | `throw new PropagateResponseException($response, 200)` |
+| Links in the RTE break after renaming a link handler | Existing links store the identifier (`t3://record?identifier=txNews`) | Keep the old identifier of the link handler |
+| All pages time out, `phpstatus` shows 8 running requests, access log full of `GET /de/sitemap.xml` (user agent `TYPO3`) | A set (e.g. `typo3/seo-sitemap`, pulled in by `georgringer/news-sitemap`) adds a `PageTypeSuffix` `sitemap.xml`; a static route of type `uri` to `t3://page?type=1533906435` then requests itself | Remove the static routes; free the workers with `ddev exec "pkill -f 'php-fpm: pool www'"` |
+| TypoScript of a site set has no effect (e.g. wrong sort order of news) | `sys_template` of the old project with `clear` flags discards the set TypoScript | Post SQL `0030_disable_sys_template.sql` of `ps14_migration`; the template loads TypoScript only via sets |
+| A constant like `{$pageType.ajaxContent}` stays unresolved in a constants file or condition | Site settings are available in setup and conditions, not when assigning constants; page TSconfig conditions without site context (CLI) cannot use them | Use the literal value or an own setting; ignore the log error outside a site |
+| An extension set modifies a foundation object (e.g. `navigation.breadcrumb.dataProcessing.20`) and it is lost | Foundation re-assigns the object (`=<`) after the extension set | Own extension sets depend on `foundation/settings`; third-party sets load before it |
 | Remote PHP script stops after the first `exec()` | Script read from STDIN (`php -- … < file`), child consumes STDIN; `STDERR` undefined | Copy the script into a temp file on the server first |
 
 ## Common Mistakes
@@ -188,3 +223,8 @@ ddev exec vendor/bin/ps14-migrate
 - Changing content via SQL outside the migration: content changes go
   through MCP, data migrations through `ps14-migrate` (reproducible).
 - Committing secrets from the old project (`.env`, credentials in TypoScript).
+- Testing a wizard only on the already migrated database — renamed tables
+  and changed type values hide errors; the proof is a fresh dump.
+- Copying a frame, label id or class name from the old markup without
+  checking that it is unique on the page (a plugin shown twice, e.g. on the
+  page and in the footer).
