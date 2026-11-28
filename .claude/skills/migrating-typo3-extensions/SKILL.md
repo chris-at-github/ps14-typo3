@@ -267,6 +267,14 @@ database schema exists.
 - **Expecting a plugin tab on CType plugins** — `registerPlugin()` copies the `header`
   type; add fields (e.g. `bodytext`) with `addToAllTCAtypes(…, 'after:palette:headers')`
   and check whether the old plugin tab (`pages`, `recursive`) was used at all.
+- **Porting v12 TCA by hand without the v14 changes** (new tables of a project extension
+  are written, not run through Rector): no `ctrl.searchFields` (removed, fields of type
+  `input`/`text` are searchable by default, `searchable` per column), `flex` `ds` is a
+  single structure (no `ds` array, no `ds_pointerField`; per CType through the 7th
+  argument `$flexForm` of `registerPlugin()` or `columnsOverrides`), `'required' => true`
+  instead of `eval`, items as `['label' => …, 'value' => …]`, short tab labels
+  (`core.form.tabs:general`). Columns of `ctrl` (language, `hidden`, `starttime`, …) are
+  created automatically and need no definition.
 - **Select fields with `itemsProcFunc` but without `foreign_table`** — Extbase needs the
   relation for joins and orderings (`relation information … is missing`).
 - **Data processors referenced by class name in TypoScript** must be `public: true` in

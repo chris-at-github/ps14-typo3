@@ -82,7 +82,22 @@ Plans live in `<project>/docs/plans/`, one feature branch per task.
 - Plugins of the old extension: `list_type` → CType with a wizard that
   extends the core `AbstractListTypeToCTypeUpdate` (also migrates
   `be_groups`). A type field with Extbase class names (`record_type`) gets
-  its own wizard to the new type values.
+  its own wizard to the new type values. A renamed **CType** (not a
+  `list_type`) needs its own wizard; plugins without content elements are
+  not registered again — remove their `explicit_allowdeny` entries.
+- Several old extensions that build on each other (e.g. a base `entity`, a
+  type `entity_product`, an add-on `chart`) may become **one** project
+  extension with one table per record type and no type field. Keep the
+  FlexForm field names of the plugins (`settings.*`, sheet `main`), so the
+  stored values stay valid, and keep link handler identifiers.
+- Renamed tables and fields also live in the backend groups:
+  `tables_modify`/`tables_select` (table names), `non_exclude_fields`
+  (`table:field`) and `explicit_allowdeny` (CTypes). Migrate them with a
+  wizard; give new child tables (e.g. former Elements) the permissions the
+  group had for the old table. Touch only groups that contain old names.
+- Ask what an old field without TCA or model was for before keeping or
+  dropping it; if its function is obsolete, also remove the related JS,
+  SCSS and template sections that step 1 parked.
 
 ### 4. Production data
 
@@ -116,7 +131,13 @@ ddev exec vendor/bin/ps14-migrate
 - Before the first real run: `ddev typo3 ps14:migration:update-schema
   --dry-run` and compare every type change with the data (VARCHAR → INT,
   shorter columns). Convert values in `config/migration/sql/pre/`, or protect
-  the column in `MIGRATION_SKIP_COLUMNS`.
+  the column in `MIGRATION_SKIP_COLUMNS`. With renamed tables, apply the pre
+  SQL to the fresh dump first (package, then project, all files are
+  repeatable) — otherwise the dry run only shows `CREATE TABLE` for the new
+  names and hides type changes of the renamed tables.
+- Define the columns of renamed tables explicitly in `ext_tables.sql` with
+  the old types; the types TYPO3 v14 derives from the TCA (e.g. `group` →
+  `text`) would change them.
 - The TypoScript records (`sys_template`) of the old project are deleted by
   the generic post SQL of `ps14_migration`
   (`0030_disable_sys_template.sql`); the template loads its TypoScript via
@@ -139,6 +160,14 @@ ddev exec vendor/bin/ps14-migrate
   parent table (`tx_foundation_parent_table`) and recalculate the counter of
   the inline field (old counters can be wrong). See
   `.claude/rules/typo3/content-blocks.md`.
+- Elements of a **record** (not `tt_content`, e.g. technical features of a
+  product: `foreign_uid` + `foreign_field`) → own inline tables of the
+  project extension, same uid, parent field to the record, counters at the
+  record recalculated. Join the parent and skip elements whose parent is
+  missing or deleted (orphans) — count the inventory the same way.
+- `ps14-migrate` rebuilds the reference index after the post SQL
+  (`referenceindex:update`); renamed tables and changed `tablenames` leave
+  the old index outdated otherwise.
 - A run always starts from a fresh dump; a second run on a migrated database
   is refused. The marker is written at the end, so a **failed** run can be
   repeated on the same database — keep every SQL file repeatable.
@@ -208,6 +237,10 @@ ddev exec vendor/bin/ps14-migrate
 | Extbase search over a relation finds nothing in the translation | Related records exist only in the default language; the language restriction applies to the join, the strict fallback drops untranslated records | `setRespectSysLanguage(false)` plus a `LanguageAspect` with `OVERLAYS_MIXED` (as v12) |
 | A value that belongs to the record (e.g. a postal code regex) is empty in the translation | Language overlay overwrites it with the empty translated field | Read it before the overlay; `l10n_mode = exclude` in the TCA |
 | File download (e.g. vCard) is embedded in the page | Extbase action response is rendered into the page object | `throw new PropagateResponseException($response, 200)` |
+| Dry run of the schema update shows only `CREATE TABLE` for renamed tables | Pre SQL has not run yet on the fresh dump | Apply the pre SQL first, then `--dry-run` |
+| Fewer migrated elements than in the inventory | Elements of a record whose parent does not exist (orphans) | Expected if the wizard joins the parent; count the inventory with the join |
+| Editors cannot edit renamed tables or new child tables | `be_groups` still contain the old table and field names | Wizard for `tables_modify`, `tables_select`, `non_exclude_fields`, `explicit_allowdeny` |
+| `sys_refindex` lists old table names | Index of the old project | `referenceindex:update` (step of `ps14-migrate`) |
 | Links in the RTE break after renaming a link handler | Existing links store the identifier (`t3://record?identifier=txNews`) | Keep the old identifier of the link handler |
 | All pages time out, `phpstatus` shows 8 running requests, access log full of `GET /de/sitemap.xml` (user agent `TYPO3`) | A set (e.g. `typo3/seo-sitemap`, pulled in by `georgringer/news-sitemap`) adds a `PageTypeSuffix` `sitemap.xml`; a static route of type `uri` to `t3://page?type=1533906435` then requests itself | Remove the static routes; free the workers with `ddev exec "pkill -f 'php-fpm: pool www'"` |
 | TypoScript of a site set has no effect (e.g. wrong sort order of news) | `sys_template` of the old project with `clear` flags discards the set TypoScript | Post SQL `0030_disable_sys_template.sql` of `ps14_migration`; the template loads TypoScript only via sets |
