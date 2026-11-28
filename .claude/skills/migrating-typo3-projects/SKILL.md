@@ -198,6 +198,12 @@ ddev exec vendor/bin/ps14-migrate
 - Browser check by the user (layout, JS); later visual regression with
   Playwright.
 
+Structural comparison with live: normalize the `<main>` of both pages to a sequence
+of tags with classes, link targets and texts (images, scripts and SVGs reduced) and
+diff it per page (all detail pages, both languages). It finds wrong links, missing
+captions and fallbacks that counts of elements miss; compare head data (title,
+canonical, hreflang, meta tags), sitemap URLs and AJAX responses separately.
+
 ### 7. Go-live and cleanup
 
 - Final run with `ps14-migrate --go-live` (skips `DEV*` SQL).
@@ -246,6 +252,12 @@ ddev exec vendor/bin/ps14-migrate
 | TypoScript of a site set has no effect (e.g. wrong sort order of news) | `sys_template` of the old project with `clear` flags discards the set TypoScript | Post SQL `0030_disable_sys_template.sql` of `ps14_migration`; the template loads TypoScript only via sets |
 | A constant like `{$pageType.ajaxContent}` stays unresolved in a constants file or condition | Site settings are available in setup and conditions, not when assigning constants; page TSconfig conditions without site context (CLI) cannot use them | Use the literal value or an own setting; ignore the log error outside a site |
 | An extension set modifies a foundation object (e.g. `navigation.breadcrumb.dataProcessing.20`) and it is lost | Foundation re-assigns the object (`=<`) after the extension set | Own extension sets depend on `foundation/settings`; third-party sets load before it |
+| Saving a record in the backend empties a relation (e.g. key facts of a product) | The form failed to load the options (SQL error from `ORDER BY {#…}` in `foreign_table_where`), the save writes the empty selection; `l10n_mode = exclude` copies it to the translations | Fix the TCA first, then restore the values from `sys_history` (old record) via MCP |
+| A copied setting (`settings.x < lib.y`) in `ps14_site/…/Extensions/<Name>.setup.typoscript` is empty | The import files load alphabetically; the source is defined in a later file (e.g. `KistProduct` before `Ps14Menu`/`Ps14Modules`) | Put the copy into the file that defines the source, with a comment |
+| Fixed records (uids) show nothing in the translation; category relations are `null` | Strict language fallback: Extbase restricts the query to the translation and drops untranslated relations | `setRespectSysLanguage(false)` for uid lists of the default language (as v12); resolve page/category uids from the raw record instead of the relation |
+| Images get a caption (e.g. `[English]`) that live does not show | v14 partials receive the core `FileReference` (with `description`); v12 passed the Extbase reference | Pass the Extbase reference like v12 when the partial renders `file.description` |
+| Raw Fluid (`{f:translate(…) -> f:format.json()}`) in a `<script>` block | JS object braces around inline Fluid stop the parser | Build the values with `<f:variable>` and output them with `fo:json.encode` (not escaped, no `f:format.raw`) |
+| Link pages (doktype 3) to records open in a new window | v14 `PageLinkBuilder` treats non-page targets as external links (`config.extTarget`) | Known deviation, decide per project |
 | Remote PHP script stops after the first `exec()` | Script read from STDIN (`php -- … < file`), child consumes STDIN; `STDERR` undefined | Copy the script into a temp file on the server first |
 
 ## Common Mistakes

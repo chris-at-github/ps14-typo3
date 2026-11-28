@@ -255,6 +255,21 @@ database schema exists.
 - **Forgetting `extension:setup`** — activating the extension and flushing caches does not
   create its tables/fields. Run `extension:setup` to apply the database schema, then
   confirm with `extension:setup --dry-run`.
+- **Keeping numeric FlexForm field names** (e.g. a field per record uid: `<field index="1">`)
+  — TYPO3 v14 parses field names as strings and throws a TypeError in
+  `FlexFormTools::migrateFlexField()` when opening or saving the record. Prefix them
+  (`dataset1`) and rename the stored values with an upgrade wizard.
+- **Leaving an empty FlexForm data structure** (`<ROOT><el></el></ROOT>`) as a fallback
+  for a dynamic structure — `<el>` becomes a string and `RelationMapBuilder` logs a
+  warning on every request. Put at least one field into the fallback.
+- **Quoting identifiers after `ORDER BY` in `foreign_table_where`** — the core only
+  splits off `ORDER BY` followed by plain names (`ORDER BY sys_category.sorting`).
+  With `{#table}.{#field}` the clause stays in the WHERE, the form fails with an SQL
+  error, and saving the record empties the relation (data loss). Write it unquoted.
+- **Relying on Extbase's table name convention with a vendor-prefixed extension key** —
+  the table name comes from the namespace (`Kist\Product\Domain\Model\Chart` →
+  `tx_product_domain_model_chart`, not `tx_kistproduct_*`). Map every model explicitly in
+  `Configuration/Extbase/Persistence/Classes.php`.
 - **Turning an optional integration into a hard `require`** just to satisfy PHPStan —
   guarded usage of another extension's class is a soft dependency (`suggest` / `suggests`
   plus a scoped `ignoreErrors`), not a required one.
