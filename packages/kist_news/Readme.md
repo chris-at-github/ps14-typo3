@@ -18,10 +18,9 @@ und Ort, Karten-Layouts, Robots der Detailseite und Breadcrumb.
 
 - Liegt versioniert im KIST-Hauptrepo (`packages/kist_news`), Path-Install
   über `composer.json` (`kist/news`).
-- Site Set `kist/news` (hängt von `georgringer/news` ab), eingetragen in
-  `site/settings` vor `foundation/settings`. Die Breadcrumb
-  (`BreadcrumbProcessor`) bindet `ps14_site` ein (`News.setup.typoscript`),
-  weil `navigation.breadcrumb` aus `ps14_foundation` kommt.
+- Site Set `kist/news` (hängt von `georgringer/news` und
+  `foundation/settings` ab), eingetragen in `site/settings` nach
+  `foundation/settings`.
 - Datenübernahme aus v12: Pre-SQL
   `config/migration/sql/pre/0030_news_rename_to_kistnews.sql`.
 

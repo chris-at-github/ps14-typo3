@@ -1,12 +1,6 @@
 // News: TypoScript der Sets georgringer/news, georgringer/news-sitemap und kist/news (Abhaengigkeiten von
 // site/settings), Einstellungen in config/sites/ps14/settings.yaml. Hier nur die Anpassungen des Projekts.
 
-// Detailseite: Titel der News als letzter Eintrag der Breadcrumb (navigation.breadcrumb kommt aus ps14_foundation,
-// deshalb hier und nicht im Set kist/news, das vor ps14_foundation geladen wird)
-[request && traverse(request.getQueryParams(), 'tx_news_pi1/news') > 0]
-  navigation.breadcrumb.dataProcessing.20 = Kist\News\DataProcessing\BreadcrumbProcessor
-[END]
-
 plugin.tx_news {
   view {
     layoutRootPaths {

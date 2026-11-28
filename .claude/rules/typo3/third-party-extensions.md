@@ -24,8 +24,8 @@ paths:
 ## Einbindung des TypoScripts
 
 Das TypoScript kommt ausschließlich über Site Sets, es gibt kein
-`sys_template`. Ladereihenfolge: Extension > `ps14_foundation` > `ps14_site`
-(später geladen überschreibt). Prüfe zuerst, ob die Extension ein Site Set
+`sys_template`. Ladereihenfolge: Fremd-Extension > `ps14_foundation` >
+eigene Extensions > `ps14_site` (später geladen überschreibt). Prüfe zuerst, ob die Extension ein Site Set
 mitbringt (`vendor/<vendor>/<paket>/Configuration/Sets/*/config.yaml`,
 Schlüssel `name`).
 

@@ -164,3 +164,21 @@ HTML vorher/nachher (Task 1), `sitemap.xml` ohne Selbstaufruf, Lint.
   Umbau und nach frischer Migration; Sitemaps (Seiten 148/147, News 30/30)
   identisch, Index mit sprechenden URLs; Suche/vCard Kontakt de/en OK.
 
+### Eigene Pakete als Sets (2026-11-28)
+
+- Entscheidung: eigene Extensions (ps14-Pakete, Projekt-Extensions) bauen
+  auf `ps14_foundation` auf und laden danach (Fremd-Extensions >
+  Foundation > eigene Extensions > Sitepackage); Grund: z. B.
+  `ps14_textmedia` überschreibt `tt_content.textpic` der Foundation.
+- Sets `ps14/address` (um Setup ergänzt), `ps14/container`,
+  `ps14/downloads`, `ps14/menu`, `ps14/modules`, `ps14/textmedia` (Branches
+  `feature/site-set` in den Paket-Clones unter `packages/`); `kist/news`,
+  `kist/contact` hängen jetzt von `foundation/settings` ab, Breadcrumb der
+  News wieder im Set `kist/news`.
+- KIST: `@import`s in `ps14_site/…/Extensions/Ps14*.setup.typoscript`
+  entfernt (`Ps14Container` ganz), Sets in `site/settings`.
+- Vergleich: 360 Seiten identisch mit der Referenz.
+- Bestehend, unabhängig: Bedingungen mit Site-Settings in
+  `ps14_site/Configuration/page.tsconfig` (`{$pages.footerContent}`) lassen
+  sich ohne Site-Kontext nicht auswerten (Log-Fehler).
+

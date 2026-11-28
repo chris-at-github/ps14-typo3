@@ -1,4 +1,3 @@
-@import 'EXT:ps14_menu/Configuration/TypoScript/setup.typoscript'
 
 // ---------------------------------------------------------------------------------------------------------------------
 // KIST: Menues mit dem Markup von v12 (Templates aus ps14_foundation) statt der Ansichten von ps14_menu (Key 108).

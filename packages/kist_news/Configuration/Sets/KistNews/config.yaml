@@ -1,4 +1,6 @@
 name: kist/news
 label: 'KIST News'
+# Own extension: loads after news and ps14_foundation, before ps14_site
 dependencies:
   - georgringer/news
+  - foundation/settings

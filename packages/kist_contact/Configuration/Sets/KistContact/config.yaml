@@ -1,2 +1,5 @@
 name: kist/contact
 label: 'KIST Contact'
+# Own extension: loads after ps14_foundation, before ps14_site
+dependencies:
+  - foundation/settings

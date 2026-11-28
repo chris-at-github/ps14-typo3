@@ -6,3 +6,9 @@ config.recordLinks.txNews {
     additionalParams.wrap = &tx_news_pi1[controller]=News&tx_news_pi1[action]=detail&tx_news_pi1[news]=|
   }
 }
+
+// Detail page: title of the news as last item of the breadcrumb (navigation.breadcrumb of ps14_foundation,
+// this set loads after foundation/settings)
+[request && traverse(request.getQueryParams(), 'tx_news_pi1/news') > 0]
+  navigation.breadcrumb.dataProcessing.20 = Kist\News\DataProcessing\BreadcrumbProcessor
+[END]
