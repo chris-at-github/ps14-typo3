@@ -57,10 +57,10 @@ in Schritt 2 umsetzen.
 | ID | Vorschlag | Betrifft | Aufwand |
 |---|---|---|---|
 | R1 | `fo:settings.get` durch Settings aus dem Template-Kontext bzw. Site Settings ersetzen (Marker und Timeline erledigt mit den Content Blocks: `settings` am Inhaltselement) | Partials Hero, Teaser; Powermail `Form.html` (`pageType.ajaxContent` → `site.settings`) | S–M |
-| R2 | Labels aus `EXT:xo` und `EXT:ps14_kist_news` in die Sprachdateien von `ps14_site` (Domain-Syntax) überführen | News `Detail.html`/`List/Item.html`, `Components/Person.html` | S |
+| R2 | Labels aus `EXT:xo` und `EXT:ps14_kist_news` in die Sprachdateien von `ps14_site` (Domain-Syntax) überführen (News erledigt mit Schritt 2.6, 2026-11-27; offen: `Components/Person.html`) | `Components/Person.html` | S |
 | R3 | ~~`xo:`-Namespace (Altlast der XO-Extension) entfernen~~ erledigt mit dem Content Block Timeline (2026-11-24) | `Partials/Timeline/Elements.html` | – |
 | R4 | `f:format.raw` in den ke_search-Templates prüfen und, wo möglich, durch sichere Ausgabe ersetzen | `Extensions/KeSearch/Templates/*`, `Partials/*` | S |
-| R5 | `/assets/...`-Pfade im geparkten TypoScript auf Vite umstellen (`vite:asset` im Template statt `importCss`/`importJs`) | `Configuration/TypoScript/Extensions/Step2/{KeSearch,News,Powermail,Pdf}` | S–M |
+| R5 | `/assets/...`-Pfade im geparkten TypoScript auf Vite umstellen (`vite:asset` im Template statt `importCss`/`importJs`) (News erledigt mit Schritt 2.6) | `Configuration/TypoScript/Extensions/Step2/{KeSearch,Powermail,Pdf}` | S–M |
 
 ## Q · Betrieb und Qualität
 

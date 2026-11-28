@@ -1,0 +1,13 @@
+// Links of the link handler "txNews" (see page.tsconfig) to the detail page
+config.recordLinks.txNews {
+  typolink {
+    parameter = {$news.pages.detail}
+    additionalParams.data = field:uid
+    additionalParams.wrap = &tx_news_pi1[controller]=News&tx_news_pi1[action]=detail&tx_news_pi1[news]=|
+  }
+}
+
+// Detail page: title of the news as last item of the breadcrumb
+[request && traverse(request.getQueryParams(), 'tx_news_pi1/news') > 0]
+  navigation.breadcrumb.dataProcessing.20 = Kist\News\DataProcessing\BreadcrumbProcessor
+[END]

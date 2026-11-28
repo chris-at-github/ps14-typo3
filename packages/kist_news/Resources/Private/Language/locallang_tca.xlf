@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2026-11-27T00:00:00Z" product-name="kist_news">
+    <header/>
+    <body>
+      <trans-unit id="news.type.event">
+        <source>Event</source>
+      </trans-unit>
+      <trans-unit id="news.no-detail">
+        <source>No detail page</source>
+      </trans-unit>
+      <trans-unit id="news.no-detail.description">
+        <source>The card is shown without a link to the detail page.</source>
+      </trans-unit>
+      <trans-unit id="news.location">
+        <source>Location</source>
+      </trans-unit>
+      <trans-unit id="news.event-startdate">
+        <source>Event start date</source>
+      </trans-unit>
+      <trans-unit id="news.event-enddate">
+        <source>Event end date</source>
+      </trans-unit>
+      <trans-unit id="news.event-starttime">
+        <source>Event start time</source>
+      </trans-unit>
+      <trans-unit id="news.event-endtime">
+        <source>Event end time</source>
+      </trans-unit>
+      <trans-unit id="news.event-link">
+        <source>Link</source>
+      </trans-unit>
+      <trans-unit id="news.layout">
+        <source>Layout (card)</source>
+      </trans-unit>
+      <trans-unit id="news.layout.0">
+        <source>Default</source>
+      </trans-unit>
+      <trans-unit id="news.layout.1">
+        <source>Transparent background</source>
+      </trans-unit>
+      <trans-unit id="news.layout.2">
+        <source>Blue background</source>
+      </trans-unit>
+      <trans-unit id="news.layout.3">
+        <source>Event (grey background)</source>
+      </trans-unit>
+      <trans-unit id="news.layout.4">
+        <source>Event (blue background)</source>
+      </trans-unit>
+      <trans-unit id="news.palette.event-date">
+        <source>Dates</source>
+      </trans-unit>
+      <trans-unit id="news.palette.location">
+        <source>Location</source>
+      </trans-unit>
+      <trans-unit id="news.palette.appearance">
+        <source>Appearance</source>
+      </trans-unit>
+      <trans-unit id="link-handler">
+        <source>News</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

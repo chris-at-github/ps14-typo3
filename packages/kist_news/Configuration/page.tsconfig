@@ -1,0 +1,23 @@
+# Links to news in the RTE and link fields (identifier "txNews" as in v12, existing links use it)
+TCEMAIN.linkHandler.txNews {
+    handler = TYPO3\CMS\Backend\LinkHandler\RecordLinkHandler
+    label = LLL:EXT:kist_news/Resources/Private/Language/locallang_tca.xlf:link-handler
+    configuration {
+        table = tx_news_domain_model_news
+    }
+    scanAfter = url
+}
+
+# Defaults of the news folder (card layout) and the event folder (type event)
+[246 in tree.rootLineIds]
+    TCAdefaults.tx_news_domain_model_news {
+        tx_kistnews_layout = 1
+    }
+[END]
+
+[249 in tree.rootLineIds]
+    TCAdefaults.tx_news_domain_model_news {
+        type = 3
+        tx_kistnews_layout = 1
+    }
+[END]

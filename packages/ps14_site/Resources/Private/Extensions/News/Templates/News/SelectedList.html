@@ -1,7 +1,8 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:vite="http://typo3.org/ns/Praetorius/ViteAssetCollector/ViewHelpers" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="General" />
 
 <f:section name="Main">
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/modules/news.scss" />
     <f:if condition="{news}">
         <ul class="card--container {additionalClass}">
             <f:for each="{news}" as="newsItem" iteration="iterator">

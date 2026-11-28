@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2026-11-27T00:00:00Z" product-name="kist_news">
+    <header/>
+    <body>
+      <trans-unit id="date.format.date">
+        <source>dd MMMM, yyyy</source>
+      </trans-unit>
+      <trans-unit id="date.format.time">
+        <source>g:i A</source>
+      </trans-unit>
+      <trans-unit id="date.date">
+        <source>:startdate</source>
+      </trans-unit>
+      <trans-unit id="date.day-range">
+        <source>:startmonth :startday to :endday, :startyear</source>
+      </trans-unit>
+      <trans-unit id="date.date-range">
+        <source>:startdate to|:enddate</source>
+      </trans-unit>
+      <trans-unit id="date.time-range">
+        <source>:startdate,|:starttime to :endtime</source>
+      </trans-unit>
+      <trans-unit id="date.time">
+        <source>:startdate,|:starttime</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

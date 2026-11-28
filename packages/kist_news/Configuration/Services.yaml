@@ -1,0 +1,15 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Kist\News\:
+    resource: '../Classes/*'
+
+  Kist\News\Hooks\EventDateHook:
+    public: true
+
+  # Instantiated by the ContentDataProcessor via its class name (TypoScript)
+  Kist\News\DataProcessing\BreadcrumbProcessor:
+    public: true

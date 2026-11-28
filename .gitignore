@@ -2,6 +2,7 @@
 /vendor/
 /packages/*
 !/packages/ps14_site/
+!/packages/kist_news/
 /node_modules/
 
 # TYPO3 generierte Artefakte (Symlinks / Caches)

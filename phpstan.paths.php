@@ -22,6 +22,9 @@ $candidates = [
     'packages/ps14_site/Configuration',
     'packages/ps14_site/ext_localconf.php',
     'packages/ps14_textmedia/Configuration',
+    'packages/kist_news/Classes',
+    'packages/kist_news/Configuration',
+    'packages/kist_news/ext_localconf.php',
 ];
 
 return [

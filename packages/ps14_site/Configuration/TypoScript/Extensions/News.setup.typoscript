@@ -1,0 +1,97 @@
+// News (Site Set georgringer/news, Einstellungen in config/sites/ps14/settings.yaml).
+// Das sys_template der Startseite loescht Konstanten und Setup (clear = 3, aus v12) und damit auch das TypoScript der
+// Site Sets -> Setup des Sets hier importieren (die Settings des Sets stehen weiter als Konstanten bereit).
+// Kein Set georgringer/news-sitemap: es laedt typo3/seo-sitemap mit dem PageTypeSuffix "sitemap.xml", der mit der
+// statischen Route /de/sitemap.xml eine Endlosschleife bildet -> News-Sitemap wie in v12 (siehe unten).
+@import 'EXT:news/Configuration/Sets/News/setup.typoscript'
+@import 'EXT:news/Configuration/TypoScript/SeoSitemap/setup.typoscript'
+@import 'EXT:kist_news/Configuration/TypoScript/setup.typoscript'
+
+plugin.tx_news {
+  view {
+    layoutRootPaths {
+      110 = EXT:ps14_site/Resources/Private/Extensions/News/Layouts/
+    }
+
+    templateRootPaths {
+      110 = EXT:ps14_site/Resources/Private/Extensions/News/Templates/
+    }
+
+    // Bausteine aus ps14_foundation (Header, Media) und ps14_site (Components/Card, Media/Rendering)
+    partialRootPaths {
+      100 = EXT:ps14_foundation/Resources/Private/Partials/
+      105 = EXT:ps14_site/Resources/Private/Partials/
+      110 = EXT:ps14_site/Resources/Private/Extensions/News/Partials/
+    }
+  }
+
+  settings {
+    cssFile >
+    displayDummyIfNoMedia = 0
+    analytics >
+    detail {
+      // Detail-Plugin hat keinen Startpunkt -> ab news 13 wuerde jede News abgelehnt (bis news 11 wurde die Pruefung dann uebersprungen)
+      checkPidOfNewsRecord = 0
+      showSocialShareButtons = 0
+    }
+
+    list {
+      paginate.insertAbove = 0
+      paginate.insertBelow = 0
+    }
+
+    pictureSettings {
+      detail {
+        width = 720
+        cropVariant = default
+        mediaQueries {
+          992 {
+            maxWidth = 570
+            cropVariant = default
+            mediaQuery = (min-width: 992px)
+          }
+          768 {
+            width = 460
+            cropVariant = default
+            mediaQuery = (min-width: 768px)
+          }
+          576 {
+            width = 720
+            cropVariant = default
+            mediaQuery = (min-width: 576px)
+          }
+          0 {
+            width = 530
+            cropVariant = default
+            mediaQuery = (min-width: 0px)
+          }
+        }
+      }
+
+      card {
+        width = 530
+        cropVariant = thumbnail
+        mediaQueries {
+          576 {
+            width = 360
+            cropVariant = thumbnail
+            mediaQuery = (min-width: 576px)
+          }
+          0 {
+            width = 530
+            cropVariant = thumbnail
+            mediaQuery = (min-width: 0px)
+          }
+        }
+      }
+    }
+  }
+}
+
+// Sitemap: nur News mit Detailseite (Typ 0, ohne "Keine Detailseite") aus dem News-Ordner
+plugin.tx_seo.config.xmlSitemap.sitemaps.news.config {
+  pid = 246
+  url.pageId = {$news.pages.detail}
+  excludedTypes = 1,2,3
+  additionalWhere = tx_kistnews_no_detail = 0
+}

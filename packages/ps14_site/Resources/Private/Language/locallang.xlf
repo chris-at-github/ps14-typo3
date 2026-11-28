@@ -51,6 +51,18 @@
       <trans-unit id="address.social">
         <source>Follow us</source>
       </trans-unit>
+      <trans-unit id="news.readmore">
+        <source>More information</source>
+      </trans-unit>
+      <trans-unit id="news.related">
+        <source>Related News</source>
+      </trans-unit>
+      <trans-unit id="news.date-pattern">
+        <source>dd MMMM, yyyy</source>
+      </trans-unit>
+      <trans-unit id="news.month-pattern">
+        <source>MMMM, yyyy</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

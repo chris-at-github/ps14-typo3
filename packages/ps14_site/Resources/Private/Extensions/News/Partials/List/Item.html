@@ -115,7 +115,7 @@
 
 <f:section name="Date">
     <time class="card--date" datetime="{f:format.date(date:newsItem.datetime, format:'Y-m-d')}">
-        <f:format.date format="{f:translate(key: 'date.format.shortdate', domain: 'ps14_foundation.frontend')}">{newsItem.datetime}</f:format.date>
+        <f:format.date pattern="{f:translate(key: 'news.month-pattern', domain: 'ps14_site.messages')}">{newsItem.datetime}</f:format.date>
     </time>
 </f:section>
 
@@ -144,7 +144,7 @@
 <f:section name="ReadMore">
     <f:if condition="{newsItem.internalurl} && {newsItem.type} != 1">
         <f:link.typolink parameter="{newsItem.internalurl}" class="card--readmore">
-            <span><f:translate key="LLL:EXT:ps14_kist_news/Resources/Private/Language/locallang.xlf:action.readmore" /></span><fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/arrow-right.svg" />
+            <span><f:translate key="news.readmore" domain="ps14_site.messages" /></span><fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/arrow-right.svg" />
         </f:link.typolink>
     </f:if>
 </f:section>
