@@ -94,15 +94,16 @@ denselben Regeln, haben aber eigene Zuständigkeiten (siehe `CLAUDE.md`).
 - Liefert die Extension TypoScript, bekommt sie ein Site Set
   (`Configuration/Sets/<Name>/config.yaml`, `name: ps14/<name>`,
   `setup.typoscript`, ggf. `settings.definitions.yaml` statt Konstanten).
-  Das Set hängt **nicht** von `foundation/settings` ab: Ladereihenfolge
-  Extension > `ps14_foundation` > `ps14_site`. Eingetragen wird es in
-  `ps14_site/Configuration/Sets/Site/config.yaml` vor `foundation/settings`.
-  Verweise auf Objekte der Foundation nur als Referenz (`=<`, zur Laufzeit
-  aufgelöst), nie als Kopie (`<`).
-- Bestehende Extensions ohne Set (z. B. `ps14_container`, `ps14_menu`)
-  werden bis zur Umstellung per `@import` in
-  `ps14_site/Configuration/TypoScript/Extensions/<ExtensionKeyPascalCase>.setup.typoscript`
-  eingebunden (z. B. `Ps14Container.setup.typoscript`).
+  Eigene Extensions (ps14-Pakete und Projekt-Extensions) bauen auf
+  `ps14_foundation` auf: das Set hängt von `foundation/settings` ab und
+  darf sie überschreiben. Ladereihenfolge: Fremd-Extensions >
+  `ps14_foundation` > eigene Extensions > `ps14_site`.
+- Eingetragen wird das Set in
+  `ps14_site/Configuration/Sets/Site/config.yaml` unter `dependencies`
+  nach `foundation/settings`. Projekt-Anpassungen (z. B. Template-Pfade mit
+  Key `120`) bleiben in
+  `ps14_site/Configuration/TypoScript/Extensions/<ExtensionKeyPascalCase>.setup.typoscript`,
+  ohne `@import` des Set-Setups.
 
 ## Inhaltselemente und Templates
 

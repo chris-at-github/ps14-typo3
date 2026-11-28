@@ -144,3 +144,17 @@ HTML vorher/nachher (Task 1), `sitemap.xml` ohne Selbstaufruf, Lint.
   eigenes Set umstellen (je Paket-Release).
 - `composer.lock` der Vorlage nach dem Release (`ddev composer update
   'ps14/*'`) committen, nicht mit Path-Eintrag.
+
+### Eigene Pakete als Sets (2026-11-28)
+
+- Entscheidung: eigene Extensions (ps14-Pakete, Projekt-Extensions) bauen
+  auf `ps14_foundation` auf und laden danach (Fremd-Extensions >
+  Foundation > eigene Extensions > Sitepackage); Grund: z. B.
+  `ps14_textmedia` überschreibt `tt_content.textpic` der Foundation.
+- Releases mit Set `ps14/<name>` (hängt von `foundation/settings` ab):
+  `ps14_address`, `ps14_container`, `ps14_downloads`, `ps14_textmedia`
+  14.1.0, `ps14_menu`, `ps14_modules` 14.2.0.
+- Vorlage: `site/settings` mit `ps14/container`, `ps14/menu`;
+  Importdateien `Ps14Container`/`Ps14Menu` entfernt; Regeln angepasst.
+  56 URLs identisch mit dem Stand davor.
+

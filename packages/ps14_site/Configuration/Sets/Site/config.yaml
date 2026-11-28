@@ -1,6 +1,9 @@
 name: site/settings
 label: 'Site Settings'
-# Load order: extensions > ps14_foundation > ps14_site (later sets override earlier ones).
-# Add the sets of the extensions of the project in front of foundation/settings.
+# Load order: third-party extensions > ps14_foundation > own extensions (ps14 packages, project extensions)
+# > ps14_site (later sets override earlier ones). Third-party sets go in front of foundation/settings,
+# own extensions depend on foundation/settings themselves and follow it.
 dependencies:
   - foundation/settings
+  - ps14/container
+  - ps14/menu
