@@ -34,6 +34,13 @@ Placeholders: **`<old>`** old project (e.g. `~/www/kist-escherich-com`),
 `creating-typo3-projects`), **`<provider>`** DDEV provider for production
 (e.g. `prod-v12`).
 
+**Applies to every installation.** KIST is only the reference: steps that
+belong to an optional extension or tool — e.g. ke_search (search index),
+in2mcp (local MCP server), news, a DDEV pull provider — run **only if the
+project has it**. Check first (`ddev typo3 extension:list`, for MCP
+`claude mcp get in2mcp`) and skip the step otherwise; never install
+something just to follow the skill.
+
 ## Steps
 
 Ask before each step that goes beyond the user's request (see `CLAUDE.md`).
@@ -120,7 +127,8 @@ Plans live in `<project>/docs/plans/`, one feature branch per task.
   runs on the server (credentials: `.env` first, then `additional.php`;
   password never on the command line). Reserve `prod` for the new production.
 - Test the provider without a dump first (check mode, `rsync -n`).
-- Every pull replaces `be_users` and with it the in2mcp API key (hash in
+- If the project uses in2mcp: every pull replaces `be_users` and with it the
+  in2mcp API key (hash in
   `be_users.in2mcp_apikey`). Afterwards create a new key and register the
   server again, passing the key through a shell variable — never print it:
   `KEY=$(ddev typo3 in2mcp:apikey <user> | tr -d '\r' | grep -oE
@@ -239,17 +247,18 @@ the status table of its plan.
 3. **Fresh data**: `ddev snapshot --name <point>-<task>-<date>`,
    `ddev pull <provider> -y`, `ddev exec vendor/bin/ps14-migrate`; check the
    numbers against the inventory.
-4. **After every pull**: register a new in2mcp API key (step 4) — the pull
-   replaced `be_users`.
+4. **After every pull**, if the project uses in2mcp: register a new API key
+   (step 4) — the pull replaced `be_users`.
 5. **Frontend** on the real data; lint and commit per section.
 6. **Indexes and caches**: the reference index is rebuilt by
-   `ps14-migrate`; rebuild other indexes the point depends on (e.g.
-   `ke_search:indexing`) and flush caches.
+   `ps14-migrate`; rebuild other indexes the point depends on, only if the
+   extension is installed (e.g. `ke_search:indexing` with ke_search), and
+   flush caches.
 7. **Compare with live** (step 6): structurally per page and language, head
    data, sitemaps, AJAX; fix or document every deviation in the plan.
 8. **Before every commit**: `ddev exec npm run lint` and the diff of
    `config/system/settings.php` (TYPO3 writes effective local values, e.g.
-   in2mcp) — commit only the intended blocks.
+   of in2mcp if installed) — commit only the intended blocks.
 9. **Docs**: plan status, optimisation list, skill learnings (on `main`, then
    `git merge main` into the customer branch and the feature branch).
 10. **Merge** into the customer branch only after approval: squash, check
