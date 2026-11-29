@@ -23,9 +23,10 @@ final readonly class LineChartDataProvider
      */
     public function provide(Chart $chart, iterable $values): array
     {
+        // array_values: an ObjectStorage keeps its hash keys, the labels would become a JSON object instead of a list
         $values = array_map(
             fn(ChartValue $value): array => $this->flexFormService->convertFlexFormContentToArray($value->getPiFlexform()),
-            [...$values],
+            array_values([...$values]),
         );
 
         return [

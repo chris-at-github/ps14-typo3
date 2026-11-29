@@ -32,7 +32,9 @@ Detailansicht und Teaser. Ersetzt die v12-Extensions `entity`,
 - Datenübernahme aus v12: Pre-/Post-SQL in `config/migration/sql/`,
   Upgrade-Wizards `kistProduct_*` (Plugins, CType Keyfacts, `tablenames`,
   Elements → Merkmale/Legende, Backend-Gruppen, Chart-Felder
-  `dataset<uid>`, Überschrift der Teaser).
+  `dataset<uid>`, Überschrift der Teaser, Kategorien der Übersetzungen).
+- Kategorien gelten für alle Sprachen (`l10n_mode` `exclude`): die
+  Übersetzung übernimmt sie vom Original (v12: je Sprache gepflegt).
 - Routing: Route-Enhancer `KistProduct` in der Site-Konfiguration
   (`/{product}` über `slug`).
 - Frontend-Bausteine (Card, Hero, Marker, Teaser, Filter, Styles, JS) liegen

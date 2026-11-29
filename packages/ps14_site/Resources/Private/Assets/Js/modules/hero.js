@@ -34,11 +34,13 @@
           navContainer: (navigation !== null ? navigation.querySelector('ul') : false),
           onInit: function() {
             xna.addSliderInitializedClass(node);
-            xna.fixFocusInSlider(node, slider);
             xna.fixSliderControls(node, controls);
             xna.fixSliderNavigation(node, navigation);
           }
         });
+
+        // onInit laeuft synchron in tns(), dort ist slider noch nicht zugewiesen
+        xna.fixFocusInSlider(node, slider);
 
         // Event CeGallery_AfterSliderInitialize ausfuehren
         xna.fireEvent('CeHero_AfterSliderInitialize', {node: node, slider: slider});

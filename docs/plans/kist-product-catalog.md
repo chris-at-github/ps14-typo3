@@ -285,6 +285,12 @@ Skill-Learnings, Plan, Merge nach `kist-escherich` (nach Freigabe).
 - Body-Klasse der Detailansicht `page--layout-0` ohne `page` und
   Detail-Links auf die Seite der gespeicherten Produktreihe (auch bei
   Quelle `records`) wie live übernommen (v12-Eigenheiten).
+- Kategorien der Produkte (2026-11-29, Entscheidung des Nutzers nach dem
+  MCP-Test): `l10n_mode` `exclude`, die Übersetzung übernimmt sie vom
+  Original. Wizard `kistProduct_categoryTranslationMigration` gleicht die
+  v12-Daten an (7 von 86 Übersetzungen wichen ab, meist fehlende
+  Produktfamilie oder Filterwerte; UNIMASTER 160 und SMART ION 100 hatten
+  eigene Filterwerte).
 
 # Learnings für die Skills (eingetragen 2026-11-29, 1e08311)
 

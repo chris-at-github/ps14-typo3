@@ -121,6 +121,50 @@ Datenbank.
 - [ ] Standort-Datensatz der Ansprechpartner (`kist_contact`) öffnet ohne
       Fehler (gleicher `ORDER BY`-Fix).
 
+### Redaktionelle Abläufe (per MCP geprüft, 2026-11-29)
+
+Testprodukt [269] „Testprodukt MCP“ (Übersetzung [270]) per `in2mcp`
+angelegt, geprüft per `curl` und `SELECT`, danach gelöscht (Papierkorb).
+Fast alle Produktlisten haben die Quelle „records“: Ein neues Produkt
+erscheint dort erst nach Auswahl im Plugin. Nach Kategorie listen nur
+Steuergeräte [70] und Zubehör [165].
+
+- [x] Neues Produkt, Hauptkategorie Steuergeräte (80) → erscheint im
+      Listing [70], Detailseite
+      `/de/produkte/reinigung/steuergeraete/testprodukt-mcp` mit HTTP 200.
+- [x] Alle Felder mit „X“ befüllt → im Frontend: Untertitel,
+      Beschreibung, technische Daten, Optionen, Beschreibung der Merkmale,
+      Merkmal (Titel, Beschreibung), Druckluftdaten, Bilder (Alt-Text,
+      Titel), Zeichnung (Titel), Keyfacts, Technologie, passende Produkte,
+      SEO-Titel, Meta-, OG- und X-Felder. Nicht ausgegeben, wie in v12:
+      Variantentitel, Kurzbeschreibung, Beschreibung der Zeichnung.
+      Nicht geprüft: Diagrammwerte (Chart-Werte, siehe Backend).
+- [x] Übersetzung → `/en/products/cleaning/control-units/test-product-mcp`
+      mit englischen Texten, englischem Merkmal und übersetzten Keyfacts;
+      Canonical und Hreflang de/en/x-default korrekt.
+- [x] `l10n_mode = exclude`: Keyfacts (MM), Priorität, Änderungshäufigkeit,
+      `no_follow` und Hauptkategorie im Original geändert → in der
+      Übersetzung übernommen.
+- [x] Zusätzliche Kategorie Zubehör (11) → erscheint im Listing [165]
+      (Quelle Kategorien), nicht im records-Listing 2D.
+      Befund (wie v12): Die Übersetzung behielt ihre alten Kategorien, das
+      Produkt fehlte im englischen Listing. **Geändert:** `categories` mit
+      `l10n_mode` `exclude` plus Wizard
+      `kistProduct_categoryTranslationMigration` (7 Übersetzungen
+      angeglichen); erneut per MCP geprüft → Übersetzung übernimmt die
+      Kategorie, Produkt erscheint im englischen Listing.
+- [x] Filterkategorie: Filter mit 31 bzw. 32 abgeschickt → Liste zeigt nur
+      das Testprodukt (plus Karte „Individuelles Produkt“).
+- [x] Filteroptionen: eine Option (31) → kein Filter; zwei Optionen (31,
+      32) → Gruppe „Absaugung“ mit beiden Optionen.
+- [x] Hauptkategorie bestimmt Canonical (de/en) und Sitemap-URL; Wechsel
+      auf Zubehör → Canonical `/de/produkte/zubehoer/testprodukt-mcp`.
+- [x] Fremdverlinkung: Aus dem Listing einer Nebenkategorie wird auf die
+      Seite dieses Listings verlinkt, der Canonical zeigt auf die
+      Hauptkategorie — identisch mit live (`taifun-clean-015` über 2D).
+- [ ] Nur im Browser/Backend: Backend-Formular (Kategoriebaum, Anzeige der
+      `l10n_mode`-Felder in der Übersetzung), Filter per Klick.
+
 ## Suche
 
 ### Suchfeld im Header
@@ -162,6 +206,7 @@ Datenbank.
 
 | Bereich | Getestet am | Von | Auffälligkeiten |
 |---|---|---|---|
-| Produkte Frontend | | | |
+| Produkte Frontend | 2026-11-29 | Nutzer | Bilder auf „Individuelles Produkt“ unbegrenzt (Typ `image` mit Core-Markup); Hero-Slider, Lightbox und Diagramm ohne Funktion (`hero.js` brach alle folgenden `documentLoaded`-Skripte ab); danach Diagramm mit `labels.slice is not a function` (Labels als JSON-Objekt statt Liste, `LineChartDataProvider`) — behoben auf `feature/product-frontend-fixes`, Diagrammdaten aller 26 Detailseiten de/en identisch mit live, erneut prüfen |
+| Produkte Redaktion (MCP) | 2026-11-29 | Claude | Kategorien der Übersetzung wurden nicht synchronisiert (wie v12) — jetzt vom Original übernommen |
 | Produkte Backend | | | |
 | Suche | | | |

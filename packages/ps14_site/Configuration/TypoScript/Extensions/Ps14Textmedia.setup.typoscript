@@ -2,7 +2,7 @@
 // Key 120: 110 belegt ps14_site bereits ueber lib.contentElement (Templates/Content/, Partials/)
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Text & Bild und Bilder behalten das KIST-Markup (Templates/Content/TextImage.html bzw. Core-Template Image)
+// Text & Bild und Bilder behalten das KIST-Markup (Templates/Content/TextImage.html bzw. Image.html)
 tt_content.textpic.templateName = TextImage.html
 
 tt_content.image {

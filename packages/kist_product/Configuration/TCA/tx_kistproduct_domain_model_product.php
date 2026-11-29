@@ -250,6 +250,7 @@ return [
         ],
         'categories' => [
             'exclude' => true,
+            'l10n_mode' => 'exclude',
             'label' => $languageFile . 'product.categories',
             'config' => [
                 'type' => 'category',
