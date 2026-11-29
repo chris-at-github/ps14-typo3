@@ -53,6 +53,7 @@ Feature-Branch. Neue Funde während der Migration hier ergänzen.
 | P16 | Produktkatalog: Templates auf `co:`-Komponenten und BEM umstellen (Markup v12 übernommen: `product--*`, `card--*`, `filter-item--*`, `chart--*`), Inline-`<script>` für `xna.l10n`/`xna.settings.charts` durch Daten-Attribute ersetzen; Filter-JS (`components/filter.js`) mit dem Produkt-JS vereinfachen | Vorlage, weniger Sonderfälle | M |
 | P17 | Produktkatalog: Altspalten der v12-Tabellen (`cruser_id`, `t3ver_count`, `t3ver_tstamp`, `t3ver_move_id`) per Schema-Analyzer entfernen; danach `tx_foundation_domain_model_elements` löschen (nach Schritt 2.4 ohne Nutzer, Entscheidung 5) | sauberes Schema | S |
 | P18 | Produktkatalog: Technische Zeichnungen im Layout „Reinigungsmaschinen“ nutzen in v14 die Bildgrößen der anderen Layouts (v12 verlinkte wegen eines falschen Settings-Pfads das Original); mit dem Kunden abstimmen, ob das so bleibt | bewusste Abweichung bestätigen | S |
+| P19 | Suche (Schritt 2.8): Der Produkt-Indexer schreibt weiter den v12-Index-Typ `tx_entity_domain_model_entity`, weil er in der Klasse `search--result-list-item-type-…` der Ergebnisliste steckt. Eigenen Typ (z. B. `kistproduct`) einführen, Indexer-Konfiguration [2], Template-Klasse und SCSS anpassen | sprechender Typ ohne v12-Tabellenname | S |
 
 ## R · Altlasten in den geparkten Dateien (Task 6)
 

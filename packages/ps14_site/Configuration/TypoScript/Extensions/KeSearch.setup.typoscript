@@ -1,0 +1,21 @@
+// Suche (Set tpwd/ke_search): Templates im v12-Markup (Resources/Private/Extensions/KeSearch/), Bausteine aus
+// ps14_foundation und ps14_site; eigenes CSS/JS per vite:asset im Template statt cssFile
+plugin.tx_kesearch_pi1 {
+  view {
+    templateRootPaths.110 = EXT:ps14_site/Resources/Private/Extensions/KeSearch/Templates/
+    partialRootPaths {
+      100 = EXT:ps14_foundation/Resources/Private/Partials/
+      105 = EXT:ps14_site/Resources/Private/Partials/
+      110 = EXT:ps14_site/Resources/Private/Extensions/KeSearch/Partials/
+    }
+  }
+
+  cssFile >
+}
+
+// Die Ergebnisliste kopiert die Pfade von pi1 im Set der Extension (vor dieser Datei): hier erneut kopieren
+plugin.tx_kesearch_pi2 {
+  view.templateRootPaths < plugin.tx_kesearch_pi1.view.templateRootPaths
+  view.partialRootPaths < plugin.tx_kesearch_pi1.view.partialRootPaths
+  cssFile >
+}

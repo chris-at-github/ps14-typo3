@@ -17,6 +17,9 @@ hooks:
         - exec-host: "cp -n .env.ddev .env 2>/dev/null || true"
 corepack_enable: false
 
+# Text extraction of PDF and Office files for the search index (ke_search: pdftotext, pdfinfo, catdoc, xls2csv)
+webimage_extra_packages: [poppler-utils, catdoc]
+
 # Key features of DDEV's config.yaml:
 
 # name: <projectname> # Name of the project, automatically provides

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c88892279edfd9a0ac3b32d0fb924b0a",
+    "content-hash": "25cc23155089ae9f4d51e49973f0d1ad",
     "packages": [
         {
             "name": "b13/container",
@@ -7299,6 +7299,86 @@
             "time": "2026-11-04T08:27:22+00:00"
         },
         {
+            "name": "tpwd/ke_search",
+            "version": "v7.5.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/tpwd/ke_search.git",
+                "reference": "9c2bb6a918dc6c4cad6ce154971e8497a1323025"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/tpwd/ke_search/zipball/9c2bb6a918dc6c4cad6ce154971e8497a1323025",
+                "reference": "9c2bb6a918dc6c4cad6ce154971e8497a1323025",
+                "shasum": ""
+            },
+            "require": {
+                "ext-pdo": "*",
+                "php": "^8.2 || ^8.3 || ^8.4 || ^8.5",
+                "typo3/cms-core": "^13 || ^14"
+            },
+            "replace": {
+                "teaminmedias-pluswerk/ke_search": "self.version",
+                "typo3-ter/ke_search": "self.version"
+            },
+            "require-dev": {
+                "ext-dom": "*",
+                "ext-json": "*",
+                "ext-libxml": "*",
+                "ext-zip": "*",
+                "friendsofphp/php-cs-fixer": "^3",
+                "phpstan/phpstan": "^2.2.2",
+                "phpunit/phpunit": "^11",
+                "typo3/cms-base-distribution": "^13 || ^14",
+                "typo3/cms-info": "^13 || ^14",
+                "typo3/cms-install": "^13 || ^14",
+                "typo3/cms-scheduler": "^13 || ^14",
+                "typo3/coding-standards": "^0.8.0",
+                "typo3/testing-framework": "^9.3"
+            },
+            "suggest": {
+                "typo3/cms-dashboard": "Use widgets in dashboard"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "Package": {
+                        "providesPackages": []
+                    },
+                    "version": "7.5.0",
+                    "web-dir": ".Build/web",
+                    "extension-key": "ke_search"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Tpwd\\KeSearch\\": "Classes"
+                },
+                "classmap": [
+                    "Classes"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0+"
+            ],
+            "description": "Faceted search - Search Extension for TYPO3, including faceting search functions.",
+            "homepage": "https://www.kesearch.de/",
+            "keywords": [
+                "TYPO3 CMS",
+                "faceted search",
+                "faceting",
+                "ke_search",
+                "kesearch",
+                "search"
+            ],
+            "support": {
+                "issues": "https://github.com/tpwd/ke_search/issues",
+                "source": "https://github.com/tpwd/ke_search/tree/v7.5.0"
+            },
+            "time": "2026-11-13T11:23:41+00:00"
+        },
+        {
             "name": "typo3/class-alias-loader",
             "version": "v2.0.1",
             "source": {
@@ -11214,7 +11294,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/ps14_migration",
-                "reference": "21f87d3766f76c8dbca9c5e0468de2cb98fe118d"
+                "reference": "db0d7891c5aeb402210301b60edea47239aa8a1d"
             },
             "require": {
                 "php": "^8.4",

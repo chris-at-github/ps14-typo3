@@ -6,6 +6,7 @@ label: 'Site Settings (KIST + ESCHERICH)'
 dependencies:
   - georgringer/news
   - georgringer/news-sitemap
+  - tpwd/ke_search
   - foundation/settings
   - ps14/address
   - ps14/container

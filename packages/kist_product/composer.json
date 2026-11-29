@@ -21,6 +21,9 @@
         "typo3/cms-core": "^14.3",
         "typo3/cms-extbase": "^14.3"
     },
+    "suggest": {
+        "tpwd/ke_search": "Indexer of the products for the search (ke_search 7)"
+    },
     "autoload": {
         "psr-4": {
             "Kist\\Product\\": "Classes/"

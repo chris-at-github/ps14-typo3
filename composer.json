@@ -48,6 +48,7 @@
         "ps14/ps14_modules": "^14.0@dev",
         "ps14/ps14_site": "^14.0@dev",
         "ps14/ps14_textmedia": "^14.0@dev",
+        "tpwd/ke_search": "^7.5",
         "typo3/cms-backend": "^14.3",
         "typo3/cms-belog": "^14.3",
         "typo3/cms-beuser": "^14.3",

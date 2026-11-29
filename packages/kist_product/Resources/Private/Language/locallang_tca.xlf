@@ -372,6 +372,9 @@
       <trans-unit id="chartvalue.values">
         <source>Values</source>
       </trans-unit>
+      <trans-unit id="indexer.product">
+        <source>Product indexer (kist_product)</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

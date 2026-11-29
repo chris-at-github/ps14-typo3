@@ -16,6 +16,8 @@ $EM_CONF[$_EXTKEY] = [
             'ps14_foundation' => '14.0.0-14.99.99',
         ],
         'conflicts' => [],
-        'suggests' => [],
+        'suggests' => [
+            'ke_search' => '7.5.0-7.99.99',
+        ],
     ],
 ];
