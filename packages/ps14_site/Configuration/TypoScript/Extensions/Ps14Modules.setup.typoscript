@@ -86,3 +86,6 @@ tt_content.ps14_hero {
     }
   }
 }
+
+// Bildgroessen des Heros auch fuer die Produktbilder (kist/product, KistProduct.setup.typoscript laedt vor dieser Datei)
+plugin.tx_kistproduct.settings.hero < tt_content.ps14_hero.settings.images.hero

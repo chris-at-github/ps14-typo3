@@ -194,9 +194,9 @@ TCAdefaults.tt_content {
   space_after_class.types.ps14_hero = none
   tx_foundation_variant.types.ps14_hero = 16-9
 
-  frame_class.types.entityproduct_keyfacts = 2
-  space_before_class.types.entityproduct_keyfacts = medium
-  space_after_class.types.entityproduct_keyfacts = large
+  frame_class.types.kistproduct_keyfacts = 2
+  space_before_class.types.kistproduct_keyfacts = medium
+  space_after_class.types.kistproduct_keyfacts = large
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

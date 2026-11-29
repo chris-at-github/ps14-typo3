@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fo="http://typo3.org/ns/Ps14/Foundation/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Item of the product accordion: header (identifier, title, expanded) and content (section "Content" of the given partial)</f:comment>
+<f:section name="Header">
+    <header class="accordion--header" id="product--{identifier}-header">
+        <button data-bs-toggle="collapse" data-bs-target="#product--{identifier}-container" aria-expanded="{f:if(condition: expanded, then: 'true', else: 'false')}" aria-controls="product--{identifier}-container">
+            {title}
+            <fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/chevron-down.svg" />
+        </button>
+    </header>
+</f:section>
+</html>

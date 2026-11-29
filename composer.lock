@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b735fe704bf6c13f90144e93243b64dd",
+    "content-hash": "c88892279edfd9a0ac3b32d0fb924b0a",
     "packages": [
         {
             "name": "b13/container",
@@ -1707,7 +1707,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/kist_contact",
-                "reference": "859ef3051622bf13126bea8a1f7f37b1285ea527"
+                "reference": "2872bd7b0b45297882d28463862728e133266786"
             },
             "require": {
                 "friendsoftypo3/tt-address": "^10.0",
@@ -1755,7 +1755,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/kist_news",
-                "reference": "f1409ffd222ee292f621948fe76c266d90ab1bb5"
+                "reference": "fbd14a5e366684ba003b8c56638a79d3728cbd94"
             },
             "require": {
                 "georgringer/news": "^14.1",
@@ -1789,6 +1789,52 @@
                 "TYPO3",
                 "extension",
                 "news"
+            ],
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "kist/product",
+            "version": "14.x-dev",
+            "dist": {
+                "type": "path",
+                "url": "./packages/kist_product",
+                "reference": "c38036145c652f70dd3b3feb6d641dd6b7a76ff7"
+            },
+            "require": {
+                "php": "^8.4",
+                "ps14/ps14_foundation": "^14.0",
+                "typo3/cms-core": "^14.3",
+                "typo3/cms-extbase": "^14.3"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "kist_product"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Kist\\Product\\": "Classes/"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Christian Pschorr",
+                    "email": "pschorr.christian@gmail.com"
+                }
+            ],
+            "description": "Product catalog of KIST: products with key facts, technical features, system installation and air consumption chart, product list with category filter, detail view and teaser.",
+            "homepage": "https://ps14.de/",
+            "keywords": [
+                "TYPO3",
+                "extension",
+                "product"
             ],
             "transport-options": {
                 "symlink": true,
@@ -3017,7 +3063,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/ps14_site",
-                "reference": "0e173d9ffbbf5f6f39ba7f4a87741ba282360fbb"
+                "reference": "ab7b971abc13e772067b15acff65d837b6c93aca"
             },
             "require": {
                 "php": "^8.4",
@@ -12524,6 +12570,7 @@
     "stability-flags": {
         "kist/contact": 20,
         "kist/news": 20,
+        "kist/product": 20,
         "ps14/ps14_address": 20,
         "ps14/ps14_component": 20,
         "ps14/ps14_container": 20,

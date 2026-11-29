@@ -467,10 +467,6 @@ $tx-product-frontend-layout-show: true !default;
             .product--air-consumption-media img {
                 @extend %image-responsive;
             }
-
-            .product--air-consumption-fallback-media {
-                display: none;
-            }
         }
 
         // .product--media {
@@ -478,11 +474,6 @@ $tx-product-frontend-layout-show: true !default;
         //		z-index: 5;
         //	}
         // }
-
-        .product--air-consumption-fallback {
-            height: 0;
-            overflow: hidden;
-        }
 
         .tobii.tobii--theme-technical-drawing {
             .tobii__slide {

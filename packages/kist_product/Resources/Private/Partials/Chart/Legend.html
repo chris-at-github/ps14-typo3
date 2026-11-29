@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:section name="Main">
+    <f:if condition="{chart.datasetTitle}">
+        <header class="chart--legend-title">{chart.datasetTitle}</header>
+    </f:if>
+    <ul>
+        <f:for each="{chart.datasets}" as="dataset">
+            <li>
+                <span class="chart--legend-item-color" style="background: {dataset.color};"></span>
+                <span class="chart--legend-item-title">{dataset.title}</span>
+            </li>
+        </f:for>
+    </ul>
+</f:section>
+</html>

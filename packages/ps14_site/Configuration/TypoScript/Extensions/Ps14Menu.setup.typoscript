@@ -189,3 +189,24 @@ block.teaserSubNavigation {
     }
   }
 }
+
+// Teaser der Technologie-Seite eines Produkts (kist/product, Detailansicht): Markup und Einstellungen des Teasers
+// "teaser-technology" (Partials/Teaser/Layout/Technology); hier, weil die lib-Objekte oben definiert sind
+lib.kistProductTechnology = FLUIDTEMPLATE
+lib.kistProductTechnology {
+  file = EXT:kist_product/Resources/Private/Templates/Content/Technology.html
+  partialRootPaths {
+    100 = EXT:ps14_foundation/Resources/Private/Partials/
+    110 = EXT:ps14_site/Resources/Private/Partials/
+  }
+
+  settings < lib.siteTeaserSettings
+
+  dataProcessing.10 = menu
+  dataProcessing.10 {
+    special = list
+    special.value.field = technology
+    includeNotInMenu = 1
+    dataProcessing < lib.siteTeaserMenuItemProcessing
+  }
+}

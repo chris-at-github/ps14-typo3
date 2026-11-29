@@ -1,0 +1,127 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:section name="Main">
+        <div class="product--header ce-header ce-frame ce-frame--layout-0 ce-frame--outer ce-frame--space-before-auto ce-frame--space-after-auto">
+            <div class="ce-frame--inner">
+                <f:render partial="Product/Header" section="Main" arguments="{_all}" />
+            </div>
+        </div>
+
+        <f:if condition="{product.images}">
+            <div class="ce-frame ce-frame--layout-4 ce-frame--outer {f:if(condition: '{product.images -> f:count()} == 1', then: 'ce-hero', else: 'ce-hero-slider')} ce-hero--16-9 ce-frame--space-before-auto ce-frame--space-after-auto">
+                <div class="ce-frame--inner">
+                    <f:render partial="Product/Images" section="Main" arguments="{images: product.images, settings: settings.hero}" />
+                </div>
+            </div>
+        </f:if>
+
+        <f:if condition="{product.keyFacts}">
+            <div class="product--keyfacts ce-frame ce-frame--layout-0 ce-frame--class-2 ce-entityproduct-keyfact ce-frame--outer ce-frame--space-before-medium ce-frame--space-after-large">
+                <div class="ce-frame--inner">
+                    <f:render partial="KeyFact/Header" section="Main" arguments="{title: '{f:translate(key: \'product.key-facts\', domain: \'kist_product.messages\')}', titleType: 2}" />
+                    <f:render partial="KeyFact/Listing" section="Main" arguments="{keyFacts: product.keyFacts}" />
+                </div>
+            </div>
+        </f:if>
+
+        <f:if condition="{product.longDescription}">
+            <div class="product--long-description ce-frame ce-frame--layout-0 ce-frame--outer ce-frame--space-before-auto ce-frame--space-after-auto">
+                <div class="ce-frame--inner">
+                    <header class="ce-header ce-header--layout-2">
+                        <h2><f:translate key="product.long-description" domain="kist_product.messages" /></h2>
+                    </header>
+                    <f:format.html>{product.longDescription}</f:format.html>
+                </div>
+            </div>
+        </f:if>
+
+        <f:if condition="{product.media}">
+            <div class="product--media ce-frame ce-frame--layout-4 ce-frame--outer {f:if(condition: '{product.media -> f:count()} == 1', then: 'ce-hero', else: 'ce-hero-slider')} ce-hero--16-9 ce-frame--space-before-medium ce-frame--space-after-auto">
+                <div class="ce-frame--inner">
+                    <f:render partial="Product/Media" section="Main" arguments="{media: product.media, mediaPreview: product.mediaPreview, settings: settings}" />
+                </div>
+            </div>
+        </f:if>
+
+        <f:if condition="{product.technicalFeaturesDescription}">
+            <div class="product--technical-features-description ce-frame ce-frame--layout-0 ce-frame--class-0 ce-frame--outer ce-frame--space-before-medium ce-frame--space-after-medium">
+                <div class="ce-frame--inner">
+                    <header class="ce-header ce-header--layout-2">
+                        <h2><f:translate key="product.technical-features" domain="kist_product.messages" /></h2>
+                    </header>
+                    <f:render partial="Product/TechnicalFeatures" section="Description" arguments="{_all}" />
+                </div>
+            </div>
+        </f:if>
+
+        <f:if condition="{product.technicalFeatures}">
+            <div class="product--technical-features ce-frame ce-frame--layout-0 ce-frame--class-4 ce-frame--outer ce-frame--space-before-medium ce-frame--space-after-large">
+                <div class="ce-frame--inner">
+                    <f:render partial="Product/TechnicalFeatures" section="Listing" arguments="{_all}" />
+                </div>
+            </div>
+        </f:if>
+
+        <f:if condition="{product.technology}">
+            <div class="product--technology ce-frame ce-teaser-frontend ce-teaser-frontend--technology ce-frame--layout-4 ce-frame--variant-1 ce-frame--outer ce-frame--space-before-large ce-frame--space-after-auto">
+                <div class="ce-frame--inner">
+                    <f:render partial="Product/Technology" section="Main" arguments="{_all}" />
+                </div>
+            </div>
+        </f:if>
+
+        <div class="ce-frame ce-frame--layout-0 ce-frame--outer ce-frame--space-before-medium ce-frame--space-after-auto">
+            <div class="ce-frame--inner">
+                <ul class="accordion product--accordion">
+                    <f:if condition="{product.technicalData}">
+                    <li class="product--technical-data">
+                        <f:render partial="Product/Accordion" section="Header" arguments="{identifier: 'technical-data', title: '{f:translate(key: \'product.technical-data\', domain: \'kist_product.messages\')}'}" />
+                        <div id="product--technical-data-container" class="collapse" aria-labelledby="product--technical-data-header">
+                            <div class="accordion--container accordion--container-default">
+                                <f:format.html>{product.technicalData}</f:format.html>
+                            </div>
+                        </div>
+                    </li>
+                    </f:if>
+                    <f:if condition="{product.technicalDrawings}">
+                    <li class="product--technical-drawings">
+                        <f:render partial="Product/Accordion" section="Header" arguments="{identifier: 'technical-drawings', title: '{f:translate(key: \'product.technical-drawings\', domain: \'kist_product.messages\')}'}" />
+                        <div id="product--technical-drawings-container" class="collapse" aria-labelledby="product--technical-drawings-header">
+                            <div class="accordion--container accordion--container-default">
+                                <f:render partial="Product/TechnicalDrawings" section="Main" arguments="{technicalDrawings: product.technicalDrawings, settings: settings.technicalDrawings.pictureSettings}" />
+                            </div>
+                        </div>
+                    </li>
+                    </f:if>
+                    <f:if condition="{product.systemInstallationMedia} || {product.systemInstallationLegend}">
+                    <li class="product--system-installation">
+                        <f:render partial="Product/Accordion" section="Header" arguments="{identifier: 'system-installation', title: '{f:translate(key: \'product.system-installation\', domain: \'kist_product.messages\')}'}" />
+                        <div id="product--system-installation-container" class="collapse" aria-labelledby="product--system-installation-header">
+                            <div class="accordion--container accordion--container-default">
+                                <f:render partial="Product/SystemInstallation" section="Main" arguments="{_all}" />
+                            </div>
+                        </div>
+                    </li>
+                    </f:if>
+                    <f:if condition="{product.options}">
+                    <li class="product--options">
+                        <f:render partial="Product/Accordion" section="Header" arguments="{identifier: 'options', title: '{f:translate(key: \'product.options\', domain: \'kist_product.messages\')}'}" />
+                        <div id="product--options-container" class="collapse" aria-labelledby="product--options-header">
+                            <div class="accordion--container accordion--container-default">
+                                <f:format.html>{product.options}</f:format.html>
+                            </div>
+                        </div>
+                    </li>
+                    </f:if>
+                    <li class="product--downloads">
+                        <f:render partial="Product/Accordion" section="Header" arguments="{identifier: 'downloads', title: '{f:translate(key: \'product.downloads\', domain: \'kist_product.messages\')}'}" />
+                        <div id="product--downloads-container" class="collapse" aria-labelledby="product--downloads-header">
+                            <div class="accordion--container accordion--container-default">
+                                <f:render partial="Product/Downloads" section="Main" arguments="{_all}" />
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+</f:section>
+</html>

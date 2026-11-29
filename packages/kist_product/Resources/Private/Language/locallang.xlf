@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2026-11-28T00:00:00Z" product-name="kist_product">
+    <header/>
+    <body>
+      <trans-unit id="filter.hide">
+        <source>Hide filter</source>
+      </trans-unit>
+      <trans-unit id="filter.show">
+        <source>Show filter</source>
+      </trans-unit>
+      <trans-unit id="product.key-facts">
+        <source>Key Facts</source>
+      </trans-unit>
+      <trans-unit id="product.downloads">
+        <source>Downloads</source>
+      </trans-unit>
+      <trans-unit id="product.related">
+        <source>Related Products</source>
+      </trans-unit>
+      <trans-unit id="product.technical-drawings">
+        <source>Technical Drawings</source>
+      </trans-unit>
+      <trans-unit id="product.long-description">
+        <source>Product Description</source>
+      </trans-unit>
+      <trans-unit id="product.technical-data">
+        <source>Technical Data</source>
+      </trans-unit>
+      <trans-unit id="product.options">
+        <source>Options</source>
+      </trans-unit>
+      <trans-unit id="product.system-installation">
+        <source>System Installation</source>
+      </trans-unit>
+      <trans-unit id="product.technical-features">
+        <source>Technical Features</source>
+      </trans-unit>
+      <trans-unit id="product.air-consumption">
+        <source>Air Consumption</source>
+      </trans-unit>
+      <trans-unit id="product.data-sheet">
+        <source>Datasheet</source>
+      </trans-unit>
+      <trans-unit id="technical-drawing.prev">
+        <source>Previous technical drawing</source>
+      </trans-unit>
+      <trans-unit id="technical-drawing.next">
+        <source>Next technical drawing</source>
+      </trans-unit>
+      <trans-unit id="technical-drawing.close">
+        <source>Close technical drawing fullsize</source>
+      </trans-unit>
+      <trans-unit id="technical-drawing.enlarge">
+        <source>Show enlarged view</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

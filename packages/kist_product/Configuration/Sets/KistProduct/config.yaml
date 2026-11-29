@@ -1,0 +1,5 @@
+name: kist/product
+label: 'KIST Product'
+# Own extension: loads after ps14_foundation, before ps14_site
+dependencies:
+  - foundation/settings

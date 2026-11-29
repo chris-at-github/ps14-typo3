@@ -1,0 +1,198 @@
+plugin.tx_kistproduct {
+  view {
+    templateRootPaths.50 = EXT:kist_product/Resources/Private/Templates/
+    partialRootPaths.50 = EXT:kist_product/Resources/Private/Partials/
+    layoutRootPaths.50 = EXT:kist_product/Resources/Private/Layouts/
+  }
+
+  persistence {
+    storagePid = {$kistProduct.storagePid}
+    recursive = 1
+  }
+
+  settings {
+    card {
+      readmoreLimit = 3
+      pictureSettings.thumbnail {
+        width = 530
+        cropVariant = default
+        mediaQueries {
+          576 {
+            width = 360
+            cropVariant = default
+            mediaQuery = (min-width: 576px)
+          }
+
+          0 {
+            width = 530
+            cropVariant = default
+            mediaQuery = (min-width: 0px)
+          }
+        }
+      }
+    }
+
+    technicalDrawings.pictureSettings {
+      fullsize {
+        maxWidth = 1200
+        maxHeight = 1200
+        cropVariant = fullscreen
+      }
+
+      thumbnail {
+        maxHeight = 450
+        cropVariant = thumbnail
+        mediaQueries {
+          992 {
+            maxHeight = 450
+            cropVariant = thumbnail
+            mediaQuery = (min-width: 992px)
+          }
+
+          0 {
+            maxHeight = 450
+            cropVariant = thumbnail
+            mediaQuery = (min-width: 0px)
+          }
+        }
+      }
+    }
+
+    technicalFeature.pictureSettings {
+      width = 96
+      cropVariant = default
+      mediaQueries {
+        0 {
+          width = 96
+          cropVariant = default
+          mediaQuery = (min-width: 0px)
+        }
+      }
+    }
+
+    // Category filter of the product list (groups below the category "Filter")
+    filter {
+      namespace = tx_kistproduct_frontend
+      parent = 16
+      submitAll = 1
+      resetAll = 1
+      autoSubmit = 1
+      resetable = 1
+      removeSingleValues = 1
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Content elements: frame of lib.contentElement, frame classes "ce-entityproduct-*" as in v12 (styles and JavaScript)
+tt_content.kistproduct_frontend {
+  templateName = Plugin
+  templateRootPaths.50 = EXT:kist_product/Resources/Private/Templates/Content/
+  dataProcessing.100.frameTypeClass.override = ce-entityproduct-frontend
+}
+
+tt_content.kistproduct_teaser {
+  templateName = PluginWithHeader
+  templateRootPaths.50 = EXT:kist_product/Resources/Private/Templates/Content/
+  dataProcessing.100.frameTypeClass.override = ce-entityproduct-teaser
+}
+
+tt_content.kistproduct_keyfacts =< lib.contentElement
+tt_content.kistproduct_keyfacts {
+  templateName = KeyFacts
+  templateRootPaths.50 = EXT:kist_product/Resources/Private/Templates/Content/
+  partialRootPaths.50 = EXT:kist_product/Resources/Private/Partials/
+  dataProcessing {
+    100.frameTypeClass.override = ce-entityproduct-keyfact
+
+    135 = database-query
+    135 {
+      as = records
+      table = tx_kistproduct_domain_model_keyfact
+      pidInList.field = pid
+      where {
+        data = field:uid
+        intval = 1
+        wrap = content = |
+      }
+      orderBy = sorting
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Detail view (product given): title of the product as last item of the breadcrumb, content element without frame
+[request && traverse(request.getQueryParams(), 'tx_kistproduct_frontend/product') > 0]
+  navigation.breadcrumb.dataProcessing.20 = Kist\Product\DataProcessing\BreadcrumbProcessor
+  tt_content.kistproduct_frontend.dataProcessing.5 = Kist\Product\DataProcessing\DetailViewProcessor
+[END]
+
+// Links of the link handler "entityProduct" (see page.tsconfig) to the detail view on the page of the main category
+config.recordLinks.entityProduct {
+  forceLink = 1
+
+  typolink {
+    parameter.cObject = USER
+    parameter.cObject.userFunc = Kist\Product\Service\ProductLinkService->renderDetailPageUid
+    additionalParams.data = field:uid
+    additionalParams.wrap = &tx_kistproduct_frontend[controller]=Product&tx_kistproduct_frontend[action]=show&tx_kistproduct_frontend[product]=|
+  }
+}
+
+config.pageTitleProviders.kistProduct {
+  provider = Kist\Product\PageTitle\ProductPageTitleProvider
+  before = record, seo
+}
+
+plugin.tx_seo.config.xmlSitemap.sitemaps.kistProduct {
+  provider = Kist\Product\XmlSitemap\ProductXmlSitemapDataProvider
+  config {
+    table = tx_kistproduct_domain_model_product
+    sortField = sorting
+    lastModifiedField = tstamp
+    changeFreqField = sitemap_change_frequency
+    priorityField = sitemap_priority
+    additionalWhere = no_index = 0
+    pid = {$kistProduct.storagePid}
+    recursive = 1
+  }
+}
+
+// Navigation of the sibling pages of the product list (v12: lib.productSiblingNavigation)
+lib.kistProductSiblingNavigation = COA
+lib.kistProductSiblingNavigation {
+  wrap = <div class="product-listing--sibling-navigation"> | </div>
+
+  10 = RECORDS
+  10 {
+    tables = pages
+    source.data = page:pid
+
+    conf.pages = TEXT
+    conf.pages {
+      field = title
+      wrap = <div class="product-listing--sibling-navigation-header"> | </div>
+    }
+  }
+
+  20 = HMENU
+  20 {
+    special = directory
+    special.value.data = page:pid
+
+    1 = TMENU
+    1 {
+      wrap = <nav class="navigation"><ul> | </ul></nav>
+
+      NO = 1
+      NO.wrapItemAndSub = <li> | </li>
+      NO.linkWrap = <span>|</span><svg class="svg-sprite svg-sprite--arrow-right" viewBox="0 0 14 11"><use xlink:href="#sprite-arrow-right"></use></svg>
+      NO.ATagBeforeWrap = 1
+
+      ACT < .NO
+      ACT.wrapItemAndSub = <li class="active"> | </li>
+
+      CUR < .ACT
+    }
+  }
+}

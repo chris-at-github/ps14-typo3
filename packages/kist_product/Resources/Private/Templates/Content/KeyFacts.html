@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:vite="http://typo3.org/ns/Praetorius/ViteAssetCollector/ViewHelpers" data-namespace-typo3-fluid="true">
+    <f:layout name="Default" />
+    <f:section name="Header" />
+    <f:section name="Main">
+        <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/modules/product-keyfact.scss" />
+
+        <f:if condition="{data.header_layout} != 100 && {data.header}">
+            <f:render partial="KeyFact/Header" section="Main" arguments="{title: data.header, titleType: data.header_layout}" />
+        </f:if>
+
+        <f:if condition="{records}">
+            <ul class="product--key-facts">
+                <f:for each="{records}" as="keyFact">
+                    <f:render partial="KeyFact/Listing" section="Item" arguments="{title: keyFact.data.title, description: keyFact.data.description}" />
+                </f:for>
+            </ul>
+        </f:if>
+    </f:section>
+</html>

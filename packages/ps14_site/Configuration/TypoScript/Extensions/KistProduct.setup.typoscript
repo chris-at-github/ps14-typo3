@@ -1,0 +1,29 @@
+// Produktkatalog (Set kist/product, Einstellungen in config/sites/ps14/settings.yaml):
+// Bausteine aus ps14_foundation und ps14_site (Header, Components/Card, Hero, Marker, Teaser, Downloads, Filter),
+// Bildgroessen der Module wie auf den Inhaltsseiten
+plugin.tx_kistproduct {
+  view.partialRootPaths {
+    100 = EXT:ps14_foundation/Resources/Private/Partials/
+    110 = EXT:ps14_site/Resources/Private/Partials/
+  }
+
+  settings {
+    marker < tt_content.ps14_marker.settings.images.aside
+    videoPreview < tt_content.textmedia.settings.images.preview
+  }
+}
+
+// Detailansicht: das Plugin steht im Hauptbereich (colPos 15 statt colPos 0), Seiten-Layout und Body-Klasse wie eine
+// Standardseite (v12: Bedingung in entity_product)
+[request && traverse(request.getQueryParams(), 'tx_kistproduct_frontend/product') > 0]
+  block.contentMain.select.where = colPos = 15
+  block.contentProduct.select.where = colPos = -100
+
+  page.bodyTagCObject.10 >
+  page.bodyTagCObject.10 = TEXT
+  page.bodyTagCObject.10.value = page--layout-0
+
+  page.10.variables.pageLayout >
+  page.10.variables.pageLayout = TEXT
+  page.10.variables.pageLayout.value = Default
+[END]

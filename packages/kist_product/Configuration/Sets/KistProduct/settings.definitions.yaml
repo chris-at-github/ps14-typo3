@@ -1,0 +1,10 @@
+categories:
+  kistProduct:
+    label: 'KIST Product'
+
+settings:
+  kistProduct.storagePid:
+    type: int
+    default: 0
+    label: 'Storage folder of the products'
+    category: kistProduct

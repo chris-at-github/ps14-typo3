@@ -1,0 +1,47 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:vite="http://typo3.org/ns/Praetorius/ViteAssetCollector/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Main">
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/modules/accordion.scss" />
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/modules/teaser.scss" />
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/modules/hero.scss" />
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/modules/downloads.scss" />
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/modules/product-frontend.scss" />
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/modules/product-keyfact.scss" />
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Js/components/collapse.js" />
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Js/vendors/tiny-slider.js" />
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Js/modules/hero.js" />
+
+    <f:if condition="{product.technicalDrawings}">
+        <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/vendors/tobii.scss" />
+        <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Js/vendors/tobii.js" />
+
+        <f:if condition="{product.technicalDrawings -> f:count()} > 1">
+            <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Js/components/tab.js" />
+        </f:if>
+    </f:if>
+
+    <f:if condition="{chart}">
+        <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/modules/chart.scss" />
+        <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Js/vendors/chart.js" />
+        <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Js/modules/chart.js" />
+    </f:if>
+
+    <f:if condition="{product.systemInstallationMedia} || {product.systemInstallationLegend}">
+        <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/modules/marker.scss" />
+    </f:if>
+
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Js/modules/entity-product.js" />
+
+    <f:if condition="{product.layoutAccessories}">
+        <f:then>
+            <f:render partial="Product/Layout/Accessories" section="Main" arguments="{_all}" />
+        </f:then>
+        <f:else if="{product.layoutCleaningMachines}">
+            <f:render partial="Product/Layout/CleaningMachines" section="Main" arguments="{_all}" />
+        </f:else>
+        <f:else>
+            <f:render partial="Product/Layout/Default" section="Main" arguments="{_all}" />
+        </f:else>
+    </f:if>
+</f:section>
+</html>

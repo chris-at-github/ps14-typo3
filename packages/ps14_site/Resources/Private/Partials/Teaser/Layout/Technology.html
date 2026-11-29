@@ -45,9 +45,11 @@
             </f:if>
 
             <f:link.typolink class="link--cta teaser--readmore" parameter="{page.link}" additionalAttributes="{'tabindex': '-1'}">
+                <f:comment>Fallback as in v12 (Page::getTeaserReadmore()): teaser title, page title</f:comment>
                 <f:if condition="{page.data.tx_site_teaser_readmore}">
                     <f:then>{page.data.tx_site_teaser_readmore}</f:then>
-                    <f:else><f:translate key="teaser.technology.readmore" domain="ps14_site.messages" /></f:else>
+                    <f:else if="{page.data.tx_site_teaser_title}">{page.data.tx_site_teaser_title}</f:else>
+                    <f:else>{page.data.title}</f:else>
                 </f:if>
             </f:link.typolink>
         </div>

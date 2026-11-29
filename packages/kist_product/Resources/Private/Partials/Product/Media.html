@@ -1,0 +1,52 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fo="http://typo3.org/ns/Ps14/Foundation/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:section name="Main">
+    <f:if condition="{media -> f:count()} == 1">
+        <f:then>
+            <f:for each="{media}" as="item">
+                <f:render section="Item" arguments="{media: item.originalResource, mediaPreview: mediaPreview, settings: settings}" />
+            </f:for>
+        </f:then>
+
+        <f:else if="{media -> f:count()} > 1">
+            <div class="slider">
+                <ul class="slider--container">
+                    <f:for each="{media}" as="item" iteration="iterator">
+                        <li class="slider--item" data-index="{iterator.index}">
+                            <f:render partial="Hero/Item/Main" section="Main" arguments="{media: item.originalResource, settings: settings.hero}" />
+                        </li>
+                    </f:for>
+                </ul>
+
+                <f:render partial="Components/Slider" section="Navigation" arguments="{elements: media}" />
+            </div>
+        </f:else>
+    </f:if>
+</f:section>
+
+<f:section name="Item">
+    <f:variable name="isVideo" value="{f:if(condition: '{media.extension -> fo:format.toLower()} == \'mp4\'', then: 1, else: 0)}" />
+    <f:spaceless>
+        <div class="hero {f:if(condition: isVideo, then: 'hero--video hero--video-played', else: 'hero--image')}">
+            <f:if condition="{isVideo}">
+                <f:then>
+                    <f:render partial="Media/Rendering/Video" section="Main" arguments="{
+                        media: media,
+                        options: {
+                            autoplay: media.properties.autoplay,
+                            controls: media.properties.tx_textmedia_controls,
+                            loop: media.properties.tx_textmedia_loop
+                        },
+                        preview: {
+                            image: mediaPreview.originalResource,
+                            settings: settings.videoPreview
+                        }
+                    }" />
+                </f:then>
+                <f:else>
+                    <f:render partial="Hero/Item/Media" section="Image" arguments="{file: media, settings: settings.hero}" />
+                </f:else>
+            </f:if>
+        </div>
+    </f:spaceless>
+</f:section>
+</html>

@@ -26,3 +26,4 @@ news.sitemap.additionalWhere: 'tx_kistnews_no_detail = 0'
 kistContact.storagePid: 115
 kistContact.searchRequestPage: 118
 kistContact.mapFilepath: /fileadmin/Bilder/04_Unternehmen/contact/world-map.svg
+kistProduct.storagePid: 51

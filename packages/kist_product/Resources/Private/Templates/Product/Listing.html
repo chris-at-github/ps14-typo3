@@ -1,0 +1,61 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fo="http://typo3.org/ns/Ps14/Foundation/ViewHelpers" xmlns:vite="http://typo3.org/ns/Praetorius/ViteAssetCollector/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Main">
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/modules/product-frontend.scss" />
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Js/vendors/micromodal.js" />
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Js/components/filter.js" />
+    <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Js/modules/entity-product.js" />
+
+    <f:variable name="hasOffCanvas" value="{f:if(condition: '{settings.hideSiblingNavigation} != 1 || {settings.hideFilter} != 1', then: 1, else: 0)}" />
+
+    <f:if condition="{hasOffCanvas}">
+        <div class="product-listing--actions">
+            <button class="product-listing--filter-switch product-listing--off-canvas--switch" aria-controls="product-listing--off-canvas-{record.uid}">
+                <span><f:translate key="filter.hide" domain="kist_product.messages" /></span>
+                <fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/filter.svg" />
+            </button>
+        </div>
+    </f:if>
+
+    <div class="product-listing">
+        <f:if condition="{hasOffCanvas}">
+            <div class="product-listing--off-canvas" id="product-listing--off-canvas-{record.uid}" aria-hidden="false">
+                <f:if condition="{settings.hideSiblingNavigation} != 1">
+                    <f:cObject typoscriptObjectPath="lib.kistProductSiblingNavigation" />
+                </f:if>
+
+                <f:if condition="{settings.hideFilter} != 1">
+                    <div id="product-listing--filter-modal-{record.uid}" class="modal--container product-listing--filter product-listing--filter-modal">
+                        <div tabindex="-1" data-micromodal-close class="modal--backdrop">
+                            <button aria-label="{f:translate(key: 'filter.hide', domain: 'kist_product.messages')}" class="modal--close"><fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/close.svg" /></button>
+                            <div class="modal">
+                                <f:render partial="Filter/Listing" section="Main" arguments="{filter: filter}" />
+                            </div>
+                        </div>
+                    </div>
+                </f:if>
+            </div>
+        </f:if>
+
+        <div class="product-listing--body">
+            <div class="product-listing--actions">
+                <button class="product-listing--filter-switch product-listing--filter-modal--switch" aria-controls="product-listing--filter-modal-{record.uid}">
+                    <span><f:translate key="filter.show" domain="kist_product.messages" /></span>
+                    <fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/filter.svg" />
+                </button>
+            </div>
+
+            <f:render partial="Listing/Listing" section="CardContainer" arguments="{category: linkCategory, products: products, settings: settings, individualProduct: individualProduct, additionalClass: 'product-listing--container'}" />
+            <div class="product-listing--loader"><div class="loader" data-loader="circle-side"></div></div>
+        </div>
+    </div>
+
+    <f:variable name="l10n" value="{
+        hideFilter: '{f:translate(key: \'filter.hide\', domain: \'kist_product.messages\')}',
+        showFilter: '{f:translate(key: \'filter.show\', domain: \'kist_product.messages\')}'
+    }" />
+    <script>
+        xna.l10n.entityProduct = {fo:json.encode(value: l10n)};
+    </script>
+</f:section>
+</html>

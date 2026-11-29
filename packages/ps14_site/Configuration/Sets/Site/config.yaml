@@ -15,3 +15,4 @@ dependencies:
   - ps14/textmedia
   - kist/news
   - kist/contact
+  - kist/product

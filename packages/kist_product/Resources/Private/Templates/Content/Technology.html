@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+    <f:comment>Technology page of a product (lib.kistProductTechnology in ps14_site)</f:comment>
+    <f:for each="{menu}" as="page">
+        <div class="teaser teaser--layout-technology">
+            <f:render partial="Teaser/Layout/Technology" section="Item" arguments="{page: page, settings: settings}" />
+        </div>
+    </f:for>
+</html>

@@ -1,0 +1,34 @@
+{
+    "name": "kist/product",
+    "type": "typo3-cms-extension",
+    "description": "Product catalog of KIST: products with key facts, technical features, system installation and air consumption chart, product list with category filter, detail view and teaser.",
+    "keywords": [
+        "TYPO3",
+        "extension",
+        "product"
+    ],
+    "homepage": "https://ps14.de/",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Christian Pschorr",
+            "email": "pschorr.christian@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "ps14/ps14_foundation": "^14.0",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-extbase": "^14.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kist\\Product\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "kist_product"
+        }
+    }
+}

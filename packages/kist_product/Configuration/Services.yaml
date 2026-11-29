@@ -1,0 +1,22 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Kist\Product\:
+    resource: '../Classes/*'
+
+  # Instantiated by the DataHandler via its class name (hook)
+  Kist\Product\Hooks\ChartValueHook:
+    public: true
+
+  # Instantiated via their class name (TypoScript: data processors, USER, sitemap provider)
+  Kist\Product\DataProcessing\BreadcrumbProcessor:
+    public: true
+
+  Kist\Product\DataProcessing\DetailViewProcessor:
+    public: true
+
+  Kist\Product\Service\ProductLinkService:
+    public: true

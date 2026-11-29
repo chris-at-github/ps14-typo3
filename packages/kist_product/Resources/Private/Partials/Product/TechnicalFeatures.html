@@ -1,0 +1,43 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:section name="Main">
+    <f:render section="Description" arguments="{_all}" />
+    <f:render section="Listing" arguments="{_all}" />
+</f:section>
+
+<f:section name="Description">
+    <f:if condition="{product.technicalFeaturesDescription}">
+        <div class="technical-features--description">
+            <f:format.html>{product.technicalFeaturesDescription}</f:format.html>
+        </div>
+    </f:if>
+</f:section>
+
+<f:section name="Listing">
+    <f:if condition="{product.technicalFeatures}">
+        <ul class="technical-features-group">
+            <f:for each="{product.technicalFeatures}" as="technicalFeature">
+                <li class="technical-features-group__item technical-feature">
+                    <div class="technical-feature__media">
+                        <f:if condition="{technicalFeature.media}">
+                            <f:render partial="Media/Main" section="Main" arguments="{file: technicalFeature.media.originalResource, settings: settings.technicalFeature.pictureSettings}" />
+                        </f:if>
+                    </div>
+                    <div class="technical-feature__body">
+                        <f:if condition="{technicalFeature.title}">
+                            <div class="technical-feature__title">
+                                <f:render partial="Header/Header" arguments="{header: technicalFeature.title, layout: 3}" />
+                            </div>
+                        </f:if>
+
+                        <f:if condition="{technicalFeature.description}">
+                            <div class="technical-feature__description">
+                                <f:format.html>{technicalFeature.description}</f:format.html>
+                            </div>
+                        </f:if>
+                    </div>
+                </li>
+            </f:for>
+        </ul>
+    </f:if>
+</f:section>
+</html>

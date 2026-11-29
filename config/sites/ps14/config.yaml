@@ -57,6 +57,22 @@ routeEnhancers:
         type: PersistedAliasMapper
         tableName: tx_news_domain_model_news
         routeFieldName: path_segment
+  KistProduct:
+    type: Extbase
+    extension: KistProduct
+    plugin: Frontend
+    routes:
+      -
+        routePath: '/{product}'
+        _controller: 'Product::show'
+        _arguments:
+          product: product
+    defaultController: 'Product::listing'
+    aspects:
+      product:
+        type: PersistedAliasMapper
+        tableName: tx_kistproduct_domain_model_product
+        routeFieldName: slug
 routes:
   -
     route: robots.txt

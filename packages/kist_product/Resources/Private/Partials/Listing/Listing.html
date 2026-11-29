@@ -1,0 +1,58 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fo="http://typo3.org/ns/Ps14/Foundation/ViewHelpers" xmlns:kp="http://typo3.org/ns/Kist/Product/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:section name="ReadmoreContainer">
+    <div class="readmore-container">
+        <div class="readmore-container--collapse">
+            <f:render section="CardContainer" arguments="{products: products, settings: settings, titleType: titleType, additionalClass: 'readmore-container--body'}" />
+        </div>
+        <div class="readmore-container--toggle">
+            <button class="button">
+                <fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/readmore.svg" />
+                <f:translate key="LLL:EXT:ps14_foundation/Resources/Private/Language/locallang_frontend.xlf:action.loadmore" />
+            </button>
+        </div>
+    </div>
+</f:section>
+
+<f:section name="CardContainer">
+    <ul class="card--container {additionalClass}">
+        <f:for each="{products}" as="product">
+            <f:render section="Item" arguments="{category: category, product: product, settings: settings, titleType: titleType}" />
+        </f:for>
+
+        <f:if condition="{individualProduct}">
+            <f:render section="Individual" arguments="{page: individualProduct}" />
+        </f:if>
+    </ul>
+</f:section>
+
+<f:section name="Item">
+    <f:variable name="link" value="{kp:uri.product(product: product, category: category)}" />
+    <li class="card" data-uri-target="{link}">
+        <f:render partial="Components/Card" section="Media" arguments="{media: product.masterImage, settings: settings.card.pictureSettings.thumbnail}" />
+        <div class="card--body">
+            <f:render partial="Components/Card" section="Title" arguments="{title: product.title, titleType: titleType, link: link}" />
+
+            <f:if condition="{product.subtitle}">
+                <f:render partial="Components/Card" section="Description" arguments="{description: product.subtitle}" />
+            </f:if>
+        </div>
+    </li>
+</f:section>
+
+<f:section name="Individual">
+    <f:variable name="link" value="{f:uri.page(pageUid: page.uid)}" />
+    <li class="card product-listing--item-individual" data-uri-target="{link}">
+        <div class="product-listing--item-individual-icon">
+            <fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/no-result.svg" />
+        </div>
+
+        <div class="card--body">
+            <f:render partial="Components/Card" section="Title" arguments="{title: page.tx_site_teaser_title, link: link}" />
+
+            <f:if condition="{page.tx_site_teaser_abstract_long}">
+                <div class="card--description"><f:format.html>{page.tx_site_teaser_abstract_long}</f:format.html></div>
+            </f:if>
+        </div>
+    </li>
+</f:section>
+</html>

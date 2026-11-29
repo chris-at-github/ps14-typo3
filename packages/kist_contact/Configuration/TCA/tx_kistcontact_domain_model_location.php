@@ -64,7 +64,7 @@ return [
                     ['label' => '', 'value' => 0],
                 ],
                 'foreign_table' => 'tt_address',
-                'foreign_table_where' => 'AND {#tt_address}.{#sys_language_uid} IN (-1, 0) AND {#tt_address}.{#record_type} = \'contact\' ORDER BY {#tt_address}.{#sorting} ASC',
+                'foreign_table_where' => 'AND {#tt_address}.{#sys_language_uid} IN (-1, 0) AND {#tt_address}.{#record_type} = \'contact\' ORDER BY tt_address.sorting ASC',
                 'default' => 0,
             ],
         ],

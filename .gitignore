@@ -4,6 +4,7 @@
 !/packages/ps14_site/
 !/packages/kist_contact/
 !/packages/kist_news/
+!/packages/kist_product/
 /node_modules/
 
 # TYPO3 generierte Artefakte (Symlinks / Caches)

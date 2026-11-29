@@ -1,0 +1,10 @@
+# Links to products in the RTE and in link fields. The identifier "entityProduct" of v12 is kept: the stored
+# links (t3://record?identifier=entityProduct&uid=…) use it.
+TCEMAIN.linkHandler.entityProduct {
+  handler = TYPO3\CMS\Backend\LinkHandler\RecordLinkHandler
+  label = LLL:EXT:kist_product/Resources/Private/Language/locallang_tca.xlf:link-handler
+  configuration {
+    table = tx_kistproduct_domain_model_product
+  }
+  scanAfter = url
+}

@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-11-28T00:00:00Z" product-name="kist_product">
+    <header/>
+    <body>
+      <trans-unit id="plugin.frontend">
+        <target>Produktliste</target>
+      </trans-unit>
+      <trans-unit id="plugin.frontend.description">
+        <target>Produkte einer Kategorie oder einer Auswahl mit Kategorie-Filter und Detailansicht.</target>
+      </trans-unit>
+      <trans-unit id="plugin.teaser">
+        <target>Produkt-Teaser</target>
+      </trans-unit>
+      <trans-unit id="plugin.teaser.description">
+        <target>Teaser ausgewählter Produkte.</target>
+      </trans-unit>
+      <trans-unit id="keyfacts.title">
+        <target>Keyfacts</target>
+      </trans-unit>
+      <trans-unit id="keyfacts.description">
+        <target>Liste von Keyfacts mit Titel und Beschreibung.</target>
+      </trans-unit>
+      <trans-unit id="tt_content.keyfacts">
+        <target>Keyfacts</target>
+      </trans-unit>
+      <trans-unit id="link-handler">
+        <target>Produkte</target>
+      </trans-unit>
+      <trans-unit id="sys_category.page">
+        <target>Produkt-Detailseite</target>
+      </trans-unit>
+      <trans-unit id="flexform.sheet.main">
+        <target>Produkte</target>
+      </trans-unit>
+      <trans-unit id="flexform.source">
+        <target>Quelle</target>
+      </trans-unit>
+      <trans-unit id="flexform.source.categories">
+        <target>Kategorien</target>
+      </trans-unit>
+      <trans-unit id="flexform.source.records">
+        <target>Produkte</target>
+      </trans-unit>
+      <trans-unit id="flexform.source.technology">
+        <target>Technologie</target>
+      </trans-unit>
+      <trans-unit id="flexform.source.application">
+        <target>Anwendung</target>
+      </trans-unit>
+      <trans-unit id="flexform.product-range">
+        <target>Produktbereich</target>
+      </trans-unit>
+      <trans-unit id="flexform.records">
+        <target>Produkte</target>
+      </trans-unit>
+      <trans-unit id="flexform.categories">
+        <target>Kategorien</target>
+      </trans-unit>
+      <trans-unit id="flexform.technology">
+        <target>Technologie-Seite</target>
+      </trans-unit>
+      <trans-unit id="flexform.application">
+        <target>Anwendungs-Seite</target>
+      </trans-unit>
+      <trans-unit id="flexform.filter-category-whitelist">
+        <target>Kategorien des Filters</target>
+      </trans-unit>
+      <trans-unit id="flexform.hide-filter">
+        <target>Filter ausblenden</target>
+      </trans-unit>
+      <trans-unit id="flexform.hide-sibling-navigation">
+        <target>Unternavigation ausblenden</target>
+      </trans-unit>
+      <trans-unit id="flexform.hide-individual-product">
+        <target>„Individuelles Produkt“ ausblenden</target>
+      </trans-unit>
+      <trans-unit id="flexform.readmore-enabled">
+        <target>„Mehr laden“ anzeigen</target>
+      </trans-unit>
+      <trans-unit id="product">
+        <target>Produkt</target>
+      </trans-unit>
+      <trans-unit id="product.tab.relation">
+        <target>Relationen</target>
+      </trans-unit>
+      <trans-unit id="product.tab.air-consumption">
+        <target>Luftverbrauch</target>
+      </trans-unit>
+      <trans-unit id="product.tab.seo">
+        <target>SEO</target>
+      </trans-unit>
+      <trans-unit id="product.tab.socialmedia">
+        <target>Social Media</target>
+      </trans-unit>
+      <trans-unit id="product.palette.seo-general">
+        <target>Allgemeine SEO-Einstellungen</target>
+      </trans-unit>
+      <trans-unit id="product.palette.seo-robots">
+        <target>Anweisungen für Suchmaschinen</target>
+      </trans-unit>
+      <trans-unit id="product.palette.seo-canonical">
+        <target>Canonical</target>
+      </trans-unit>
+      <trans-unit id="product.palette.seo-sitemap">
+        <target>Sitemap</target>
+      </trans-unit>
+      <trans-unit id="product.palette.socialmedia-og">
+        <target>Open Graph</target>
+      </trans-unit>
+      <trans-unit id="product.palette.socialmedia-twitter">
+        <target>X (Twitter)</target>
+      </trans-unit>
+      <trans-unit id="product.title">
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="product.subtitle">
+        <target>Untertitel</target>
+      </trans-unit>
+      <trans-unit id="product.variant-title">
+        <target>Variantentitel</target>
+      </trans-unit>
+      <trans-unit id="product.slug">
+        <target>URL-Segment</target>
+      </trans-unit>
+      <trans-unit id="product.layout">
+        <target>Layout</target>
+      </trans-unit>
+      <trans-unit id="product.layout.default">
+        <target>Standard</target>
+      </trans-unit>
+      <trans-unit id="product.layout.accessories">
+        <target>Zubehör</target>
+      </trans-unit>
+      <trans-unit id="product.layout.cleaning-machines">
+        <target>Reinigungsmaschinen</target>
+      </trans-unit>
+      <trans-unit id="product.master-category">
+        <target>Hauptkategorie</target>
+      </trans-unit>
+      <trans-unit id="product.categories">
+        <target>Kategorien</target>
+      </trans-unit>
+      <trans-unit id="product.image">
+        <target>Bilder</target>
+      </trans-unit>
+      <trans-unit id="product.media">
+        <target>Medien</target>
+      </trans-unit>
+      <trans-unit id="product.media-preview">
+        <target>Vorschaubild der Medien</target>
+      </trans-unit>
+      <trans-unit id="product.technical-drawings">
+        <target>Technische Zeichnungen</target>
+      </trans-unit>
+      <trans-unit id="product.short-description">
+        <target>Kurzbeschreibung</target>
+      </trans-unit>
+      <trans-unit id="product.long-description">
+        <target>Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="product.technical-data">
+        <target>Technische Daten</target>
+      </trans-unit>
+      <trans-unit id="product.system-installation-media">
+        <target>Bilder Systemaufbau</target>
+      </trans-unit>
+      <trans-unit id="product.system-installation-legend">
+        <target>Legende Systemaufbau</target>
+      </trans-unit>
+      <trans-unit id="product.technical-features">
+        <target>Technische Merkmale</target>
+      </trans-unit>
+      <trans-unit id="product.technical-features-description">
+        <target>Beschreibung der technischen Merkmale</target>
+      </trans-unit>
+      <trans-unit id="product.options">
+        <target>Optionen</target>
+      </trans-unit>
+      <trans-unit id="product.related">
+        <target>Verwandte Produkte</target>
+      </trans-unit>
+      <trans-unit id="product.key-facts">
+        <target>Keyfacts</target>
+      </trans-unit>
+      <trans-unit id="product.technology">
+        <target>Technologie-Seite</target>
+      </trans-unit>
+      <trans-unit id="product.chart">
+        <target>Luftverbrauchs-Diagramm</target>
+      </trans-unit>
+      <trans-unit id="product.chart-values">
+        <target>Diagramm-Werte</target>
+      </trans-unit>
+      <trans-unit id="product.air-consumption-data">
+        <target>Luftverbrauchsdaten</target>
+      </trans-unit>
+      <trans-unit id="product.air-consumption-media">
+        <target>Bild Luftverbrauch</target>
+      </trans-unit>
+      <trans-unit id="product.meta-description">
+        <target>Meta-Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="product.seo-title">
+        <target>SEO-Titel</target>
+      </trans-unit>
+      <trans-unit id="product.canonical-url">
+        <target>Canonical-URL</target>
+      </trans-unit>
+      <trans-unit id="product.no-index">
+        <target>Nicht indexieren (noindex)</target>
+      </trans-unit>
+      <trans-unit id="product.no-follow">
+        <target>Links nicht folgen (nofollow)</target>
+      </trans-unit>
+      <trans-unit id="product.sitemap-change-frequency">
+        <target>Änderungshäufigkeit</target>
+      </trans-unit>
+      <trans-unit id="product.sitemap-change-frequency.none">
+        <target>Keine</target>
+      </trans-unit>
+      <trans-unit id="product.sitemap-change-frequency.always">
+        <target>Immer</target>
+      </trans-unit>
+      <trans-unit id="product.sitemap-change-frequency.hourly">
+        <target>Stündlich</target>
+      </trans-unit>
+      <trans-unit id="product.sitemap-change-frequency.daily">
+        <target>Täglich</target>
+      </trans-unit>
+      <trans-unit id="product.sitemap-change-frequency.weekly">
+        <target>Wöchentlich</target>
+      </trans-unit>
+      <trans-unit id="product.sitemap-change-frequency.monthly">
+        <target>Monatlich</target>
+      </trans-unit>
+      <trans-unit id="product.sitemap-change-frequency.yearly">
+        <target>Jährlich</target>
+      </trans-unit>
+      <trans-unit id="product.sitemap-change-frequency.never">
+        <target>Nie</target>
+      </trans-unit>
+      <trans-unit id="product.sitemap-priority">
+        <target>Priorität</target>
+      </trans-unit>
+      <trans-unit id="product.og-title">
+        <target>Open-Graph-Titel</target>
+      </trans-unit>
+      <trans-unit id="product.og-description">
+        <target>Open-Graph-Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="product.og-image">
+        <target>Open-Graph-Bild</target>
+      </trans-unit>
+      <trans-unit id="product.twitter-title">
+        <target>X-(Twitter-)Titel</target>
+      </trans-unit>
+      <trans-unit id="product.twitter-description">
+        <target>X-(Twitter-)Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="product.twitter-image">
+        <target>X-(Twitter-)Bild</target>
+      </trans-unit>
+      <trans-unit id="product.twitter-card">
+        <target>X-(Twitter-)Card</target>
+      </trans-unit>
+      <trans-unit id="product.twitter-card.summary">
+        <target>Zusammenfassung</target>
+      </trans-unit>
+      <trans-unit id="product.twitter-card.summary-large-image">
+        <target>Zusammenfassung mit großem Bild</target>
+      </trans-unit>
+      <trans-unit id="keyfact">
+        <target>Keyfact</target>
+      </trans-unit>
+      <trans-unit id="keyfact.title">
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="keyfact.description">
+        <target>Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="feature">
+        <target>Technisches Merkmal</target>
+      </trans-unit>
+      <trans-unit id="feature.title">
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="feature.description">
+        <target>Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="feature.media">
+        <target>Bild</target>
+      </trans-unit>
+      <trans-unit id="legend">
+        <target>Legendeneintrag</target>
+      </trans-unit>
+      <trans-unit id="legend.title">
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="chart">
+        <target>Diagramm</target>
+      </trans-unit>
+      <trans-unit id="chart.title">
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="chart.alternative-title">
+        <target>Alternativer Titel</target>
+      </trans-unit>
+      <trans-unit id="chart.description">
+        <target>Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="chart.palette.axis-x">
+        <target>X-Achse</target>
+      </trans-unit>
+      <trans-unit id="chart.palette.axis-y">
+        <target>Y-Achse</target>
+      </trans-unit>
+      <trans-unit id="chart.label-axis-x">
+        <target>Beschriftung der X-Achse</target>
+      </trans-unit>
+      <trans-unit id="chart.unit-axis-x">
+        <target>Einheit der X-Achse</target>
+      </trans-unit>
+      <trans-unit id="chart.data-type-axis-x">
+        <target>Datentyp der X-Achse</target>
+      </trans-unit>
+      <trans-unit id="chart.label-axis-y">
+        <target>Beschriftung der Y-Achse</target>
+      </trans-unit>
+      <trans-unit id="chart.unit-axis-y">
+        <target>Einheit der Y-Achse</target>
+      </trans-unit>
+      <trans-unit id="chart.data-type-axis-y">
+        <target>Datentyp der Y-Achse</target>
+      </trans-unit>
+      <trans-unit id="chart.data-type.int">
+        <target>Ganzzahl</target>
+      </trans-unit>
+      <trans-unit id="chart.data-type.float">
+        <target>Dezimalzahl</target>
+      </trans-unit>
+      <trans-unit id="chart.dataset-title">
+        <target>Titel der Datenreihen</target>
+      </trans-unit>
+      <trans-unit id="chart.datasets">
+        <target>Datenreihen</target>
+      </trans-unit>
+      <trans-unit id="dataset">
+        <target>Datenreihe</target>
+      </trans-unit>
+      <trans-unit id="dataset.title">
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="dataset.color">
+        <target>Farbe</target>
+      </trans-unit>
+      <trans-unit id="dataset.color.red">
+        <target>Rot (#cc033d)</target>
+      </trans-unit>
+      <trans-unit id="dataset.color.gray">
+        <target>Grau (#737373)</target>
+      </trans-unit>
+      <trans-unit id="dataset.color.blue">
+        <target>Blau (#003865)</target>
+      </trans-unit>
+      <trans-unit id="chartvalue">
+        <target>Diagramm-Wert</target>
+      </trans-unit>
+      <trans-unit id="chartvalue.title">
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="chartvalue.values">
+        <target>Werte</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

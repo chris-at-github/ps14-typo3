@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{products}">
+        <f:if condition="{products -> f:count()} > {settings.card.readmoreLimit} && {settings.readmoreEnabled} == 1">
+            <f:then>
+                <f:render partial="Listing/Listing" section="ReadmoreContainer" arguments="{products: products, settings: settings, titleType: record.tx_foundation_elements_header}" />
+            </f:then>
+            <f:else>
+                <f:render partial="Listing/Listing" section="CardContainer" arguments="{products: products, settings: settings, titleType: record.tx_foundation_elements_header}" />
+            </f:else>
+        </f:if>
+    </f:if>
+</f:section>
+</html>

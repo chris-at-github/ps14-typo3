@@ -1,0 +1,49 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fo="http://typo3.org/ns/Ps14/Foundation/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:section name="Main">
+    <f:if condition="{technicalDrawings -> f:count()} == 1">
+        <f:then>
+            <f:for each="{technicalDrawings}" as="technicalDrawing">
+                <f:render section="Image" arguments="{technicalDrawing: technicalDrawing, settings: settings}" />
+            </f:for>
+        </f:then>
+
+        <f:else if="{technicalDrawings -> f:count()} > 1">
+            <div class="tabs">
+                <ul class="tab--container nav" role="tablist">
+                    <f:for each="{technicalDrawings}" as="technicalDrawing" iteration="iterator">
+                        <li role="presentation">
+                            <button class="{f:if(condition: iterator.isFirst, then: 'active')}" id="tab-technical-drawing-{technicalDrawing.uid}" data-bs-toggle="tab" data-bs-target="#tab-content-technical-drawing-{technicalDrawing.uid}" type="button" role="tab" aria-controls="#tab-content-technical-drawing-{technicalDrawing.uid}" aria-selected="{f:if(condition: iterator.isFirst, then: 'true', else: 'false')}">{technicalDrawing.originalResource.title}</button>
+                        </li>
+                    </f:for>
+                </ul>
+
+                <div class="tab--content">
+                    <f:for each="{technicalDrawings}" as="technicalDrawing" iteration="iterator">
+                        <div class="tab--pane fade {f:if(condition: iterator.isFirst, then: 'show active')}" id="tab-content-technical-drawing-{technicalDrawing.uid}" role="tabpanel" aria-labelledby="tab-technical-drawing-{technicalDrawing.uid}">
+                            <f:render section="Image" arguments="{technicalDrawing: technicalDrawing, settings: settings}" />
+                        </div>
+                    </f:for>
+                </div>
+            </div>
+        </f:else>
+    </f:if>
+
+    <f:variable name="l10n" value="{
+        prev: '{f:translate(key: \'technical-drawing.prev\', domain: \'kist_product.messages\')}',
+        next: '{f:translate(key: \'technical-drawing.next\', domain: \'kist_product.messages\')}',
+        close: '{f:translate(key: \'technical-drawing.close\', domain: \'kist_product.messages\')}'
+    }" />
+    <script>
+        xna.l10n.technicalData = {fo:json.encode(value: l10n)};
+    </script>
+</f:section>
+
+<f:section name="Image">
+    <f:comment>Extbase file reference as in v12: no caption below the drawing</f:comment>
+    <a class="product--technical-drawing" data-title="{technicalDrawing.originalResource.title}" href="{f:uri.image(image: technicalDrawing, maxWidth: settings.fullsize.maxWidth, maxHeight: settings.fullsize.maxHeight, cropVariant: settings.fullsize.cropVariant)}" aria-label="{f:translate(key: 'technical-drawing.enlarge', domain: 'kist_product.messages')}">
+        <span class="product--technical-drawing-title">{technicalDrawing.originalResource.title}</span>
+        <f:render partial="Media/Main" section="Main" arguments="{file: technicalDrawing, settings: settings.thumbnail}" />
+        <span class="product--technical-drawing-enlarge"><fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/enlarge.svg" /></span>
+    </a>
+</f:section>
+</html>

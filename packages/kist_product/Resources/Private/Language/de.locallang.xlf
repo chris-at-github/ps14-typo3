@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2026-11-28T00:00:00Z" product-name="kist_product" target-language="de">
+    <header/>
+    <body>
+      <trans-unit id="filter.hide">
+        <target>Filter ausblenden</target>
+      </trans-unit>
+      <trans-unit id="filter.show">
+        <target>Filter einblenden</target>
+      </trans-unit>
+      <trans-unit id="product.key-facts">
+        <target>Alles auf einen Blick</target>
+      </trans-unit>
+      <trans-unit id="product.downloads">
+        <target>Downloads</target>
+      </trans-unit>
+      <trans-unit id="product.related">
+        <target>Passende Produkte / Zubehör</target>
+      </trans-unit>
+      <trans-unit id="product.technical-drawings">
+        <target>Technische Zeichnungen</target>
+      </trans-unit>
+      <trans-unit id="product.long-description">
+        <target>Produktbeschreibung</target>
+      </trans-unit>
+      <trans-unit id="product.technical-data">
+        <target>Technische Daten</target>
+      </trans-unit>
+      <trans-unit id="product.options">
+        <target>Optionen</target>
+      </trans-unit>
+      <trans-unit id="product.system-installation">
+        <target>Anlagenaufbau</target>
+      </trans-unit>
+      <trans-unit id="product.technical-features">
+        <target>Technische Eigenschaften</target>
+      </trans-unit>
+      <trans-unit id="product.air-consumption">
+        <target>Druckluftverbrauch</target>
+      </trans-unit>
+      <trans-unit id="product.data-sheet">
+        <target>Datenblatt</target>
+      </trans-unit>
+      <trans-unit id="technical-drawing.prev">
+        <target>Vorherige technische Zeichnung</target>
+      </trans-unit>
+      <trans-unit id="technical-drawing.next">
+        <target>Nächste technische Zeichnung</target>
+      </trans-unit>
+      <trans-unit id="technical-drawing.close">
+        <target>Vollansicht der technischen Zeichnung schließen</target>
+      </trans-unit>
+      <trans-unit id="technical-drawing.enlarge">
+        <target>Vergrößerte Ansicht anzeigen</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
