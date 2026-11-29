@@ -258,6 +258,10 @@ canonical, hreflang, meta tags), sitemap URLs and AJAX responses separately.
 | Images get a caption (e.g. `[English]`) that live does not show | v14 partials receive the core `FileReference` (with `description`); v12 passed the Extbase reference | Pass the Extbase reference like v12 when the partial renders `file.description` |
 | Raw Fluid (`{f:translate(…) -> f:format.json()}`) in a `<script>` block | JS object braces around inline Fluid stop the parser | Build the values with `<f:variable>` and output them with `fo:json.encode` (not escaped, no `f:format.raw`) |
 | Link pages (doktype 3) to records open in a new window | v14 `PageLinkBuilder` treats non-page targets as external links (`config.extTarget`) | Known deviation, decide per project |
+| Search results in a different order than live after the port of ke_search hooks | v12 `modifyContentFromContentElement` ran once per indexed field (`bodytext`, `subheader`) and appended the item texts each time; the score depends on it | Keep the per-field behaviour; compare result sets **and** order for a list of terms (de/en, several pages) |
+| PDFs found only by title, not by their text | `pdftotext`/`catdoc` missing in the web container | DDEV `webimage_extra_packages: [poppler-utils, catdoc]` + `ddev restart`; check the packages on the servers |
+| Template paths of the ke_search result list (`tx_kesearch_pi2`) are ignored | The set copies `plugin.tx_kesearch_pi1.view` to pi2 before the project file loads | Set the paths for pi1 and pi2 in `Extensions/KeSearch.setup.typoscript` |
+| Search results keep old URLs (`tx_entityproduct_frontend…`) | The index of the dump stores the typolink parameters of v12 | Rebuild the index after the data takeover (`ke_search:indexing`) |
 | Remote PHP script stops after the first `exec()` | Script read from STDIN (`php -- … < file`), child consumes STDIN; `STDERR` undefined | Copy the script into a temp file on the server first |
 
 ## Common Mistakes
