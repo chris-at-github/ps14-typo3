@@ -66,6 +66,8 @@ repeated in `SKILL.md`. Add new ones to the matching group.
 
 ## Search (ke_search)
 
+Only for projects with ke_search.
+
 | Symptom | Cause | Solution |
 |---|---|---|
 | Search results in a different order than live after the port of ke_search hooks | v12 `modifyContentFromContentElement` ran once per indexed field (`bodytext`, `subheader`) and appended the item texts each time; the score depends on it | Keep the per-field behaviour; compare result sets **and** order for a list of terms (de/en, several pages) |
