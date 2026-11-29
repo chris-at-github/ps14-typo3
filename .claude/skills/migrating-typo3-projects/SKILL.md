@@ -207,6 +207,9 @@ ddev exec vendor/bin/ps14-migrate
 - HTTP status of all pages of the main, meta and footer navigation, old vs.
   new; open every page type and every used CType at least once.
 - Markup samples per CType against the old site; TYPO3 log without errors.
+  Cover every used CType on at least one compared page, core types too
+  (e.g. `image`: a missing project template falls back to the core markup
+  without any error).
 - Compare markup with the live site per element id and in every language:
   normalise whitespace, hide SVGs, compare JSON-LD as parsed data instead of
   text. Old bugs that are fixed on purpose go into the plan as deviations.
@@ -217,12 +220,26 @@ ddev exec vendor/bin/ps14-migrate
   ±1 px image heights ignored) and diff per page or per element
   (`id="c<uid>"`). It finds wrong links, missing captions and fallbacks that
   counts of elements miss. Compare head data (title, canonical, hreflang,
-  meta tags) and the URL lists of every sub-sitemap separately. A reusable
+  meta tags) and the URL lists of every sub-sitemap separately. Compare
+  inline JSON (e.g. `xna.settings.*` in `<script>`) as parsed data: a list
+  that turned into an object breaks the JS without changing the markup.
+  A reusable
   script is planned (own plan); until then keep the script of the step in
   `temp/`.
-- AJAX plugins: POST to the form action of the live page and of the new page
-  with the same arguments (several combinations, every language) and compare
-  the responses; download the same files (e.g. vCard) from both.
+- AJAX plugins: send the request the JS sends (form action plus
+  `type=<pageType>`, all form fields as multipart POST) to the live page and
+  to the new page with the same arguments (several combinations, every
+  language) and compare the responses; check that the response shows the
+  sent option as selected. A POST to the plain page URL is answered from the
+  page cache (key without POST data), so every combination returns the first
+  result. Download the same files (e.g. vCard) from both.
+- Editorial workflows, if the project uses in2mcp: create a test record per
+  record type of the point via MCP, fill every field with a marker, translate
+  it, change `l10n_mode = exclude` fields and relations (categories, filter
+  categories, main category) in the original, then check frontend (lists,
+  filters, detail, canonical, hreflang, sitemap) and the translation
+  (`SELECT`). Delete the test records afterwards. It finds sync and
+  relation errors that a comparison of existing data cannot show.
 - Browser check by the user (layout, JS); later visual regression with
   Playwright.
 
@@ -255,7 +272,8 @@ the status table of its plan.
    extension is installed (e.g. `ke_search:indexing` with ke_search), and
    flush caches.
 7. **Compare with live** (step 6): structurally per page and language, head
-   data, sitemaps, AJAX; fix or document every deviation in the plan.
+   data, sitemaps, inline JSON, AJAX, editorial workflows via MCP (if
+   in2mcp is installed); fix or document every deviation in the plan.
 8. **Before every commit**: `ddev exec npm run lint` and the diff of
    `config/system/settings.php` (TYPO3 writes effective local values, e.g.
    of in2mcp if installed) — commit only the intended blocks.

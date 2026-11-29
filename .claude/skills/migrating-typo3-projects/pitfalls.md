@@ -43,6 +43,7 @@ repeated in `SKILL.md`. Add new ones to the matching group.
 | Translated elements render empty, the default language works | v12 elements of a translation selected the translated record directly (e.g. address 103 instead of 14); Extbase accepted it | Processor resolves the selection via `l10n_parent` to the original, then applies the language overlay |
 | Extbase search over a relation finds nothing in the translation | Related records exist only in the default language; the language restriction applies to the join, the strict fallback drops untranslated records | `setRespectSysLanguage(false)` plus a `LanguageAspect` with `OVERLAYS_MIXED` (as v12) |
 | A value that belongs to the record (e.g. a postal code regex) is empty in the translation | Language overlay overwrites it with the empty translated field | Read it before the overlay; `l10n_mode = exclude` in the TCA |
+| A record is missing from a list or a filter result in the translation, live shows it | Strict language fallback: v14 Extbase evaluates relation constraints (`contains('categories', …)`) on the translated record, v12 on the original; relations without `l10n_mode` were maintained per language and differ | `l10n_mode = exclude` for relations used in constraints, plus a wizard that copies the relations of the original to the translations |
 | Fixed records (uids) show nothing in the translation; category relations are `null` | Strict language fallback: Extbase restricts the query to the translation and drops untranslated relations | `setRespectSysLanguage(false)` for uid lists of the default language (as v12); resolve page/category uids from the raw record instead of the relation |
 
 ## TypoScript, templates and frontend
@@ -62,6 +63,8 @@ repeated in `SKILL.md`. Add new ones to the matching group.
 | Links in the RTE break after renaming a link handler | Existing links store the identifier (`t3://record?identifier=txNews`) | Keep the old identifier of the link handler |
 | Images get a caption (e.g. `[English]`) that live does not show | v14 partials receive the core `FileReference` (with `description`); v12 passed the Extbase reference | Pass the Extbase reference like v12 when the partial renders `file.description` |
 | Raw Fluid (`{f:translate(…) -> f:format.json()}`) in a `<script>` block | JS object braces around inline Fluid stop the parser | Build the values with `<f:variable>` and output them with `fo:json.encode` (not escaped, no `f:format.raw`) |
+| Several unrelated JS features fail on one page (slider, lightbox, chart) | An exception in one callback of a shared event (e.g. `xna.on('documentLoaded')`, callbacks run in one `forEach`) stops all following callbacks; e.g. a slider callback that reads `let slider` while `tns()` still runs | Fix the first error in the console; read the instance only after the constructor returned |
+| JS fails with `….slice is not a function`, the JSON looks complete | `[...$objectStorage]` keeps the hash keys of the Extbase `ObjectStorage`, `json_encode` writes an object instead of a list | `array_values([...$values])` before building lists |
 | Link pages (doktype 3) to records open in a new window | v14 `PageLinkBuilder` treats non-page targets as external links (`config.extTarget`) | Known deviation, decide per project |
 
 ## Search (ke_search)
