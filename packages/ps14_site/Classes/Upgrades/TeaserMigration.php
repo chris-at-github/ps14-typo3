@@ -160,6 +160,11 @@ final class TeaserMigration extends AbstractMigration
      */
     private function getPlugins(): array
     {
+        // list_type exists only in databases with the v12 structure, v14 removed the column
+        if (!$this->columnExists('tt_content', 'list_type')) {
+            return [];
+        }
+
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tt_content');
         $queryBuilder->getRestrictions()->removeAll();
 
