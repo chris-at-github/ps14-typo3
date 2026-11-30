@@ -5,8 +5,11 @@ description: Use when taking over an existing TYPO3 installation of an older ver
 
 # Migrating TYPO3 Projects into the Template
 
-> **Status: first version.** Built from the KIST + ESCHERICH migration
-> (v12 → v14, 2026-11). Refine it with the next project.
+> **Status:** built from the KIST + ESCHERICH migration (v12 → v14,
+> 2026-11). Proven on step 1 and the step 2 points data takeover, Content
+> Blocks, address, product catalog, contact search, news and search. Not
+> proven yet: forms, page as PDF, further extensions, infrastructure and
+> go-live — refine those parts with their first run.
 
 ## Overview
 
@@ -31,6 +34,13 @@ Placeholders: **`<old>`** old project (e.g. `~/www/kist-escherich-com`),
 `creating-typo3-projects`), **`<provider>`** DDEV provider for production
 (e.g. `prod-v12`).
 
+**Applies to every installation.** KIST is only the reference: steps that
+belong to an optional extension or tool — e.g. ke_search (search index),
+in2mcp (local MCP server), news, a DDEV pull provider — run **only if the
+project has it**. Check first (`ddev typo3 extension:list`, for MCP
+`claude mcp get in2mcp`) and skip the step otherwise; never install
+something just to follow the skill.
+
 ## Steps
 
 Ask before each step that goes beyond the user's request (see `CLAUDE.md`).
@@ -44,6 +54,18 @@ Plans live in `<project>/docs/plans/`, one feature branch per task.
   the local old instance — its data differs).
 - Old ps14_foundation fields/tables still in use, page ids for Site Settings,
   credentials in plain text (never copy them).
+- **Read configuration masked**: `settings.php`, `additional.php`, `.env`,
+  TypoScript constants and extension configuration of `<old>` contain
+  passwords, API keys and basic auth (e.g. `warming.clientOptions`). Grep for
+  the keys you need or replace values before printing
+  (`sed -E 's/(password|secret|token|auth|key)(.{0,6})=>.*/\1\2=> ***/I'`);
+  never print a whole configuration file.
+- **v14 availability** of every third-party extension on Packagist, decided
+  only by the actual `typo3/cms-core` requirement of the newest release
+  (not by `ext_emconf` or the README):
+  `ddev composer show -a <vendor>/<package>` (versions), then
+  `ddev composer show -a <vendor>/<package> <version>` (`requires`). No v14
+  release → postpone the point or plan a replacement (ask the user).
 - Write the findings into the plan (feature inventory, field mapping).
 
 ### 2. Plan with two steps
@@ -82,7 +104,22 @@ Plans live in `<project>/docs/plans/`, one feature branch per task.
 - Plugins of the old extension: `list_type` → CType with a wizard that
   extends the core `AbstractListTypeToCTypeUpdate` (also migrates
   `be_groups`). A type field with Extbase class names (`record_type`) gets
-  its own wizard to the new type values.
+  its own wizard to the new type values. A renamed **CType** (not a
+  `list_type`) needs its own wizard; plugins without content elements are
+  not registered again — remove their `explicit_allowdeny` entries.
+- Several old extensions that build on each other (e.g. a base `entity`, a
+  type `entity_product`, an add-on `chart`) may become **one** project
+  extension with one table per record type and no type field. Keep the
+  FlexForm field names of the plugins (`settings.*`, sheet `main`), so the
+  stored values stay valid, and keep link handler identifiers.
+- Renamed tables and fields also live in the backend groups:
+  `tables_modify`/`tables_select` (table names), `non_exclude_fields`
+  (`table:field`) and `explicit_allowdeny` (CTypes). Migrate them with a
+  wizard; give new child tables (e.g. former Elements) the permissions the
+  group had for the old table. Touch only groups that contain old names.
+- Ask what an old field without TCA or model was for before keeping or
+  dropping it; if its function is obsolete, also remove the related JS,
+  SCSS and template sections that step 1 parked.
 
 ### 4. Production data
 
@@ -90,7 +127,8 @@ Plans live in `<project>/docs/plans/`, one feature branch per task.
   runs on the server (credentials: `.env` first, then `additional.php`;
   password never on the command line). Reserve `prod` for the new production.
 - Test the provider without a dump first (check mode, `rsync -n`).
-- Every pull replaces `be_users` and with it the in2mcp API key (hash in
+- If the project uses in2mcp: every pull replaces `be_users` and with it the
+  in2mcp API key (hash in
   `be_users.in2mcp_apikey`). Afterwards create a new key and register the
   server again, passing the key through a shell variable — never print it:
   `KEY=$(ddev typo3 in2mcp:apikey <user> | tr -d '\r' | grep -oE
@@ -116,7 +154,13 @@ ddev exec vendor/bin/ps14-migrate
 - Before the first real run: `ddev typo3 ps14:migration:update-schema
   --dry-run` and compare every type change with the data (VARCHAR → INT,
   shorter columns). Convert values in `config/migration/sql/pre/`, or protect
-  the column in `MIGRATION_SKIP_COLUMNS`.
+  the column in `MIGRATION_SKIP_COLUMNS`. With renamed tables, apply the pre
+  SQL to the fresh dump first (package, then project, all files are
+  repeatable) — otherwise the dry run only shows `CREATE TABLE` for the new
+  names and hides type changes of the renamed tables.
+- Define the columns of renamed tables explicitly in `ext_tables.sql` with
+  the old types; the types TYPO3 v14 derives from the TCA (e.g. `group` →
+  `text`) would change them.
 - The TypoScript records (`sys_template`) of the old project are deleted by
   the generic post SQL of `ps14_migration`
   (`0030_disable_sys_template.sql`); the template loads its TypoScript via
@@ -139,6 +183,14 @@ ddev exec vendor/bin/ps14-migrate
   parent table (`tx_foundation_parent_table`) and recalculate the counter of
   the inline field (old counters can be wrong). See
   `.claude/rules/typo3/content-blocks.md`.
+- Elements of a **record** (not `tt_content`, e.g. technical features of a
+  product: `foreign_uid` + `foreign_field`) → own inline tables of the
+  project extension, same uid, parent field to the record, counters at the
+  record recalculated. Join the parent and skip elements whose parent is
+  missing or deleted (orphans) — count the inventory the same way.
+- `ps14-migrate` rebuilds the reference index after the post SQL
+  (`referenceindex:update`); renamed tables and changed `tablenames` leave
+  the old index outdated otherwise.
 - A run always starts from a fresh dump; a second run on a migrated database
   is refused. The marker is written at the end, so a **failed** run can be
   repeated on the same database — keep every SQL file repeatable.
@@ -155,17 +207,39 @@ ddev exec vendor/bin/ps14-migrate
 - HTTP status of all pages of the main, meta and footer navigation, old vs.
   new; open every page type and every used CType at least once.
 - Markup samples per CType against the old site; TYPO3 log without errors.
+  Cover every used CType on at least one compared page, core types too
+  (e.g. `image`: a missing project template falls back to the core markup
+  without any error).
 - Compare markup with the live site per element id and in every language:
   normalise whitespace, hide SVGs, compare JSON-LD as parsed data instead of
   text. Old bugs that are fixed on purpose go into the plan as deviations.
-- Script the comparison: fetch every page (de/en) before and after a change
-  into `temp/<topic>-reference/`, normalise random ids (`fo:randomId`),
-  `cHash`, processed image paths and ±1 px image heights, then diff per
-  element (`id="c<uid>"`) at tag level. Sitemaps: compare the URL lists of
-  every sub-sitemap, not the index.
-- AJAX plugins: POST to the form action of the live page and of the new page
-  with the same arguments (several combinations, every language) and compare
-  the responses; download the same files (e.g. vCard) from both.
+- Script the comparison (structural): fetch every page (de/en, all detail
+  pages) from live and new into `temp/<topic>-reference/`, normalise the
+  `<main>` to a sequence of tags with classes, link targets and texts
+  (scripts and SVGs reduced; random ids, `cHash`, processed image paths and
+  ±1 px image heights ignored) and diff per page or per element
+  (`id="c<uid>"`). It finds wrong links, missing captions and fallbacks that
+  counts of elements miss. Compare head data (title, canonical, hreflang,
+  meta tags) and the URL lists of every sub-sitemap separately. Compare
+  inline JSON (e.g. `xna.settings.*` in `<script>`) as parsed data: a list
+  that turned into an object breaks the JS without changing the markup.
+  A reusable
+  script is planned (own plan); until then keep the script of the step in
+  `temp/`.
+- AJAX plugins: send the request the JS sends (form action plus
+  `type=<pageType>`, all form fields as multipart POST) to the live page and
+  to the new page with the same arguments (several combinations, every
+  language) and compare the responses; check that the response shows the
+  sent option as selected. A POST to the plain page URL is answered from the
+  page cache (key without POST data), so every combination returns the first
+  result. Download the same files (e.g. vCard) from both.
+- Editorial workflows, if the project uses in2mcp: create a test record per
+  record type of the point via MCP, fill every field with a marker, translate
+  it, change `l10n_mode = exclude` fields and relations (categories, filter
+  categories, main category) in the original, then check frontend (lists,
+  filters, detail, canonical, hreflang, sitemap) and the translation
+  (`SELECT`). Delete the test records afterwards. It finds sync and
+  relation errors that a comparison of existing data cannot show.
 - Browser check by the user (layout, JS); later visual regression with
   Playwright.
 - Data that only lives in `cache_*` tables (e.g. hashes of generated files)
@@ -183,47 +257,53 @@ ddev exec vendor/bin/ps14-migrate
 - Before the first deploy: make sure `extension:setup` (run by
   `update-system.sh`) changes no protected column.
 
+## Procedure per point of step 2
+
+Every point (e.g. product catalog, search) runs the same way; tick it off in
+the status table of its plan.
+
+1. **Plan** on `feature/<point>` (from the customer branch): inventory
+   (code, data, v14 availability), decisions, tasks — wait for approval.
+2. **Backend and data**: extension/TCA, pre/post SQL, wizards; lint.
+3. **Fresh data**: `ddev snapshot --name <point>-<task>-<date>`,
+   `ddev pull <provider> -y`, `ddev exec vendor/bin/ps14-migrate`; check the
+   numbers against the inventory.
+4. **After every pull**, if the project uses in2mcp: register a new API key
+   (step 4) — the pull replaced `be_users`.
+5. **Frontend** on the real data; lint and commit per section.
+6. **Indexes and caches**: the reference index is rebuilt by
+   `ps14-migrate`; rebuild other indexes the point depends on, only if the
+   extension is installed (e.g. `ke_search:indexing` with ke_search), and
+   flush caches.
+7. **Compare with live** (step 6): structurally per page and language, head
+   data, sitemaps, inline JSON, AJAX, editorial workflows via MCP (if
+   in2mcp is installed); fix or document every deviation in the plan.
+8. **Before every commit**: `ddev exec npm run lint` and the diff of
+   `config/system/settings.php` (TYPO3 writes effective local values, e.g.
+   of in2mcp if installed) — commit only the intended blocks.
+9. **Docs**: plan status, optimisation list, skill learnings (on `main`, then
+   `git merge main` into the customer branch and the feature branch).
+10. **Merge** into the customer branch only after approval: squash, check
+    `git diff --quiet <customer> feature/<point>`, delete the branch.
+
 ## Known pitfalls
+
+The ten that cost the most time; all others, grouped by topic, are in
+[pitfalls.md](pitfalls.md) — read it before each step and add new ones
+there.
 
 | Symptom | Cause | Solution |
 |---|---|---|
 | Every TYPO3 CLI command fails with `Unknown column 'user_settings'` | `_cli_` login writes `be_users.user_settings` (TYPO3 14.2) before the schema exists | `ps14-migrate` (schema update without login) |
 | Values like `container` or element types become `0` | Schema change VARCHAR → INT from TCA (select with numeric items) | Convert in pre SQL (e.g. `container` → `10`) or `MIGRATION_SKIP_COLUMNS`; fix the definition |
-| `sys_reaction`: "only one auto column" | Table created by EXT:external_import without `uid` | Generic pre SQL in `ps14_migration` |
-| Index error in the first schema pass | Index on a column added in the same pass | Second pass (automatic in `ps14-migrate`) |
-| HTTP 500 on pages with a CType, `Too few arguments … __construct()` | Data processor with constructor dependencies not `public` in `Services.yaml`. The message names the class that **declares** the constructor — often the parent (`TextImageProcessor extends ModuleProcessor` reports `ModuleProcessor`) | Check every subclass (`grep -rn 'extends .*Processor' Classes/DataProcessing`), make them public in the package, release |
-| Menus/elements with template markup instead of the old one | Template package registers its own `templateRootPaths` | Override with a higher key in `ps14_site` |
 | A project wizard never ran but is marked done | `upgrade:run` asks `updateNecessary()` of **all** wizards before running the first and marks the others done | Load order (`ps14_site` suggests `ps14/ps14_migration`) **and** `updateNecessary()` must already be true before the package wizard created its data (e.g. count source rows whose target is still missing) |
-| `Illegal mix of collations` in post SQL | New tables (`utf8mb4_unicode_520_ci`) compared with old ones (`utf8mb4_unicode_ci`) | Wizard instead of SQL; no string comparison across tables |
-| Pre SQL fails on a repeated run (`Truncated incorrect DECIMAL value`) | The column is already INT after the first run | `WHERE CAST(col AS CHAR) = '…'` |
-| Content Block: `field "…" is missing the required "type"` | `useExistingField` on a field created in another extension's TCA overrides | Add it with `addFieldsToPalette` (see `content-blocks.md`) |
+| Saving a record in the backend empties a relation (e.g. key facts of a product) | The form failed to load the options (SQL error from `ORDER BY {#…}` in `foreign_table_where`), the save writes the empty selection; `l10n_mode = exclude` copies it to the translations | Fix the TCA first, then restore the values from `sys_history` (old record) via MCP |
 | MCP fails after `ddev pull` with `Dynamic Client Registration rejected (HTTP 404)` | API key in `be_users` was replaced by the production data; the client falls back to OAuth | New key + register again (step 4) |
-| Wizard counts higher than expected | Wizards remove all restrictions (deleted/hidden rows included) | Expected; compare with `deleted = 0` |
-| Different numbers than in the old local site | Local old instance has an older data state | Always compare against the production dump |
-| Wizard copies rows, but the target only has empty records with new uids; a second run skips them (uids taken) | DBAL 4: `Table::getColumns()` returns a list without column names as keys, the intersection with the row is empty | Fixed column list per table; repeat on a fresh dump |
-| `Truncated incorrect DECIMAL value: ''` in a wizard UPDATE | Strict mode: INT column (e.g. inline counter) compared with `''` | Conditions per field type: numbers with `0`, strings with `''` |
-| Translated elements render empty, the default language works | v12 elements of a translation selected the translated record directly (e.g. address 103 instead of 14); Extbase accepted it | Processor resolves the selection via `l10n_parent` to the original, then applies the language overlay |
-| `50.97784000` instead of `50.97784` in links or JSON-LD | v12 Extbase models returned floats, raw rows return the DECIMAL string | Cast to float in the processor |
 | `settings.php` suddenly contains local values (e.g. in2mcp `mcpServer = 1`) | When TYPO3 writes extension configuration (e.g. after installing an extension), it stores the effective values, including those from `additional.php` | Check the diff of `settings.php` before every commit; environment values only in `additional.php` |
-| A later step needs an old column that no extension defines anymore (e.g. `tt_address.record_type` of contact persons) | Column is in no TCA/SQL and disappears when the schema is cleaned up | Keep it temporarily in `ps14_site` as `passthrough` TCA plus SQL until the step takes it over |
-| Extbase: `The relation information for property "…" is missing` | Select field with `itemsProcFunc` but no `foreign_table` — Extbase needs it for joins and orderings | Add `foreign_table` plus `itemsProcConfig.filter` (the processor replaces the items) |
-| AJAX plugin answers with the whole content element frame | `pageType.ajaxContent` of `ps14_foundation` renders `tt_content` with `lib.contentElement` | Condition on the page type that replaces `tt_content.<CType>` by a bare `EXTBASEPLUGIN` |
-| New CType changes the frame class (`ce-contact-search` → `ce-kistcontact-search`), JS/SCSS no longer match | Frame class is derived from the CType | `tt_content.<CType>.dataProcessing.100.frameTypeClass.override = ce-<old>` |
-| Extbase search over a relation finds nothing in the translation | Related records exist only in the default language; the language restriction applies to the join, the strict fallback drops untranslated records | `setRespectSysLanguage(false)` plus a `LanguageAspect` with `OVERLAYS_MIXED` (as v12) |
-| A value that belongs to the record (e.g. a postal code regex) is empty in the translation | Language overlay overwrites it with the empty translated field | Read it before the overlay; `l10n_mode = exclude` in the TCA |
-| File download (e.g. vCard) is embedded in the page | Extbase action response is rendered into the page object | `throw new PropagateResponseException($response, 200)` |
-| Links in the RTE break after renaming a link handler | Existing links store the identifier (`t3://record?identifier=txNews`) | Keep the old identifier of the link handler |
-| All pages time out, `phpstatus` shows 8 running requests, access log full of `GET /de/sitemap.xml` (user agent `TYPO3`) | A set (e.g. `typo3/seo-sitemap`, pulled in by `georgringer/news-sitemap`) adds a `PageTypeSuffix` `sitemap.xml`; a static route of type `uri` to `t3://page?type=1533906435` then requests itself | Remove the static routes; free the workers with `ddev exec "pkill -f 'php-fpm: pool www'"` |
-| TypoScript of a site set has no effect (e.g. wrong sort order of news) | `sys_template` of the old project with `clear` flags discards the set TypoScript | Post SQL `0030_disable_sys_template.sql` of `ps14_migration`; the template loads TypoScript only via sets |
-| A constant like `{$pageType.ajaxContent}` stays unresolved in a constants file or condition | Site settings are available in setup and conditions, not when assigning constants; page TSconfig conditions without site context (CLI) cannot use them | Use the literal value or an own setting; ignore the log error outside a site |
 | An extension set modifies a foundation object (e.g. `navigation.breadcrumb.dataProcessing.20`) and it is lost | Foundation re-assigns the object (`=<`) after the extension set | Own extension sets depend on `foundation/settings`; third-party sets load before it |
-| A middleware or processor that should accept "only these parameters" also sees route arguments | The router merges the arguments of route enhancers (e.g. Extbase) into `getQueryParams()` | Check the query string of the request URI instead |
-| A page type copy (`pdfGenerate < page`) renders without the changes of later sets | The copy is taken when its TypoScript is parsed; sets loaded after it are missing | Swap the page type in a middleware (before `prepare-tsfe-rendering`) instead of copying `page` |
-| A `while read` loop around `ddev typo3 …` handles only the first line | The command reads STDIN and consumes the rest of the list | Call it with `< /dev/null` |
-| The deploy build fails in a clean checkout (`ENOENT` when writing a generated file) | The target directory only contains gitignored generated files, so `git archive` does not create it | Add a `.gitkeep` to the directory |
-| `upgrade:run` fails on staging/production with `Unknown column` (e.g. `foreign_uid`, `list_type`) | A migration wizard reads v12 columns; that database has the v14 structure without them, and `upgrade:run` calls `updateNecessary()` of all wizards | `isAvailable()`/`updateNecessary()` check every source column they query, not only the table |
-| An external service (e.g. a capture or PDF service) cannot open the staging site behind Basic Auth | Credentials in the URL end up in logs and messages, and browsers drop them for subresources | Send an `Authorization` header (option of the service, e.g. CloudConvert `headers`), only to the own host; keep the credentials in an own `.env` variable |
-| Remote PHP script stops after the first `exec()` | Script read from STDIN (`php -- … < file`), child consumes STDIN; `STDERR` undefined | Copy the script into a temp file on the server first |
+| A copied setting (`settings.x < lib.y`) in `ps14_site/…/Extensions/<Name>.setup.typoscript` is empty | The import files load alphabetically; the source is defined in a later file (e.g. `KistProduct` before `Ps14Menu`/`Ps14Modules`) | Put the copy into the file that defines the source, with a comment |
+| Fixed records (uids) show nothing in the translation; category relations are `null` | Strict language fallback: Extbase restricts the query to the translation and drops untranslated relations | `setRespectSysLanguage(false)` for uid lists of the default language (as v12); resolve page/category uids from the raw record instead of the relation |
+| All pages time out, `phpstatus` shows 8 running requests, access log full of `GET /de/sitemap.xml` (user agent `TYPO3`) | A set (e.g. `typo3/seo-sitemap`, pulled in by `georgringer/news-sitemap`) adds a `PageTypeSuffix` `sitemap.xml`; a static route of type `uri` to `t3://page?type=1533906435` then requests itself | Remove the static routes; free the workers with `ddev exec "pkill -f 'php-fpm: pool www'"` |
 
 ## Common Mistakes
 
@@ -233,6 +313,8 @@ ddev exec vendor/bin/ps14-migrate
 - Changing content via SQL outside the migration: content changes go
   through MCP, data migrations through `ps14-migrate` (reproducible).
 - Committing secrets from the old project (`.env`, credentials in TypoScript).
+- Printing a configuration file of the old project unmasked — secrets end up
+  in the session output even if they never reach the repository.
 - Testing a wizard only on the already migrated database — renamed tables
   and changed type values hide errors; the proof is a fresh dump.
 - Copying a frame, label id or class name from the old markup without
