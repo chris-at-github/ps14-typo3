@@ -122,6 +122,13 @@ final class ElementsMigration extends AbstractMigration
             return false;
         }
 
+        // Columns of the join and the conditions: a database without the v12 structure has the table only
+        foreach (['foreign_uid', 'foreign_field', 'deleted'] as $column) {
+            if (!$this->columnExists(self::SOURCE_TABLE, $column)) {
+                return false;
+            }
+        }
+
         foreach (self::TARGETS as $target) {
             if (!$this->tableExists($target['table'])) {
                 return false;

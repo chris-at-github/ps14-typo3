@@ -156,6 +156,11 @@ final class AccordionItemPrintMigration extends AbstractMigration
 
     private function isAvailable(): bool
     {
+        // Columns of the join and the restriction: a database without the v12 structure has the table only
+        if (!$this->columnExists(self::SOURCE_TABLE, 'foreign_uid') || !$this->columnExists(self::SOURCE_TABLE, 'deleted')) {
+            return false;
+        }
+
         foreach (self::FIELDS as $sourceField => $targetField) {
             if (!$this->columnExists(self::SOURCE_TABLE, $sourceField) || !$this->columnExists(self::TARGET_TABLE, $targetField)) {
                 return false;
