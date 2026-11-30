@@ -26,6 +26,7 @@ repeated in `SKILL.md`. Add new ones to the matching group.
 | Fewer migrated elements than in the inventory | Elements of a record whose parent does not exist (orphans) | Expected if the wizard joins the parent; count the inventory with the join |
 | A later step needs an old column that no extension defines anymore (e.g. `tt_address.record_type` of contact persons) | Column is in no TCA/SQL and disappears when the schema is cleaned up | Keep it temporarily in `ps14_site` as `passthrough` TCA plus SQL until the step takes it over |
 | `sys_refindex` lists old table names | Index of the old project | `referenceindex:update` (step of `ps14-migrate`) |
+| `upgrade:run` fails on staging/production with `Unknown column` (e.g. `foreign_uid`, `list_type`) | A migration wizard reads v12 columns; that database has the v14 structure without them, and `upgrade:run` calls `updateNecessary()` of all wizards | `isAvailable()`/`updateNecessary()` check every source column they query, not only the table |
 
 ## TCA, Extbase and backend
 
@@ -66,6 +67,8 @@ repeated in `SKILL.md`. Add new ones to the matching group.
 | Several unrelated JS features fail on one page (slider, lightbox, chart) | An exception in one callback of a shared event (e.g. `xna.on('documentLoaded')`, callbacks run in one `forEach`) stops all following callbacks; e.g. a slider callback that reads `let slider` while `tns()` still runs | Fix the first error in the console; read the instance only after the constructor returned |
 | JS fails with `….slice is not a function`, the JSON looks complete | `[...$objectStorage]` keeps the hash keys of the Extbase `ObjectStorage`, `json_encode` writes an object instead of a list | `array_values([...$values])` before building lists |
 | Link pages (doktype 3) to records open in a new window | v14 `PageLinkBuilder` treats non-page targets as external links (`config.extTarget`) | Known deviation, decide per project |
+| A middleware or processor that should accept "only these parameters" also sees route arguments | The router merges the arguments of route enhancers (e.g. Extbase) into `getQueryParams()` | Check the query string of the request URI instead |
+| A page type copy (`pdfGenerate < page`) renders without the changes of later sets | The copy is taken when its TypoScript is parsed; sets loaded after it are missing | Swap the page type in a middleware (before `prepare-tsfe-rendering`) instead of copying `page` |
 
 ## Search (ke_search)
 
@@ -86,3 +89,6 @@ Only for projects with ke_search.
 | `settings.php` suddenly contains local values (e.g. in2mcp `mcpServer = 1`) | When TYPO3 writes extension configuration (e.g. after installing an extension), it stores the effective values, including those from `additional.php` | Check the diff of `settings.php` before every commit; environment values only in `additional.php` |
 | All pages time out, `phpstatus` shows 8 running requests, access log full of `GET /de/sitemap.xml` (user agent `TYPO3`) | A set (e.g. `typo3/seo-sitemap`, pulled in by `georgringer/news-sitemap`) adds a `PageTypeSuffix` `sitemap.xml`; a static route of type `uri` to `t3://page?type=1533906435` then requests itself | Remove the static routes; free the workers with `ddev exec "pkill -f 'php-fpm: pool www'"` |
 | Remote PHP script stops after the first `exec()` | Script read from STDIN (`php -- … < file`), child consumes STDIN; `STDERR` undefined | Copy the script into a temp file on the server first |
+| A `while read` loop around `ddev typo3 …` handles only the first line | The command reads STDIN and consumes the rest of the list | Call it with `< /dev/null` |
+| The deploy build fails in a clean checkout (`ENOENT` when writing a generated file) | The target directory only contains gitignored generated files, so `git archive` does not create it | Add a `.gitkeep` to the directory |
+| An external service (e.g. a capture or PDF service) cannot open the staging site behind Basic Auth | Credentials in the URL end up in logs and messages, and browsers drop them for subresources | Send an `Authorization` header (option of the service, e.g. CloudConvert `headers`), only to the own host; keep the credentials in an own `.env` variable |

@@ -242,6 +242,10 @@ ddev exec vendor/bin/ps14-migrate
   relation errors that a comparison of existing data cannot show.
 - Browser check by the user (layout, JS); later visual regression with
   Playwright.
+- Data that only lives in `cache_*` tables (e.g. hashes of generated files)
+  is missing in the dump (`prod-db-dump.php`): export it separately before
+  the go-live. Files under `var/` are not shared by the Deployer deploy —
+  give them an own `shared_dirs` entry.
 
 ### 7. Go-live and cleanup
 
