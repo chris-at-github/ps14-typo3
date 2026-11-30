@@ -168,6 +168,10 @@ ddev exec vendor/bin/ps14-migrate
   the responses; download the same files (e.g. vCard) from both.
 - Browser check by the user (layout, JS); later visual regression with
   Playwright.
+- Data that only lives in `cache_*` tables (e.g. hashes of generated files)
+  is missing in the dump (`prod-db-dump.php`): export it separately before
+  the go-live. Files under `var/` are not shared by the Deployer deploy —
+  give them an own `shared_dirs` entry.
 
 ### 7. Go-live and cleanup
 
@@ -213,6 +217,12 @@ ddev exec vendor/bin/ps14-migrate
 | TypoScript of a site set has no effect (e.g. wrong sort order of news) | `sys_template` of the old project with `clear` flags discards the set TypoScript | Post SQL `0030_disable_sys_template.sql` of `ps14_migration`; the template loads TypoScript only via sets |
 | A constant like `{$pageType.ajaxContent}` stays unresolved in a constants file or condition | Site settings are available in setup and conditions, not when assigning constants; page TSconfig conditions without site context (CLI) cannot use them | Use the literal value or an own setting; ignore the log error outside a site |
 | An extension set modifies a foundation object (e.g. `navigation.breadcrumb.dataProcessing.20`) and it is lost | Foundation re-assigns the object (`=<`) after the extension set | Own extension sets depend on `foundation/settings`; third-party sets load before it |
+| A middleware or processor that should accept "only these parameters" also sees route arguments | The router merges the arguments of route enhancers (e.g. Extbase) into `getQueryParams()` | Check the query string of the request URI instead |
+| A page type copy (`pdfGenerate < page`) renders without the changes of later sets | The copy is taken when its TypoScript is parsed; sets loaded after it are missing | Swap the page type in a middleware (before `prepare-tsfe-rendering`) instead of copying `page` |
+| A `while read` loop around `ddev typo3 …` handles only the first line | The command reads STDIN and consumes the rest of the list | Call it with `< /dev/null` |
+| The deploy build fails in a clean checkout (`ENOENT` when writing a generated file) | The target directory only contains gitignored generated files, so `git archive` does not create it | Add a `.gitkeep` to the directory |
+| `upgrade:run` fails on staging/production with `Unknown column` (e.g. `foreign_uid`, `list_type`) | A migration wizard reads v12 columns; that database has the v14 structure without them, and `upgrade:run` calls `updateNecessary()` of all wizards | `isAvailable()`/`updateNecessary()` check every source column they query, not only the table |
+| An external service (e.g. a capture or PDF service) cannot open the staging site behind Basic Auth | Credentials in the URL end up in logs and messages, and browsers drop them for subresources | Send an `Authorization` header (option of the service, e.g. CloudConvert `headers`), only to the own host; keep the credentials in an own `.env` variable |
 | Remote PHP script stops after the first `exec()` | Script read from STDIN (`php -- … < file`), child consumes STDIN; `STDERR` undefined | Copy the script into a temp file on the server first |
 
 ## Common Mistakes
