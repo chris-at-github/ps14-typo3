@@ -1,0 +1,10 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:vite="http://typo3.org/ns/Praetorius/ViteAssetCollector/ViewHelpers">
+    <f:if condition="{site.settings.js.mainFilepath}">
+        <vite:asset entry="{site.settings.js.mainFilepath}" />
+    </f:if>
+
+    <f:comment>Seite als PDF (?pdf=1, kist_pdf): Anpassungen für den Druck (z. B. Tabellen der technischen Daten)</f:comment>
+    <f:if condition="{pdf}">
+        <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Js/site-pdf.js" />
+    </f:if>
+</html>

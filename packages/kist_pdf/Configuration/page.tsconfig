@@ -1,0 +1,2 @@
+# PDFs are created by the extension only; editors may delete them in the list module
+mod.web_list.deniedNewTables := addToList(tx_kistpdf_document)

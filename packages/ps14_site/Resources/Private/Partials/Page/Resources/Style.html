@@ -1,0 +1,17 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:vite="http://typo3.org/ns/Praetorius/ViteAssetCollector/ViewHelpers">
+    <f:comment>Seite als PDF (?pdf=1, kist_pdf): nur die PDF-Styles, sonst Haupt- und Druck-CSS wie in ps14_foundation</f:comment>
+    <f:if condition="{pdf}">
+        <f:then>
+            <vite:asset entry="EXT:ps14_site/Resources/Private/Assets/Scss/pdf.scss" />
+        </f:then>
+        <f:else>
+            <f:if condition="{site.settings.css.mainFilepath}">
+                <vite:asset entry="{site.settings.css.mainFilepath}" />
+            </f:if>
+
+            <f:if condition="{site.settings.css.printFilepath}">
+                <vite:asset entry="{site.settings.css.printFilepath}" cssTagAttributes="{media: 'print'}" />
+            </f:if>
+        </f:else>
+    </f:if>
+</html>

@@ -1,0 +1,6 @@
+// Page as PDF (kist_pdf): CloudConvert captures the page with ?pdf=1 — PDF styles instead of site/print/inline CSS,
+// additional script site-pdf.js (partials Page/Resources/*). The parameter is excluded from the cHash (kist_pdf).
+[request && traverse(request.getQueryParams(), 'pdf') == 1]
+  page.10.variables.pdf = TEXT
+  page.10.variables.pdf.value = 1
+[END]

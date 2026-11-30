@@ -82,6 +82,7 @@ routes:
       Disallow: /typo3/
       Disallow: /vendor/
       Disallow: /typo3_src/
+      Disallow: /*?type=8080
       Sitemap: https://www.kist-escherich.com/de/sitemap.xml
       Sitemap: https://www.kist-escherich.com/en/sitemap.xml
 dependencies:

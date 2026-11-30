@@ -56,6 +56,8 @@ set('artifact_excludes', [
 set('shared_dirs', [
     'public/fileadmin',
     'public/typo3temp/assets',
+    // Stored PDFs of kist_pdf (every generation costs credits, they must survive every deploy)
+    'var/kist-pdf',
     'var/lock',
     'var/log',
     'var/session',

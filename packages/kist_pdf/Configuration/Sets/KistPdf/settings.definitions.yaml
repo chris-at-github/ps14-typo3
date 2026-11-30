@@ -1,0 +1,35 @@
+categories:
+  kistPdf:
+    label: 'Page as PDF'
+
+settings:
+  kistPdf.budgetPerHour:
+    type: int
+    default: 20
+    label: 'Maximum number of PDF generations per hour'
+    category: kistPdf
+  kistPdf.budgetPerDay:
+    type: int
+    default: 100
+    label: 'Maximum number of PDF generations per day'
+    category: kistPdf
+  kistPdf.timeout:
+    type: int
+    default: 60
+    label: 'Time limit of a generation in seconds'
+    category: kistPdf
+  kistPdf.minimumSize:
+    type: int
+    default: 10240
+    label: 'Minimum size of a valid PDF in bytes'
+    category: kistPdf
+  kistPdf.retryDelay:
+    type: int
+    default: 3600
+    label: 'Waiting time after a failed generation in seconds'
+    category: kistPdf
+  kistPdf.fingerprintVersion:
+    type: int
+    default: 1
+    label: 'Version of the fingerprint (raise it to create all PDFs again on their next request)'
+    category: kistPdf

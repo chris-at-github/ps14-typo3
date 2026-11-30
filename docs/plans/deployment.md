@@ -119,7 +119,8 @@ einer `.env` pro Umgebung. Erstes Projekt ist KIST + ESCHERICH
   Docroot der (Sub-)Domain = `<pfad>/current/public`. Das Altprojekt bleibt
   unberührt.
 - **Shared:** Verzeichnisse `public/fileadmin`, `public/typo3temp/assets`,
-  `var/log`, `var/session`, `var/lock`; Dateien `.env`,
+  `var/kist-pdf` (gespeicherte PDFs, `kist_pdf`), `var/log`, `var/session`,
+  `var/lock`; Dateien `.env`,
   `config/system/additional.php` (DB-Zugang), `public/.htpasswd` (nur
   Staging). `var/cache` bleibt pro Release.
 - **`.htaccess` pro Stage:** versioniert `public/htaccess/.htaccess-staging`

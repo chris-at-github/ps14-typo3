@@ -1,0 +1,13 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Kist\Pdf\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/Configuration/*'
+      - '../Classes/Domain/*'
+      - '../Classes/Converter/CloudConvertConverter.php'
+      - '../Classes/Converter/ConversionException.php'

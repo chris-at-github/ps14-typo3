@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-11-29T00:00:00Z" product-name="kist_pdf">
+    <header/>
+    <body>
+      <trans-unit id="document">
+        <target>PDF der Seite</target>
+      </trans-unit>
+      <trans-unit id="document.path">
+        <target>Pfad</target>
+      </trans-unit>
+      <trans-unit id="document.language">
+        <target>Sprache (uid)</target>
+      </trans-unit>
+      <trans-unit id="document.status">
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="document.status.current">
+        <target>Aktuell</target>
+      </trans-unit>
+      <trans-unit id="document.status.stale">
+        <target>Veraltet (wird beim nächsten Abruf neu erzeugt)</target>
+      </trans-unit>
+      <trans-unit id="document.status.failed">
+        <target>Erzeugung fehlgeschlagen</target>
+      </trans-unit>
+      <trans-unit id="document.source">
+        <target>Herkunft</target>
+      </trans-unit>
+      <trans-unit id="document.source.generated">
+        <target>Erzeugt</target>
+      </trans-unit>
+      <trans-unit id="document.source.imported">
+        <target>Aus TYPO3 v12 übernommen</target>
+      </trans-unit>
+      <trans-unit id="document.file-size">
+        <target>Dateigröße (Bytes)</target>
+      </trans-unit>
+      <trans-unit id="document.generated-at">
+        <target>Erzeugt am</target>
+      </trans-unit>
+      <trans-unit id="document.delivered-at">
+        <target>Zuletzt ausgeliefert am</target>
+      </trans-unit>
+      <trans-unit id="document.attempted-at">
+        <target>Letzter Erzeugungsversuch am</target>
+      </trans-unit>
+      <trans-unit id="document.generation-count">
+        <target>Anzahl der Erzeugungen</target>
+      </trans-unit>
+      <trans-unit id="document.message">
+        <target>Meldung der letzten Erzeugung</target>
+      </trans-unit>
+      <trans-unit id="document.identifier">
+        <target>Kennung</target>
+      </trans-unit>
+      <trans-unit id="document.fingerprint">
+        <target>Fingerprint des Inhalts</target>
+      </trans-unit>
+      <trans-unit id="document.tab.technical">
+        <target>Technik</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

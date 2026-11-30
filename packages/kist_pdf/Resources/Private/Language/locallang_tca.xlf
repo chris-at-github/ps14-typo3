@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2026-11-29T00:00:00Z" product-name="kist_pdf">
+    <header/>
+    <body>
+      <trans-unit id="document">
+        <source>PDF of the page</source>
+      </trans-unit>
+      <trans-unit id="document.path">
+        <source>Path</source>
+      </trans-unit>
+      <trans-unit id="document.language">
+        <source>Language (uid)</source>
+      </trans-unit>
+      <trans-unit id="document.status">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="document.status.current">
+        <source>Current</source>
+      </trans-unit>
+      <trans-unit id="document.status.stale">
+        <source>Outdated (created again on the next request)</source>
+      </trans-unit>
+      <trans-unit id="document.status.failed">
+        <source>Generation failed</source>
+      </trans-unit>
+      <trans-unit id="document.source">
+        <source>Source</source>
+      </trans-unit>
+      <trans-unit id="document.source.generated">
+        <source>Generated</source>
+      </trans-unit>
+      <trans-unit id="document.source.imported">
+        <source>Imported from TYPO3 v12</source>
+      </trans-unit>
+      <trans-unit id="document.file-size">
+        <source>File size (bytes)</source>
+      </trans-unit>
+      <trans-unit id="document.generated-at">
+        <source>Generated at</source>
+      </trans-unit>
+      <trans-unit id="document.delivered-at">
+        <source>Last delivered at</source>
+      </trans-unit>
+      <trans-unit id="document.attempted-at">
+        <source>Last generation attempt at</source>
+      </trans-unit>
+      <trans-unit id="document.generation-count">
+        <source>Number of generations</source>
+      </trans-unit>
+      <trans-unit id="document.message">
+        <source>Message of the last generation</source>
+      </trans-unit>
+      <trans-unit id="document.identifier">
+        <source>Identifier</source>
+      </trans-unit>
+      <trans-unit id="document.fingerprint">
+        <source>Fingerprint of the content</source>
+      </trans-unit>
+      <trans-unit id="document.tab.technical">
+        <source>Technical</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

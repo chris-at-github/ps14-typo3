@@ -30,6 +30,7 @@
     },
     "require": {
         "b13/container": "^4.1",
+        "cloudconvert/cloudconvert-php": "^3.4",
         "friendsoftypo3/content-blocks": "^2.4",
         "friendsoftypo3/tt-address": "^10.0",
         "georgringer/news": "^14.1",
@@ -37,6 +38,7 @@
         "in2code/in2mcp": "^2.4",
         "kist/contact": "^14.0@dev",
         "kist/news": "^14.0@dev",
+        "kist/pdf": "^14.0@dev",
         "kist/product": "^14.0@dev",
         "praetorius/vite-asset-collector": "^1.18",
         "ps14/ps14_address": "^14.0@dev",
@@ -85,6 +87,7 @@
                 "versions": {
                     "kist/contact": "14.x-dev",
                     "kist/news": "14.x-dev",
+                    "kist/pdf": "14.x-dev",
                     "kist/product": "14.x-dev",
                     "ps14/ps14_address": "14.x-dev",
                     "ps14/ps14_component": "14.x-dev",

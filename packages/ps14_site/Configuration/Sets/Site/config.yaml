@@ -17,3 +17,4 @@ dependencies:
   - kist/news
   - kist/contact
   - kist/product
+  - kist/pdf
