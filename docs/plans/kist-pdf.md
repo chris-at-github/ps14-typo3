@@ -334,7 +334,8 @@ nach Freigabe), Bericht im Plan; Merge nach Freigabe.
 | 4 Fingerprint und Härten | erledigt 2026-11-29 (Nachtlauf): Fingerprint, Sperre, Prüfung, atomisches Schreiben, Budget, Parameter- und Bot-Regeln, Header, `robots.txt`, `rel="nofollow"` | 5ead457, d680855 |
 | 5 Befehle und Import | erledigt 2026-11-29 (Nachtlauf): `import`, `status`, `delete`, `invalidate`, `cleanup`, `fingerprint`; Probelauf mit der alten lokalen Kopie | 0a85802 |
 | 6 Darstellung | erledigt bis auf Sichtprüfung (Nachtlauf): `?pdf=1` mit `pdf.scss`/`site-pdf.js`, Step2-Datei entfernt, `shared_dirs`, `.env.dist`. Offen mit dem Nutzer: Test-PDF auf Staging | d680855 |
-| 7 Bereinigung und Doku | erledigt bis auf Merge (Nachtlauf): Readme, Plan, Deployment-Doku, Optimierungsliste, Vorschlag Skill-Learnings | siehe Commits |
+| 7 Bereinigung und Doku | erledigt (Nachtlauf): Readme, Plan, Deployment-Doku, Optimierungsliste, Vorschlag Skill-Learnings; Squash-Merge in `kist-escherich` 2026-11-30, Branch gelöscht | 4af510c |
+| Staging | deployt 2026-11-30 (Release 14) mit Basic-Auth als Header (Abweichung 12). Vorher nötig: `bootstrap/.gitkeep` für den Iconfont-Build im sauberen Checkout (cc3f374); Upgrade-Wizards überspringen sich, wenn die v12-Spalten fehlen (`foreign_uid`, `list_type`) — die Staging-DB hat die v14-Struktur ohne Altspalten. Offen: Test-PDF und Sichtvergleich (Nutzer) | cc3f374 ff. |
 
 # Abweichungen vom Plan (Nachtlauf)
 
@@ -457,9 +458,10 @@ Hashes der Produktion passen, zeigt Task 2.
 (`kist:pdf:delete --page=…` bzw. Tabelle leeren) und `kist:pdf:cleanup`.
 
 **Offen mit dem Nutzer**: Task 2 (Export der Produktion), Test-PDF auf
-Staging und Sichtvergleich (Entscheidung 12), Merge. Erledigt 2026-11-30:
+Staging und Sichtvergleich (Entscheidung 12). Erledigt 2026-11-30:
 Sticky-Leiste bleibt (Abweichung 3), Rechte (Abweichung 10), IST-Zustand
-(Abweichung 11).
+(Abweichung 11), Basic-Auth als Header (Abweichung 12), Merge in
+`kist-escherich` (4af510c), Deploy auf Staging (Release 14).
 
 **Deployment**: `deploy/typo3.php` ist versioniert und wird beim Deploy aus
 DDEV verwendet; `shared/var/kist-pdf` legt `deploy:shared` beim nächsten
