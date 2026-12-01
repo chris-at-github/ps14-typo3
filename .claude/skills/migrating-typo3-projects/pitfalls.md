@@ -27,6 +27,8 @@ repeated in `SKILL.md`. Add new ones to the matching group.
 | A later step needs an old column that no extension defines anymore (e.g. `tt_address.record_type` of contact persons) | Column is in no TCA/SQL and disappears when the schema is cleaned up | Keep it temporarily in `ps14_site` as `passthrough` TCA plus SQL until the step takes it over |
 | `sys_refindex` lists old table names | Index of the old project | `referenceindex:update` (step of `ps14-migrate`) |
 | `upgrade:run` fails on staging/production with `Unknown column` (e.g. `foreign_uid`, `list_type`) | A migration wizard reads v12 columns; that database has the v14 structure without them, and `upgrade:run` calls `updateNecessary()` of all wizards | `isAvailable()`/`updateNecessary()` check every source column they query, not only the table |
+| Scheduler tasks of commands that no longer exist (e.g. `warming:cachewarmup`) after installing the scheduler | The core wizard `schedulerDatabaseStorageMigration` converts every serialized v12 task, also those of extensions that are not installed | Delete or add tasks in the post SQL (runs after the wizards, can use `tasktype`/`parameters`), not by hand — the go-live starts from a fresh dump |
+| A scheduler task added by SQL never runs | `nextexecution = 0` means "not scheduled" | Set `nextexecution` (e.g. next 03:30) and write `parameters`/`execution_details` as JSON in the format of a converted task |
 
 ## TCA, Extbase and backend
 
