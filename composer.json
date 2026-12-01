@@ -45,6 +45,7 @@
         "ps14/ps14_address": "^14.0@dev",
         "ps14/ps14_component": "^14.0@dev",
         "ps14/ps14_container": "^14.0@dev",
+        "ps14/ps14_crawler": "^14.0@dev",
         "ps14/ps14_downloads": "^14.0@dev",
         "ps14/ps14_foundation": "^14.0@dev",
         "ps14/ps14_menu": "^14.0@dev",
@@ -95,6 +96,7 @@
                     "ps14/ps14_address": "14.x-dev",
                     "ps14/ps14_component": "14.x-dev",
                     "ps14/ps14_container": "14.x-dev",
+                    "ps14/ps14_crawler": "14.x-dev",
                     "ps14/ps14_downloads": "14.x-dev",
                     "ps14/ps14_foundation": "14.x-dev",
                     "ps14/ps14_menu": "14.x-dev",
@@ -115,6 +117,10 @@
         {
             "type": "vcs",
             "url": "https://github.com/chris-at-github/ps14-container.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/chris-at-github/ps14-crawler.git"
         },
         {
             "type": "vcs",

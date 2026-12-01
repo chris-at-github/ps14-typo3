@@ -6,6 +6,7 @@ const SHARED_PACKAGES = [
   'ps14/ps14_address',
   'ps14/ps14_component',
   'ps14/ps14_container',
+  'ps14/ps14_crawler',
   'ps14/ps14_downloads',
   'ps14/ps14_foundation',
   'ps14/ps14_menu',

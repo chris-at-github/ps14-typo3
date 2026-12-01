@@ -105,6 +105,9 @@ and must not appear in the commit. Never push.
 - `.env` was created from `.env.ddev` (`TYPO3_CONTEXT=Development`).
 - Open points, e.g. real content, deployment: hosts in `deploy.php` still
   hold the examples from `main` (see the Deployment section of `README.md`).
+- Open point cache warmup: create the scheduler tasks of `ps14_crawler`
+  (`crawler:run` every minute, `crawler:sync` nightly, see its `Readme.md`)
+  and, on the servers, the scheduler cron job.
 
 ## Removing a project
 

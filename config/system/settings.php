@@ -67,6 +67,17 @@ return [
             'storageUidImporter' => '1',
             'tagPid' => '1',
         ],
+        'ps14_crawler' => [
+            'concurrency' => '2',
+            'delay' => '250',
+            'maxAge' => '24',
+            'maxAttempts' => '3',
+            'timeout' => '30',
+            'triggerBackend' => '1',
+            'triggerCacheFlush' => '0',
+            'triggerCacheWarmup' => '1',
+            'userAgent' => 'ps14_crawler',
+        ],
         'redirects' => [
             'showCheckIntegrityInfoInReports' => '1',
             'showCheckIntegrityInfoInReportsSeconds' => '86400',

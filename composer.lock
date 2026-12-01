@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "39ce02e03f7f265cbb0772e5dbc2f38b",
+    "content-hash": "b191ff1c9b0f25ec798efdac99daadcb",
     "packages": [
         {
             "name": "b13/container",
@@ -1886,7 +1886,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/kist_contact",
-                "reference": "0987d16ecbaf0ac6ed36b14d4509a09379340d42"
+                "reference": "cfa2ef6afbb21097d20307b552ce3dbe1cf19280"
             },
             "require": {
                 "friendsoftypo3/tt-address": "^10.0",
@@ -1934,7 +1934,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/kist_news",
-                "reference": "9be6851b595063e662418c1165073e2f2c87ede5"
+                "reference": "09839bb30e924e724090c48b67001308da14aab3"
             },
             "require": {
                 "georgringer/news": "^14.1",
@@ -1980,7 +1980,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/kist_pdf",
-                "reference": "e68ae664a27e7b0ce68feeb15db45bfc9ea3a8e2"
+                "reference": "9fe7698bf790ac74cb3e0985fd2ff9c120363c8e"
             },
             "require": {
                 "cloudconvert/cloudconvert-php": "^3.4",
@@ -2026,7 +2026,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/kist_product",
-                "reference": "57b4ef089cbd495fbc079ee3f4a7a3955e56261c"
+                "reference": "e6a1f0ee72126c5e0b64981281d1dfeb81a97a73"
             },
             "require": {
                 "php": "^8.4",
@@ -3430,6 +3430,64 @@
             "time": "2026-11-28T18:25:43+00:00"
         },
         {
+            "name": "ps14/ps14_crawler",
+            "version": "14.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/chris-at-github/ps14-crawler.git",
+                "reference": "1e20557547da18ec56bd990791077f0270afe73f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/chris-at-github/ps14-crawler/zipball/1e20557547da18ec56bd990791077f0270afe73f",
+                "reference": "1e20557547da18ec56bd990791077f0270afe73f",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.4",
+                "typo3/cms-core": "^14.3"
+            },
+            "suggest": {
+                "typo3/cms-scheduler": "Runs crawler:run and crawler:sync regularly"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "ps14_crawler"
+                },
+                "branch-alias": {
+                    "dev-main": "14.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Ps14\\Crawler\\": "Classes/"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Christian Pschorr",
+                    "email": "pschorr.christian@gmail.com"
+                }
+            ],
+            "description": "Crawls all URLs of the XML sitemaps to warm the page cache and reports errors.",
+            "homepage": "https://ps14.de/",
+            "keywords": [
+                "TYPO3",
+                "cache warmup",
+                "crawler",
+                "extension"
+            ],
+            "support": {
+                "source": "https://github.com/chris-at-github/ps14-crawler/tree/14.0.0",
+                "issues": "https://github.com/chris-at-github/ps14-crawler/issues"
+            },
+            "time": "2026-12-01T21:07:41+00:00"
+        },
+        {
             "name": "ps14/ps14_downloads",
             "version": "14.1.0",
             "source": {
@@ -3649,7 +3707,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/ps14_site",
-                "reference": "70095a7ec917e21d242eb3d00b36fe43aa0e8b7c"
+                "reference": "64d259c4526a6f7257c76ad8a04fbbc38abcfe12"
             },
             "require": {
                 "php": "^8.4",
@@ -13385,6 +13443,7 @@
         "ps14/ps14_address": 20,
         "ps14/ps14_component": 20,
         "ps14/ps14_container": 20,
+        "ps14/ps14_crawler": 20,
         "ps14/ps14_downloads": 20,
         "ps14/ps14_foundation": 20,
         "ps14/ps14_menu": 20,
