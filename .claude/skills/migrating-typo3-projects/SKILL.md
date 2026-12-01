@@ -66,6 +66,16 @@ Plans live in `<project>/docs/plans/`, one feature branch per task.
   `ddev composer show -a <vendor>/<package>` (versions), then
   `ddev composer show -a <vendor>/<package> <version>` (`requires`). No v14
   release → postpone the point or plan a replacement (ask the user).
+- **Core system extensions**: compare the active system extensions of
+  `<old>` (`PackageStates.php`) with the `typo3/cms-*` packages in the v14
+  `composer.json`. Missing ones (e.g. scheduler, redirects) do not stand
+  out, because their data (`sys_redirect`, `tx_scheduler_task`) is still in
+  the dump.
+- **Assets**: TYPO3 14 removed the concatenation and compression of CSS/JS
+  (Breaking #108055). `scriptmerger` and `config.concatenate*`/`compress*`
+  are replaced by Vite (one entry per module, included with `vite:asset` in
+  the module template, only where the module is rendered); compression is
+  done by the web server. No runtime replacement is needed.
 - Write the findings into the plan (feature inventory, field mapping).
 
 ### 2. Plan with two steps
@@ -117,6 +127,9 @@ Plans live in `<project>/docs/plans/`, one feature branch per task.
   (`table:field`) and `explicit_allowdeny` (CTypes). Migrate them with a
   wizard; give new child tables (e.g. former Elements) the permissions the
   group had for the old table. Touch only groups that contain old names.
+- Permissions for fields of third-party extensions that stay (e.g. masi
+  `pages:exclude_slug_for_subpages`) come with `non_exclude_fields` of the
+  old groups — check them before writing a permission wizard.
 - Ask what an old field without TCA or model was for before keeping or
   dropping it; if its function is obsolete, also remove the related JS,
   SCSS and template sections that step 1 parked.
@@ -307,6 +320,9 @@ there.
 
 ## Common Mistakes
 
+- Filtering the lint output before checking it (`npm run lint | grep … |
+  tail`): the pipe returns the exit status of `tail`, a failed lint looks
+  fine and gets committed. Check the exit status of `npm run lint` itself.
 - Analysing the local old database instead of production.
 - Running `extension:setup` "just once" on the old database.
 - Implementing improvements during the port instead of listing them.

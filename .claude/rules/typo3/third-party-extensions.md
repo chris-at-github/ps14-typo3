@@ -35,6 +35,8 @@ zuerst, ob die Extension ein Site Set mitbringt
 - Trage das Set in `packages/ps14_site/Configuration/Sets/Site/config.yaml`
   unter `dependencies` **vor** `foundation/settings` ein. Die Site
   (`config/sites/<site>/config.yaml`) hängt nur von `site/settings` ab.
+- Das gilt auch für Core-Extensions mit eigenem Set (z. B.
+  `typo3/redirects` aus `typo3/cms-redirects`).
 - Setup und Settings des Sets werden automatisch geladen. Importiere die
   Setup- oder Konstanten-Dateien der Extension **nicht** zusätzlich per
   `@import` — sonst werden sie doppelt geladen.
