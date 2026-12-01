@@ -169,7 +169,7 @@ did not have them yet:
   pitfalls).
 - Server: the scheduler needs a cron job every minute
   (`vendor/bin/typo3 scheduler:run`) — set up by the user. Protected stages
-  (basic auth) need `PS14_CRAWLER_AUTH_USER`/`…_PASSWORD` in `shared/.env`
+  (basic auth) need `PS14_CRAWLER_AUTH=user:password` in `shared/.env`
   (user; never print them).
 
 ### 7. Verify

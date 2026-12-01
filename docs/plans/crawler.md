@@ -166,7 +166,8 @@ PSR-14-Events an.
    verwaiste `running`-Einträge nach Timeout zurück auf `idle`.
    Retry: Backoff 1/5/15 min, max. 3 Versuche.
 8. **Zugangsdaten** (Staging Basic Auth): nur per Umgebungsvariablen
-   (`PS14_CRAWLER_AUTH_USER`/`…_PASSWORD` in `shared/.env`), gesetzt im
+   (`PS14_CRAWLER_AUTH_USER`/`…_PASSWORD` in `shared/.env`; seit 14.0.1
+   eine Variable `PS14_CRAWLER_AUTH=user:password`, siehe Nachtrag), gesetzt im
    mitgelieferten Listener auf `BeforeUrlCrawledEvent`. Nie im Repository
    oder in der Datenbank (vgl. v12-`warming`-Konfiguration). Gesetzt
    wird der Header nur, wenn die Variablen vorhanden sind; da der Server
@@ -410,7 +411,7 @@ Readme, `CLAUDE.md`, Skills; Squash nach `main`, Tag `14.0.0`.
   `ddev composer update ps14/ps14_crawler typo3/cms-scheduler` und
   `composer.lock` zu committen (Tag muss auf GitHub liegen).
 - Doku: `CLAUDE.md` (`ddev typo3 crawler:*` erlaubt), `.env.dist`
-  (`PS14_CRAWLER_AUTH_*`), Skills `updating-typo3-projects` (Tasks, Cron,
+  (`PS14_CRAWLER_AUTH`), Skills `updating-typo3-projects` (Tasks, Cron,
   Basic Auth), `creating-typo3-projects` (offener Punkt Tasks/Cron),
   Pitfall in `migrating-typo3-projects` (warming → ps14_crawler).
 - Die Scheduler-Tasks legt jedes Projekt selbst an (KIST: Task 8 per
@@ -423,6 +424,15 @@ Readme, `CLAUDE.md`, Skills; Squash nach `main`, Tag `14.0.0`.
 ### Task 8: KIST übernehmen
 Paket in `kist-escherich`, Tasks [5]/[6] per Post-SQL ersetzen, lokale
 Prüfung, Staging nur auf Anweisung; P26 schließen.
+
+### Nachtrag 2026-12-01
+
+- Basic Auth (Nutzer): eine Variable `PS14_CRAWLER_AUTH=user:password` im
+  selben Format wie `KIST_PDF_CAPTURE_AUTH` statt zwei Variablen; getrennt
+  am ersten Doppelpunkt. Release `14.0.1` (vor dem ersten Einsatz, daher
+  als Fix).
+- Site Settings (Nutzer): bleibt bei der Extension-Konfiguration — fast
+  immer nur eine Site je Installation.
 
 # Status
 
