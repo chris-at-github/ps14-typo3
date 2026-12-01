@@ -61,6 +61,7 @@ Feature-Branch. Neue Funde während der Migration hier ergänzen.
 | P24 | Seite als PDF: Bei `?pdf=1` lädt weiterhin das Modul-CSS der Templates (`vite:asset`, z. B. `teaser.scss`); v12 lud nur `pdf.css` (`cssModuleEnabled = 0`). Nach dem Sichtvergleich ggf. Modul-CSS im PDF-Modus unterdrücken oder `pdf.scss` ohne Module bauen | schlankeres, eindeutiges PDF-Styling | S |
 | P25 | `kist:pdf:cleanup` täglich als Scheduler-Task, sobald der Scheduler installiert ist (Schritt 2.10); bis dahin Cron oder von Hand | keine verwaisten PDF-Dateien | S |
 | P26 | Cache-Warmup: statt `warming` (zwei Zusatz-Extensions) eine regelmäßig abgearbeitete Queue auf Basis der `sitemap.xml`; Ideen des Nutzers, Diskussion nach Schritt 2.10 (Scheduler-Tasks [5]/[6] bis dahin unverändert) | warme Seitencaches ohne Fremdabhängigkeiten | M |
+| P27 | Static File Cache (z. B. EXT:staticfilecache) prüfen: in v12 nicht eingesetzt, v14-Kompatibilität auf Packagist prüfen; zusammen mit der Warmup-Queue (P26) denken, eigene Session des Nutzers | schnellere Auslieferung, weniger PHP-Last | M |
 
 ## R · Altlasten in den geparkten Dateien (Task 6)
 
