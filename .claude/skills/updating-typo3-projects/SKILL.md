@@ -164,8 +164,9 @@ did not have them yet:
   `ddev typo3 crawler:report` shows the state.
 - Two scheduler tasks of type "Execute console commands":
   `crawler:run --limit=100 --max-time=50` every minute and `crawler:sync`
-  nightly. Old `warming:*` tasks are replaced, not kept. For a migrated
-  project add/delete them in the post SQL (see `migrating-typo3-projects`).
+  nightly. Old `warming:*` tasks are replaced, not kept — preferably by an
+  upgrade wizard in `ps14_site` (see `migrating-typo3-projects`,
+  pitfalls).
 - Server: the scheduler needs a cron job every minute
   (`vendor/bin/typo3 scheduler:run`) — set up by the user. Protected stages
   (basic auth) need `PS14_CRAWLER_AUTH_USER`/`…_PASSWORD` in `shared/.env`
