@@ -1,6 +1,6 @@
 -- Post (after the wizards): scheduler tasks of v14. The core wizard schedulerDatabaseStorageMigration has
 -- converted the v12 tasks to the columns tasktype/parameters/execution_details before.
--- The warming tasks [5]/[6] stay untouched until the decision on warming (step 2.10, decision 1).
+-- The warming tasks [5]/[6] are replaced by ps14_crawler (wizard ps14Site_crawlerSchedulerTasksMigration).
 -- Idempotent: the DELETE matches only once, the INSERT runs only without an existing task.
 
 -- [3] file storage indexing: disabled in v12, not needed

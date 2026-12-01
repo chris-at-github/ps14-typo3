@@ -190,7 +190,11 @@ Jeder Server-Schritt nur auf Anweisung des Nutzers (`CLAUDE.md`).
     `kist-escherich`, `update-system.sh`).
 11. **Nacharbeiten auf dem Server**: `kist:pdf:import --dry-run`, dann ohne
     (ggf. `--accept-changed`); `ke_search:indexing`; Scheduler-Tasks prüfen
-    (2.10); `cache:warmup`.
+    (2.10; `crawler:run`/`crawler:sync` legt der Wizard
+    `ps14Site_crawlerSchedulerTasksMigration` an — läuft er beim ersten
+    `upgrade:run` nicht, weil v12-Tasks noch unkonvertiert waren, mit
+    `update-system.sh` nachziehen); Cron für `scheduler:run` jede Minute
+    (Nutzer); `cache:warmup`, danach `crawler:report`.
 12. **Umstellen** (Nutzer, konsoleH): Document Root von
     `www.kist-escherich.com` auf `production-v14/current/public`.
 13. **Prüfen**: Prüfliste gegen `https://www.kist-escherich.com/`. Bei

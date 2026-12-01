@@ -424,6 +424,23 @@ Readme, `CLAUDE.md`, Skills; Squash nach `main`, Tag `14.0.0`.
 Paket in `kist-escherich`, Tasks [5]/[6] per Post-SQL ersetzen, lokale
 Prüfung, Staging nur auf Anweisung; P26 schließen.
 
+### Notizen Task 8
+
+- KIST: `main` der Vorlage gemergt, `ps14/ps14_crawler` 14.0.0 aus GitHub
+  (Entwicklungs-Clone nach `temp/ps14_crawler-clone`).
+- Tasks per Upgrade-Wizard in `ps14_site` statt Post-SQL (Entscheidung
+  Nutzer: Wizard nur in KIST): `ps14Site_crawlerSchedulerTasksMigration`
+  löscht `warming:cachewarmup` und legt `crawler:run` (jede Minute,
+  `--limit=100 --max-time=50`) und `crawler:sync` (03:15) an. Er wartet,
+  bis der Core-Wizard `schedulerDatabaseStorageMigration` alle v12-Tasks
+  konvertiert hat. `parameters`/`execution_details` sind json-Spalten —
+  Arrays übergeben, keine kodierten Strings (sonst doppelt kodiert).
+- Lokal geprüft: Wizard (Tasks [9]/[10]), `scheduler:run --task=9 -f`
+  ohne Fehler, fällige URLs abgearbeitet.
+- Staging/Produktion (nur auf Anweisung): Deploy führt den Wizard über
+  `update-system.sh` aus; Cron für `scheduler:run` und
+  `PS14_CRAWLER_AUTH_*` in `shared/.env` (Staging) richtet der Nutzer ein.
+
 # Status
 
 | Task | Stand | Commit |
@@ -435,3 +452,4 @@ Prüfung, Staging nur auf Anweisung; P26 schließen.
 | 5 Auslöser | erledigt 2026-12-01 | ps14-crawler `3a793fa` |
 | 6 Bericht | erledigt 2026-12-01 | ps14-crawler `7e545f2` |
 | 7 Release und Doku | erledigt 2026-12-01: Release `14.0.0` (gepusht), Doku `e0069ec`, Installation in der Vorlage | siehe Commit |
+| 8 KIST | erledigt lokal 2026-12-01 (Branch `feature/crawler` in KIST) | siehe Commit |
