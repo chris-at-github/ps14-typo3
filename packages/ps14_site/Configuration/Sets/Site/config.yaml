@@ -7,6 +7,7 @@ dependencies:
   - georgringer/news
   - georgringer/news-sitemap
   - tpwd/ke_search
+  - typo3/redirects
   - foundation/settings
   - ps14/address
   - ps14/container

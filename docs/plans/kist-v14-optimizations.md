@@ -60,6 +60,7 @@ Feature-Branch. Neue Funde während der Migration hier ergänzen.
 | P23 | Testumgebung: `typo3/testing-framework` + PHPUnit (require-dev) einrichten und die Logik von `kist_pdf` mit Unit-Tests absichern (Fingerprint mit v12-/v14-Beispielmarkup, PDF-Prüfung, Zuordnung der v12-Schlüssel, Datumsprüfung, Regeln der Auslieferung mit dem Dummy-Konverter). Bisher geprüft über CLI-Befehle und curl (Schritt 2.9) | Regressionen ohne Credits erkennen | M |
 | P24 | Seite als PDF: Bei `?pdf=1` lädt weiterhin das Modul-CSS der Templates (`vite:asset`, z. B. `teaser.scss`); v12 lud nur `pdf.css` (`cssModuleEnabled = 0`). Nach dem Sichtvergleich ggf. Modul-CSS im PDF-Modus unterdrücken oder `pdf.scss` ohne Module bauen | schlankeres, eindeutiges PDF-Styling | S |
 | P25 | `kist:pdf:cleanup` täglich als Scheduler-Task, sobald der Scheduler installiert ist (Schritt 2.10); bis dahin Cron oder von Hand | keine verwaisten PDF-Dateien | S |
+| P26 | Cache-Warmup: statt `warming` (zwei Zusatz-Extensions) eine regelmäßig abgearbeitete Queue auf Basis der `sitemap.xml`; Ideen des Nutzers, Diskussion nach Schritt 2.10 (Scheduler-Tasks [5]/[6] bis dahin unverändert) | warme Seitencaches ohne Fremdabhängigkeiten | M |
 
 ## R · Altlasten in den geparkten Dateien (Task 6)
 

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "58a7116e7676655a8817ecdf23e419ad",
+    "content-hash": "39ce02e03f7f265cbb0772e5dbc2f38b",
     "packages": [
         {
             "name": "b13/container",
@@ -72,6 +72,64 @@
                 "source": "https://github.com/b13/container/tree/4.1.2"
             },
             "time": "2026-11-04T11:28:22+00:00"
+        },
+        {
+            "name": "b13/masi",
+            "version": "3.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/b13/masi.git",
+                "reference": "669ecb70d01d24b53b557ba29bc843a28ac2aa57"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/b13/masi/zipball/669ecb70d01d24b53b557ba29bc843a28ac2aa57",
+                "reference": "669ecb70d01d24b53b557ba29bc843a28ac2aa57",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1",
+                "typo3/cms-core": "^12.4 || ^13.0 || ^14"
+            },
+            "replace": {
+                "typo3-ter/masi": "self.version"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "masi"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "B13\\Masi\\": "Classes/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Benni Mack",
+                    "email": "benjamin.mack@b13.com",
+                    "homepage": "https://github.com/bmack/",
+                    "role": "Developer"
+                }
+            ],
+            "description": "TYPO3 Extend URL generation to optionally include storage folders.",
+            "homepage": "https://github.com/b13/masi",
+            "keywords": [
+                "slug",
+                "typo3",
+                "url"
+            ],
+            "support": {
+                "issues": "https://github.com/b13/masi/issues",
+                "source": "https://github.com/b13/masi/tree/3.1.0"
+            },
+            "time": "2026-02-27T08:01:32+00:00",
+            "published-time": "2026-02-27T08:01:45+00:00"
         },
         {
             "name": "bacon/bacon-qr-code",
@@ -9533,6 +9591,84 @@
             "time": "2026-10-22T08:51:04+00:00"
         },
         {
+            "name": "typo3/cms-redirects",
+            "version": "v14.3.10",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/TYPO3-CMS/redirects.git",
+                "reference": "185885bd3e3fec2b006ff6d0f732bed931c688bf"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/TYPO3-CMS/redirects/zipball/185885bd3e3fec2b006ff6d0f732bed931c688bf",
+                "reference": "185885bd3e3fec2b006ff6d0f732bed931c688bf",
+                "shasum": ""
+            },
+            "require": {
+                "doctrine/dbal": "~4.4.4",
+                "psr/http-message": "^1.1 || ^2.0",
+                "psr/log": "^3.0.1",
+                "symfony/console": "^7.4.8",
+                "typo3/cms-backend": "14.3.10",
+                "typo3/cms-core": "14.3.10",
+                "typo3fluid/fluid": "^5.3.2"
+            },
+            "conflict": {
+                "typo3/cms": "*"
+            },
+            "suggest": {
+                "typo3/cms-reports": "Get reports of redirects",
+                "typo3/cms-scheduler": "Execute commands to update redirect status"
+            },
+            "type": "typo3-cms-framework",
+            "extra": {
+                "typo3/cms": {
+                    "Package": {
+                        "partOfFactoryDefault": true
+                    },
+                    "extension-key": "redirects"
+                },
+                "branch-alias": {
+                    "dev-main": "14.3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "TYPO3\\CMS\\Redirects\\": "Classes/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "TYPO3 Core Team",
+                    "email": "typo3cms@typo3.org",
+                    "role": "Developer"
+                }
+            ],
+            "description": "TYPO3 CMS Redirects - Create manual redirects, list existing redirects and automatically createredirects on slug changes.",
+            "homepage": "https://typo3.community/",
+            "support": {
+                "chat": "https://typo3.community/meet/slack/",
+                "docs": "https://docs.typo3.org/c/typo3/cms-redirects/main/en-us/",
+                "forum": "https://talk.typo3.org/",
+                "issues": "https://forge.typo3.org/issues/",
+                "rss": "https://news.typo3.com/rss/",
+                "security": "https://typo3.org/security/",
+                "source": "https://github.com/TYPO3/typo3/"
+            },
+            "funding": [
+                {
+                    "url": "https://typo3.org/membership",
+                    "type": "membership"
+                }
+            ],
+            "time": "2026-10-22T08:51:04+00:00",
+            "published-time": "2026-10-22T08:57:02+00:00"
+        },
+        {
             "name": "typo3/cms-rte-ckeditor",
             "version": "v14.3.10",
             "source": {
@@ -9598,6 +9734,71 @@
                 }
             ],
             "time": "2026-10-22T08:51:04+00:00"
+        },
+        {
+            "name": "typo3/cms-scheduler",
+            "version": "v14.3.10",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/TYPO3-CMS/scheduler.git",
+                "reference": "57581e40122f1f89cc2f219798d6ff936064e9d5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/TYPO3-CMS/scheduler/zipball/57581e40122f1f89cc2f219798d6ff936064e9d5",
+                "reference": "57581e40122f1f89cc2f219798d6ff936064e9d5",
+                "shasum": ""
+            },
+            "require": {
+                "typo3/cms-core": "14.3.10"
+            },
+            "conflict": {
+                "typo3/cms": "*"
+            },
+            "type": "typo3-cms-framework",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "scheduler"
+                },
+                "branch-alias": {
+                    "dev-main": "14.3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "TYPO3\\CMS\\Scheduler\\": "Classes/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "TYPO3 Core Team",
+                    "email": "typo3cms@typo3.org",
+                    "role": "Developer"
+                }
+            ],
+            "description": "TYPO3 CMS Scheduler - Schedule tasks to run once or periodically at a specific time.",
+            "homepage": "https://typo3.community/",
+            "support": {
+                "chat": "https://typo3.community/meet/slack/",
+                "docs": "https://docs.typo3.org/c/typo3/cms-scheduler/main/en-us/",
+                "forum": "https://talk.typo3.org/",
+                "issues": "https://forge.typo3.org/issues/",
+                "rss": "https://news.typo3.com/rss/",
+                "security": "https://typo3.org/security/",
+                "source": "https://github.com/TYPO3/typo3/"
+            },
+            "funding": [
+                {
+                    "url": "https://typo3.org/membership",
+                    "type": "membership"
+                }
+            ],
+            "time": "2026-10-22T08:51:04+00:00",
+            "published-time": "2026-10-22T08:57:21+00:00"
         },
         {
             "name": "typo3/cms-seo",
@@ -11823,7 +12024,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/ps14_migration",
-                "reference": "db0d7891c5aeb402210301b60edea47239aa8a1d"
+                "reference": "972af0279acae86fa03413a5951f76ff1280326a"
             },
             "require": {
                 "php": "^8.4",

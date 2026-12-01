@@ -135,6 +135,8 @@ Ziele:
   - `upgrade:list` leer, TYPO3-Log und PDF-Log ohne Fehler.
   - `robots.txt`, `sitemap.xml`, Canonical und hreflang auf
     `https://www.kist-escherich.com/`.
+  - HTTP/2, gzip (`content-encoding`) und Cache-Header
+    (`cache-control`) für CSS/JS aus `.htaccess-production` wie auf v12.
 - **Nach der Umstellung**: Logs, 404-Log, `kist:pdf:status` und Search
   Console in den ersten Tagen (Task 6).
 
