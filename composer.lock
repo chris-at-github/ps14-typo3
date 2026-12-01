@@ -2385,16 +2385,16 @@
         },
         {
             "name": "ps14/ps14_crawler",
-            "version": "14.0.0",
+            "version": "14.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/chris-at-github/ps14-crawler.git",
-                "reference": "1e20557547da18ec56bd990791077f0270afe73f"
+                "reference": "40a219132fa40fb51f460d21377def897b2d627c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/chris-at-github/ps14-crawler/zipball/1e20557547da18ec56bd990791077f0270afe73f",
-                "reference": "1e20557547da18ec56bd990791077f0270afe73f",
+                "url": "https://api.github.com/repos/chris-at-github/ps14-crawler/zipball/40a219132fa40fb51f460d21377def897b2d627c",
+                "reference": "40a219132fa40fb51f460d21377def897b2d627c",
                 "shasum": ""
             },
             "require": {
@@ -2436,10 +2436,10 @@
                 "extension"
             ],
             "support": {
-                "source": "https://github.com/chris-at-github/ps14-crawler/tree/14.0.0",
+                "source": "https://github.com/chris-at-github/ps14-crawler/tree/14.0.1",
                 "issues": "https://github.com/chris-at-github/ps14-crawler/issues"
             },
-            "time": "2026-12-01T21:07:41+00:00"
+            "time": "2026-12-01T22:31:36+00:00"
         },
         {
             "name": "ps14/ps14_foundation",
