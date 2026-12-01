@@ -38,6 +38,7 @@ The following commands are explicitly allowed (no confirmation needed):
 | `ddev npm run lint:css-fix` | SCSS/CSS mit Stylelint prüfen und automatisch fixen |
 | `ddev exec npm run lint` | Alle Linter ausführen (Stylelint, ESLint, editorconfig-checker, PHP-CS-Fixer, PHPStan) |
 | `ddev exec npm run lint:*` | Einzelne Linter ausführen bzw. automatisch fixen (z. B. `lint:php`, `lint:js-fix`, `lint:fix`) |
+| `ddev typo3 crawler:*` | Crawler lokal (`crawler:sync`, `crawler:invalidate`, `crawler:run`, `crawler:report`) |
 
 ## Scripts
 

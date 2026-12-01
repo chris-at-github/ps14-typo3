@@ -32,6 +32,20 @@ return [
             'mcpServer' => '0',
             'mcpServerPath' => 'mcp',
         ],
+        'ps14_crawler' => [
+            'concurrency' => '2',
+            'delay' => '250',
+            'maxAge' => '24',
+            'maxAttempts' => '3',
+            'timeout' => '30',
+            'triggerBackend' => '1',
+            'triggerCacheFlush' => '0',
+            'triggerCacheWarmup' => '1',
+            'userAgent' => 'ps14_crawler',
+        ],
+        'scheduler' => [
+            'maxLifetime' => '1440',
+        ],
         'vite_asset_collector' => [
             'defaultManifest' => '_assets/vite/.vite/manifest.json',
             'devServerUri' => 'auto',

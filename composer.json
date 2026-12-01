@@ -34,6 +34,7 @@
         "praetorius/vite-asset-collector": "^1.18",
         "ps14/ps14_component": "^14.0@dev",
         "ps14/ps14_container": "^14.0@dev",
+        "ps14/ps14_crawler": "^14.0@dev",
         "ps14/ps14_foundation": "^14.0@dev",
         "ps14/ps14_menu": "^14.0@dev",
         "ps14/ps14_site": "^14.0@dev",
@@ -57,6 +58,7 @@
         "typo3/cms-reactions": "^14.3",
         "typo3/cms-recycler": "^14.3",
         "typo3/cms-rte-ckeditor": "^14.3",
+        "typo3/cms-scheduler": "^14.3",
         "typo3/cms-seo": "^14.3",
         "typo3/cms-setup": "^14.3",
         "typo3/cms-sys-note": "^14.3",
@@ -73,6 +75,7 @@
                 "versions": {
                     "ps14/ps14_component": "14.x-dev",
                     "ps14/ps14_container": "14.x-dev",
+                    "ps14/ps14_crawler": "14.x-dev",
                     "ps14/ps14_foundation": "14.x-dev",
                     "ps14/ps14_menu": "14.x-dev",
                     "ps14/ps14_site": "14.x-dev"
@@ -86,6 +89,10 @@
         {
             "type": "vcs",
             "url": "https://github.com/chris-at-github/ps14-container.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/chris-at-github/ps14-crawler.git"
         },
         {
             "type": "vcs",

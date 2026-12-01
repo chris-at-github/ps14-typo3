@@ -156,6 +156,21 @@ ddev typo3 cache:flush
 in one go — use it once the user agreed to run the wizards. The same script
 runs on every deploy.
 
+**Crawler (`ps14_crawler`, since the merge that added it):** the template
+installs `ps14/ps14_crawler` and `typo3/cms-scheduler`. In a project that
+did not have them yet:
+
+- `ddev typo3 crawler:sync` fills the URL table from the sitemaps;
+  `ddev typo3 crawler:report` shows the state.
+- Two scheduler tasks of type "Execute console commands":
+  `crawler:run --limit=100 --max-time=50` every minute and `crawler:sync`
+  nightly. Old `warming:*` tasks are replaced, not kept. For a migrated
+  project add/delete them in the post SQL (see `migrating-typo3-projects`).
+- Server: the scheduler needs a cron job every minute
+  (`vendor/bin/typo3 scheduler:run`) — set up by the user. Protected stages
+  (basic auth) need `PS14_CRAWLER_AUTH_USER`/`…_PASSWORD` in `shared/.env`
+  (user; never print them).
+
 ### 7. Verify
 
 - HTTP 200 for `/de/`, `/en/`, `/typo3/` and the example pages below

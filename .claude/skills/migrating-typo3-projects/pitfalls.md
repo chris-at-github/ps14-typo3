@@ -29,6 +29,7 @@ repeated in `SKILL.md`. Add new ones to the matching group.
 | `upgrade:run` fails on staging/production with `Unknown column` (e.g. `foreign_uid`, `list_type`) | A migration wizard reads v12 columns; that database has the v14 structure without them, and `upgrade:run` calls `updateNecessary()` of all wizards | `isAvailable()`/`updateNecessary()` check every source column they query, not only the table |
 | Scheduler tasks of commands that no longer exist (e.g. `warming:cachewarmup`) after installing the scheduler | The core wizard `schedulerDatabaseStorageMigration` converts every serialized v12 task, also those of extensions that are not installed | Delete or add tasks in the post SQL (runs after the wizards, can use `tasktype`/`parameters`), not by hand — the go-live starts from a fresh dump |
 | A scheduler task added by SQL never runs | `nextexecution = 0` means "not scheduled" | Set `nextexecution` (e.g. next 03:30) and write `parameters`/`execution_details` as JSON in the format of a converted task |
+| Cache warmup extension of `<old>` (e.g. `warming` with basic auth in `clientOptions`) | v14 template brings `ps14_crawler` (sitemap-based, credentials only in `.env`) | Do not install `warming`; delete its tasks and add the two `crawler:*` tasks in the post SQL; put basic auth into `shared/.env` (`PS14_CRAWLER_AUTH_*`) |
 
 ## TCA, Extbase and backend
 

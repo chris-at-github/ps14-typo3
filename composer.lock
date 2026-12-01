@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "196dd3a41fb3e4ff95d312ac02941929",
+    "content-hash": "4e2ed33daad421baba9c9686d187a807",
     "packages": [
         {
             "name": "b13/container",
@@ -2384,6 +2384,64 @@
             "time": "2026-11-28T18:25:43+00:00"
         },
         {
+            "name": "ps14/ps14_crawler",
+            "version": "14.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/chris-at-github/ps14-crawler.git",
+                "reference": "1e20557547da18ec56bd990791077f0270afe73f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/chris-at-github/ps14-crawler/zipball/1e20557547da18ec56bd990791077f0270afe73f",
+                "reference": "1e20557547da18ec56bd990791077f0270afe73f",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.4",
+                "typo3/cms-core": "^14.3"
+            },
+            "suggest": {
+                "typo3/cms-scheduler": "Runs crawler:run and crawler:sync regularly"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "ps14_crawler"
+                },
+                "branch-alias": {
+                    "dev-main": "14.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Ps14\\Crawler\\": "Classes/"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Christian Pschorr",
+                    "email": "pschorr.christian@gmail.com"
+                }
+            ],
+            "description": "Crawls all URLs of the XML sitemaps to warm the page cache and reports errors.",
+            "homepage": "https://ps14.de/",
+            "keywords": [
+                "TYPO3",
+                "cache warmup",
+                "crawler",
+                "extension"
+            ],
+            "support": {
+                "source": "https://github.com/chris-at-github/ps14-crawler/tree/14.0.0",
+                "issues": "https://github.com/chris-at-github/ps14-crawler/issues"
+            },
+            "time": "2026-12-01T21:07:41+00:00"
+        },
+        {
             "name": "ps14/ps14_foundation",
             "version": "14.1.0",
             "source": {
@@ -2502,7 +2560,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/ps14_site",
-                "reference": "8b722a319051b8de377efbbb56df184bbf3b25df"
+                "reference": "d340822dad5266efc68d4d5d28a9509e3d1fc5d0"
             },
             "require": {
                 "php": "^8.4",
@@ -8376,6 +8434,70 @@
             "time": "2026-10-22T08:51:04+00:00"
         },
         {
+            "name": "typo3/cms-scheduler",
+            "version": "v14.3.10",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/TYPO3-CMS/scheduler.git",
+                "reference": "57581e40122f1f89cc2f219798d6ff936064e9d5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/TYPO3-CMS/scheduler/zipball/57581e40122f1f89cc2f219798d6ff936064e9d5",
+                "reference": "57581e40122f1f89cc2f219798d6ff936064e9d5",
+                "shasum": ""
+            },
+            "require": {
+                "typo3/cms-core": "14.3.10"
+            },
+            "conflict": {
+                "typo3/cms": "*"
+            },
+            "type": "typo3-cms-framework",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "scheduler"
+                },
+                "branch-alias": {
+                    "dev-main": "14.3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "TYPO3\\CMS\\Scheduler\\": "Classes/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "TYPO3 Core Team",
+                    "email": "typo3cms@typo3.org",
+                    "role": "Developer"
+                }
+            ],
+            "description": "TYPO3 CMS Scheduler - Schedule tasks to run once or periodically at a specific time.",
+            "homepage": "https://typo3.community/",
+            "support": {
+                "chat": "https://typo3.community/meet/slack/",
+                "docs": "https://docs.typo3.org/c/typo3/cms-scheduler/main/en-us/",
+                "forum": "https://talk.typo3.org/",
+                "issues": "https://forge.typo3.org/issues/",
+                "rss": "https://news.typo3.com/rss/",
+                "security": "https://typo3.org/security/",
+                "source": "https://github.com/TYPO3/typo3/"
+            },
+            "funding": [
+                {
+                    "url": "https://typo3.org/membership",
+                    "type": "membership"
+                }
+            ],
+            "time": "2026-10-22T08:51:04+00:00"
+        },
+        {
             "name": "typo3/cms-seo",
             "version": "v14.3.10",
             "source": {
@@ -11904,6 +12026,7 @@
     "stability-flags": {
         "ps14/ps14_component": 20,
         "ps14/ps14_container": 20,
+        "ps14/ps14_crawler": 20,
         "ps14/ps14_foundation": 20,
         "ps14/ps14_menu": 20,
         "ps14/ps14_site": 20
