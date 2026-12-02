@@ -61,7 +61,7 @@ mod.web_layout.BackendLayouts {
 }
 
 // Footer-Seite (Site Setting pages.footerContent): Spalten "Mitte" und "Rechts" des Footers
-[{$pages.footerContent} > 0 && {$pages.footerContent} in tree.rootLineIds]
+[site("settings")?.get("pages.footerContent", 0) > 0 && site("settings")?.get("pages.footerContent", 0) in tree.rootLineIds]
   mod.web_layout.BackendLayouts {
     footer {
       title = LLL:EXT:ps14_site/Resources/Private/Language/locallang_tca.xlf:backend-layout.footer.title
@@ -205,14 +205,14 @@ TCEMAIN.permissions.groupid = 2
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Inhalte des Footers und der Hauptnavigation (Site Settings pages.footerContent, pages.navigationContent)
-[{$pages.footerContent} > 0 && {$pages.footerContent} in tree.rootLineIds]
+[site("settings")?.get("pages.footerContent", 0) > 0 && site("settings")?.get("pages.footerContent", 0) in tree.rootLineIds]
   TCAdefaults.tt_content {
     header_layout = 10
     tx_foundation_no_frame = 0
   }
 [END]
 
-[{$pages.navigationContent} > 0 && {$pages.navigationContent} in tree.rootLineIds]
+[site("settings")?.get("pages.navigationContent", 0) > 0 && site("settings")?.get("pages.navigationContent", 0) in tree.rootLineIds]
   TCAdefaults.tt_content {
     header_layout = 10
     tx_foundation_no_frame = 0
