@@ -207,13 +207,13 @@
 .main-menu__parent {
     display: block;
     align-self: start;
-    color: var(--navigation-font-color);
+    color: var(--theme-text);
     text-decoration: none;
     border-radius: var(--border-radius-default);
 
     &:hover,
     &:focus-visible {
-        color: var(--navigation-active-font-color);
+        color: var(--theme-text-important);
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 4px;

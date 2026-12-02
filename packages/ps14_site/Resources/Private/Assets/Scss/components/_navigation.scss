@@ -1,17 +1,13 @@
 // ---------------------------------------------------------------------------------------------------------------------
 // Variables
-// Farben: siehe globale Navigations-Variablen (--navigation-*) in bootstrap/_root.scss
+// Farben: Die Navigation hat keine eigenen Farben. Einen farbigen Hintergrund erhaelt sie ueber data-theme, die
+// Eintraege ueber die Variablen --navigation-item-* (components/_navigation-item.scss).
 :root {
     --navigation-gap: 0;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Block
-.navigation {
-    color: var(--navigation-font-color);
-    background-color: var(--navigation-background-color);
-}
-
 .navigation__list {
     display: flex;
     flex-direction: column;

@@ -56,19 +56,22 @@ und `co:navigation.list.item` (`<li>` mit Link).
   Eintrag ragt dafür um sein horizontales Padding aus der Liste heraus
   (negatives `margin-inline`), damit der Text bündig zum umgebenden Inhalt
   bleibt.
-- Die Einträge werden auf verschiedenen Hintergrundfarben dargestellt.
-  Verwende für alle Farben die globalen Navigations-Variablen aus
-  `bootstrap/_root.scss` — sie gelten für jede Navigation (auch das
-  Mainmenu) und werden je nach Kontext überschrieben. „active“ bezeichnet
-  Hover und Focus-Visible:
-  - Hintergrund: `--navigation-background-color`,
-    `--navigation-active-background-color`
-  - Schrift: `--navigation-font-color`, `--navigation-active-font-color`,
-    `--navigation-description-color`,
-    `--navigation-active-description-color`
-  - Icon: `--navigation-icon-color`, `--navigation-icon-background-color`,
-    `--navigation-active-icon-color`,
-    `--navigation-active-icon-background-color`
+- Die Einträge werden auf verschiedenen Hintergrundfarben dargestellt. Die
+  Farben kommen aus dem Theme des umgebenden Bereichs (`data-theme`) und
+  folgen dem Fallback-Muster (siehe `scss.md`): Die Variablen werden nicht
+  deklariert, sondern nur mit Theme-Fallback gelesen. Ein Kontext setzt sie
+  auf einem beliebigen Vorfahren und nur, wenn er vom Theme abweicht (z. B.
+  gedämpfte Schrift im Meta-Menü). „active“ bezeichnet Hover und
+  Focus-Visible:
+
+  | Variable | Standard | `-active` |
+  |---|---|---|
+  | `--navigation-item-font-color` | `--theme-text` | `--theme-text-important` |
+  | `--navigation-item-background-color` | `transparent` | `--theme-neutral` |
+  | `--navigation-item-description-color` | `--theme-text-muted` | `--theme-text` |
+  | `--navigation-item-icon-color` | `--theme-text` | `--theme-text-important` |
+  | `--navigation-item-icon-background-color` | `--theme-neutral` | `--theme-neutral-active` |
+
 - Maße des Eintrags werden über die Variablen `--navigation-item-*` gesteuert
   (z. B. `--navigation-item-gap`, `--navigation-item-padding-x`).
 - Setze keine browserspezifischen Sonderregeln (z. B. `@supports` für
@@ -119,8 +122,8 @@ und `co:navigation.list.item` (`<li>` mit Link).
 - Ist eine Trennlinie vorhanden:
   - wird sie als `border-bottom` am `<li>`-Element definiert,
   - wird dafür die Variable `var(--theme-ruler)` verwendet.
-- Wird die Navigation auf einem farbigen Hintergrund dargestellt, setze die
-  Hintergrundfarbe über `--navigation-background-color` (greift am
-  `<nav class="navigation">`).
+- Wird die Navigation auf einem farbigen Hintergrund dargestellt, setze
+  `data-theme` auf die Navigation oder einen Vorfahren — die Navigation hat
+  keine eigenen Farbvariablen.
 - Die Listenpunkte haben kein vertikales Padding — der gesamte Platz gehört
   dem Eintrag.

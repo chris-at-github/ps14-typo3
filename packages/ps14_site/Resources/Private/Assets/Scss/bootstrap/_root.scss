@@ -129,19 +129,6 @@
     --color-error-light: oklch(70% 0.16 28.7deg); // Fehlerfarbe auf dunklem Grund (Theme dark)
 
     // -------------------------------------------------------------------------------------------------------------------
-    // Navigation: Farbregeln fuer alle Navigationen (z. B. Navigation List, Mainmenu). "active" = Hover + Focus-Visible
-    --navigation-background-color: transparent;
-    --navigation-font-color: var(--theme-text);
-    --navigation-description-color: var(--theme-text-muted);
-    --navigation-icon-color: var(--theme-text);
-    --navigation-icon-background-color: var(--color-neutral-100);
-    --navigation-active-background-color: var(--color-neutral-100);
-    --navigation-active-font-color: var(--theme-text-important);
-    --navigation-active-description-color: var(--color-neutral-700);
-    --navigation-active-icon-color: var(--theme-text-important);
-    --navigation-active-icon-background-color: var(--color-neutral-200);
-
-    // -------------------------------------------------------------------------------------------------------------------
     // Fluid: Schriftgrößen und Abstände wachsen zwischen 375px und 1200px Viewport-Breite
     // vom Mobil- zum Desktop-Wert (Kommentar: mobil → desktop). Darunter und darüber bleiben sie fest.
     // Formel: clamp(mobil, Achsenabschnitt + Steigung, desktop), Basis 16px = 1rem.

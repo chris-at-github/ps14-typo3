@@ -75,6 +75,14 @@ Basispfad: `packages/ps14_site/Resources/Private/Assets/Scss/`
   Eigenschaften.
 - Kontexte wie Header oder Footer setzen nur Komponentenvariablen und greifen
   nie in die Komponente hinein.
+- Komponenten mit vielen Kontexten (z. B. `navigation-item` in Footer,
+  Meta-Menü, Off-Canvas, Hauptnavigation): Deklariere die Farbvariablen nicht
+  auf dem Block, sondern lies sie mit Fallback aus dem Theme, z. B.
+  `color: var(--navigation-item-font-color, var(--theme-text));`. Auf dem
+  Block deklarierte Variablen kann kein Vorfahre überschreiben — mit dem
+  Fallback-Muster setzt jeder Kontext die Variable auf einem beliebigen
+  Vorfahren und nur dort, wo er vom Theme abweicht. Liste die Variablen mit
+  ihren Fallbacks als Kommentar am Anfang der Komponentendatei.
 
 ### Theme-Variablen
 

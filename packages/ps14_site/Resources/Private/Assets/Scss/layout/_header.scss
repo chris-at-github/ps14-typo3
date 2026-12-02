@@ -89,7 +89,7 @@
 // Wird doppelt ausgegeben, damit die Tab-Reihenfolge der Darstellung entspricht: --bar steht am Desktop vor der
 // Hauptnavigation, --off-canvas mobil dahinter. Die jeweils andere Kopie ist ausgeblendet.
 .page-header__meta {
-    --navigation-font-color: var(--theme-text-muted);
+    --navigation-item-font-color: var(--theme-text-muted);
 
     font-size: var(--font-size-small);
 }
@@ -109,11 +109,8 @@
 .page-header__meta--off-canvas {
     display: none;
 
-    // Im Off-Canvas: am unteren Rand, Theme muted (data-theme im Template) wie im Footer. Die Standardfarben der Navigation waeren darauf nicht sichtbar
+    // Im Off-Canvas: am unteren Rand, Theme muted (data-theme im Template) wie im Footer
     @media (width <= 860px) {
-        --navigation-font-color: var(--color-neutral-700);
-        --navigation-active-background-color: var(--color-neutral-200);
-
         display: flex;
         flex-direction: column;
         gap: var(--spacing-16);
@@ -137,7 +134,7 @@
 
 // Aktive Seite: dunkle Schrift statt der gedaempften Farbe der uebrigen Eintraege
 .page-header__meta-link[aria-current="page"] {
-    color: var(--navigation-active-font-color);
+    --navigation-item-font-color: var(--theme-text-important);
 }
 
 // Sprachwechsel: am Desktop durch eine Linie vom Meta-Menue getrennt. Die Linie ist nur so hoch wie der Text
@@ -187,8 +184,8 @@
 }
 
 .page-header__language-link[aria-current="true"] {
-    color: var(--navigation-active-font-color);
-    background-color: var(--navigation-active-background-color);
+    --navigation-item-font-color: var(--theme-text-important);
+    --navigation-item-background-color: var(--theme-neutral);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
