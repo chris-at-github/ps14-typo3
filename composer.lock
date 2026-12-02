@@ -2385,16 +2385,16 @@
         },
         {
             "name": "ps14/ps14_crawler",
-            "version": "14.0.1",
+            "version": "14.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/chris-at-github/ps14-crawler.git",
-                "reference": "40a219132fa40fb51f460d21377def897b2d627c"
+                "reference": "6d5d71035e497de2338c5b5dad9796c6365e0115"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/chris-at-github/ps14-crawler/zipball/40a219132fa40fb51f460d21377def897b2d627c",
-                "reference": "40a219132fa40fb51f460d21377def897b2d627c",
+                "url": "https://api.github.com/repos/chris-at-github/ps14-crawler/zipball/6d5d71035e497de2338c5b5dad9796c6365e0115",
+                "reference": "6d5d71035e497de2338c5b5dad9796c6365e0115",
                 "shasum": ""
             },
             "require": {
@@ -2436,23 +2436,23 @@
                 "extension"
             ],
             "support": {
-                "source": "https://github.com/chris-at-github/ps14-crawler/tree/14.0.1",
+                "source": "https://github.com/chris-at-github/ps14-crawler/tree/14.1.0",
                 "issues": "https://github.com/chris-at-github/ps14-crawler/issues"
             },
-            "time": "2026-12-01T22:31:36+00:00"
+            "time": "2026-12-02T06:51:36+00:00"
         },
         {
             "name": "ps14/ps14_foundation",
-            "version": "14.1.0",
+            "version": "14.1.1",
             "source": {
                 "type": "git",
                 "url": "git@github.com:chris-at-github/ps14-foundation.git",
-                "reference": "299b8d54ccb4f61cf42069b040a739584d616360"
+                "reference": "bcdb51cdadf0bed14110dd44939114a06fa8fc30"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/chris-at-github/ps14-foundation/zipball/299b8d54ccb4f61cf42069b040a739584d616360",
-                "reference": "299b8d54ccb4f61cf42069b040a739584d616360",
+                "url": "https://api.github.com/repos/chris-at-github/ps14-foundation/zipball/bcdb51cdadf0bed14110dd44939114a06fa8fc30",
+                "reference": "bcdb51cdadf0bed14110dd44939114a06fa8fc30",
                 "shasum": ""
             },
             "require": {
@@ -2492,10 +2492,10 @@
                 "extension"
             ],
             "support": {
-                "source": "https://github.com/chris-at-github/ps14-foundation/tree/14.1.0",
+                "source": "https://github.com/chris-at-github/ps14-foundation/tree/14.1.1",
                 "issues": "https://github.com/chris-at-github/ps14-foundation/issues"
             },
-            "time": "2026-11-28T12:57:22+00:00"
+            "time": "2026-12-02T05:52:23+00:00"
         },
         {
             "name": "ps14/ps14_menu",
