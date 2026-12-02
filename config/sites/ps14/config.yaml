@@ -29,7 +29,7 @@ languages:
     fallbackType: strict
     base: /en/
     typo3Language: default
-    locale: en-GB.UTF-8
+    locale: en-US.UTF-8
     navigationTitle: English
     hreflang: en
     direction: ''
