@@ -1,17 +1,14 @@
 // ---------------------------------------------------------------------------------------------------------------------
-// Variables
-:root {
-    --link-color: var(--color-font);
-    --link-font-weight: var(--font-weight-normal);
-    --link-underline-color: var(--color-neutral-400);
-    --link-active-color: #000;
-    --link-active-underline-color: var(--color-neutral-900);
-    --link-focus-outline-color: var(--color-focus-outline);
-}
-
-// ---------------------------------------------------------------------------------------------------------------------
 // Defintions
+// Die Variablen stehen im Mixin, damit sie auf jedem Link (.link--default, Richtext) das Theme des Bereichs uebernehmen
 @mixin link-default {
+    --link-color: var(--theme-text);
+    --link-font-weight: var(--font-weight-normal);
+    --link-underline-color: var(--theme-border);
+    --link-active-color: var(--theme-text-important);
+    --link-active-underline-color: var(--theme-text-important);
+    --link-focus-outline-color: var(--theme-outline);
+
     font-weight: var(--link-font-weight);
     color: var(--link-color);
     text-decoration: underline;

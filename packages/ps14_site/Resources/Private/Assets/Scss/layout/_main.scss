@@ -7,23 +7,23 @@ html {
 
 body {
     font-family: var(--font-family-default);
-    font-size: var(--font-size-normal);
+    font-size: var(--font-size-default);
     font-weight: var(--font-weight-normal);
     line-height: var(--font-line-height);
-    color: var(--color-font);
+    color: var(--theme-text);
     text-align: left;
-    background: var(--color-background);
+    background: var(--theme-background);
 }
 
 a {
-    color: var(--link-color);
+    color: var(--theme-text);
 
     &:hover {
-        color: var(--link-active-color);
+        color: var(--theme-text-important);
     }
 
     &:focus-visible {
-        color: var(--link-active-color);
+        color: var(--theme-text-important);
     }
 }
 

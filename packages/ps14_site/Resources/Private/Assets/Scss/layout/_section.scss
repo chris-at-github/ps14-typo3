@@ -67,22 +67,6 @@
     }
 
     // -------------------------------------------------------------------------------------------------------------------
-    // Farben und Theme
-    // Theme: gemeinsame Farbregel fuer alle Theme-Modifier
-    &[class*="section--theme-"] {
-        & > .section__inner {
-            color: var(--color-section-font);
-            background-color: var(--color-section-background);
-        }
-    }
-
-    // // Theme: example
-    // &--theme-example {
-    // 	--color-theme-background: var(--color-gray-20);
-    // 	--color-theme-font: var(--color-secondary-120);
-    // }
-
-    // -------------------------------------------------------------------------------------------------------------------
     // Laufweiten (Layout)
 
     /* stylelint-disable-next-line no-duplicate-selectors */

@@ -21,12 +21,12 @@
     width: 100%;
     height: var(--page-header-height);
     padding-inline: var(--container-spacing-x);
-    background-color: var(--color-background);
+    background-color: var(--theme-background);
 }
 
 // Sobald die Seite gescrollt ist (gesetzt in Js/bootstrap/page-header.js): abschliessende Linie
 .page-header--sticky {
-    box-shadow: 0 1px 0 var(--color-ruler);
+    box-shadow: 0 1px 0 var(--theme-ruler);
 }
 
 .page-header__inner {
@@ -58,17 +58,17 @@
     grid-area: logo;
     align-self: end; // Unterkante buendig mit der Hauptnavigation (die beiden Zeilen daneben sind hoeher als das Logo)
     width: 80px;
-    color: var(--color-important);
-    background-color: var(--color-neutral-100);
+    color: var(--theme-text-important);
+    background-color: var(--theme-neutral);
     border-radius: 8%; // Rundung der Logo-Flaeche, sie waechst mit der Groesse des Logos
 
     &:hover,
     &:focus-visible {
-        background-color: var(--color-neutral-200);
+        background-color: var(--theme-neutral-active);
     }
 
     &:focus-visible {
-        outline: 2px solid var(--color-focus-outline);
+        outline: 2px solid var(--theme-outline);
         outline-offset: 2px;
     }
 
@@ -89,7 +89,7 @@
 // Wird doppelt ausgegeben, damit die Tab-Reihenfolge der Darstellung entspricht: --bar steht am Desktop vor der
 // Hauptnavigation, --off-canvas mobil dahinter. Die jeweils andere Kopie ist ausgeblendet.
 .page-header__meta {
-    --navigation-font-color: var(--color-muted);
+    --navigation-font-color: var(--theme-text-muted);
 
     font-size: var(--font-size-small);
 }
@@ -109,7 +109,7 @@
 .page-header__meta--off-canvas {
     display: none;
 
-    // Im Off-Canvas: am unteren Rand, Hintergrund und Trennlinie wie im Footer. Die Standardfarben der Navigation waeren darauf nicht sichtbar
+    // Im Off-Canvas: am unteren Rand, Theme muted (data-theme im Template) wie im Footer. Die Standardfarben der Navigation waeren darauf nicht sichtbar
     @media (width <= 860px) {
         --navigation-font-color: var(--color-neutral-700);
         --navigation-active-background-color: var(--color-neutral-200);
@@ -119,7 +119,6 @@
         gap: var(--spacing-16);
         margin-top: auto;
         padding: var(--spacing-16) var(--container-spacing-x) var(--spacing-24);
-        background-color: var(--color-neutral-100);
     }
 }
 
@@ -151,7 +150,7 @@
         width: 1px;
         height: 1em;
         content: "";
-        background-color: var(--color-ruler);
+        background-color: var(--theme-ruler);
     }
 
     @media (width <= 860px) {
@@ -164,7 +163,7 @@
         // Im Off-Canvas: waagerechte Trennlinie zum Meta-Menue
         .page-header__meta-navigation + & {
             padding-top: var(--spacing-16);
-            border-top: 1px solid var(--color-ruler);
+            border-top: 1px solid var(--theme-ruler);
         }
     }
 }

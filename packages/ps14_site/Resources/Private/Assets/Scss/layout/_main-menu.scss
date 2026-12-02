@@ -62,12 +62,12 @@
             inset: auto calc(var(--navigation-item-padding-x) - 1px) 0; // ragt je 1px ueber den Text hinaus
             height: 2px;
             content: "";
-            background-color: var(--color-important);
+            background-color: var(--theme-text-important);
         }
     }
 
     @media (width <= 860px) {
-        border-left-color: var(--color-important);
+        border-left-color: var(--theme-text-important);
     }
 }
 
@@ -127,9 +127,9 @@
     max-height: calc(100dvh - var(--page-header-height));
     overflow: auto;
     overscroll-behavior: contain;
-    font-size: var(--font-size-normal);
-    background-color: var(--color-background);
-    border: 1px solid var(--color-ruler);
+    font-size: var(--font-size-default);
+    background-color: var(--theme-background);
+    border: 1px solid var(--theme-ruler);
     border-radius: var(--border-radius-default);
     transition:
         translate var(--main-menu-transition-duration) ease,
@@ -220,7 +220,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid var(--color-focus-outline);
+        outline: 2px solid var(--theme-outline);
         outline-offset: 2px;
     }
 }
@@ -250,8 +250,7 @@
     --container-spacing-x: 0;
 
     grid-area: content;
-    padding: var(--spacing-24);
-    background-color: var(--color-neutral-100);
+    padding: var(--spacing-24); // Hintergrund: Theme muted (data-theme im Template)
 
     @media (width > 860px) {
         width: calc(var(--main-menu-column-width) + var(--spacing-24) * 2);

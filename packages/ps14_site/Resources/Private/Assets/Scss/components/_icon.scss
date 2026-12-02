@@ -1,16 +1,12 @@
 // ---------------------------------------------------------------------------------------------------------------------
-// Variables
-:root {
+// Component
+.icon-container {
     --icon-container-size: 64px;
     --icon-container-ratio: auto;
     --icon-background-color: transparent;
-    --icon-color: var(--color-font);
+    --icon-color: var(--theme-text);
     --icon-size: 24px;
-}
 
-// ---------------------------------------------------------------------------------------------------------------------
-// Component
-.icon-container {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -29,7 +25,7 @@
 // ---------------------------------------------------------------------------------------------------------------------
 // Variant
 .icon-container--neutral {
-    --icon-background-color: var(--color-neutral-200);
+    --icon-background-color: var(--theme-neutral);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

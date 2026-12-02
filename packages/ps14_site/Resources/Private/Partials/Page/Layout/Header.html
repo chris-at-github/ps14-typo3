@@ -43,9 +43,23 @@
     </f:section>
 
     <f:section name="Meta">
-        <div class="page-header__meta page-header__meta--{variant}">
-            <f:render partial="Page/Navigation/Meta" section="Main" arguments="{navigationMeta: navigationMeta}" />
-            <f:render partial="Page/Navigation/Language" section="Main" arguments="{navigationLanguage: navigationLanguage}" />
-        </div>
+        <f:comment><!-- Im Off-Canvas liegt der Bereich auf dem Theme muted --></f:comment>
+        <f:if condition="{variant} == 'off-canvas'">
+            <f:then>
+                <div class="page-header__meta page-header__meta--{variant}" data-theme="muted">
+                    <f:render section="MetaContent" arguments="{_all}" />
+                </div>
+            </f:then>
+            <f:else>
+                <div class="page-header__meta page-header__meta--{variant}">
+                    <f:render section="MetaContent" arguments="{_all}" />
+                </div>
+            </f:else>
+        </f:if>
+    </f:section>
+
+    <f:section name="MetaContent">
+        <f:render partial="Page/Navigation/Meta" section="Main" arguments="{navigationMeta: navigationMeta}" />
+        <f:render partial="Page/Navigation/Language" section="Main" arguments="{navigationLanguage: navigationLanguage}" />
     </f:section>
 </html>

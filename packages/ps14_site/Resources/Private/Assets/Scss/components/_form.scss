@@ -1,18 +1,4 @@
 // ---------------------------------------------------------------------------------------------------------------------
-// Variables
-:root {
-    --form-field-height: 43px;
-    --form-field-padding: 0 8px;
-    --form-field-background: transparent;
-    --form-field-border-color: var(--color-neutral-300);
-    --form-field-focus-font-color: var(--color-neutral-900);
-    --form-field-interactive-border-color: var(--color-neutral-500);
-    --form-field-choice-active-background-color: var(--color-neutral-900);
-    --form-field-checkbox-active-icon-color: var(--color-neutral-100);
-    --form-field-checkbox-active-icon-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' %3E%3Cpath d='M389-235 163-460l84-85 142 142 324-323 84 84-408 407Z'/%3E%3C/svg%3E");
-}
-
-// ---------------------------------------------------------------------------------------------------------------------
 // CSS Classes Default
 .form--default {
     display: flex;
@@ -20,7 +6,18 @@
     gap: 24px;
 }
 
+// Die Variablen gelten fuer Feld, Label und Auswahlfelder des Eintrags
 .form-item {
+    --form-field-height: 43px;
+    --form-field-padding: 0 8px;
+    --form-field-background: transparent;
+    --form-field-border-color: var(--theme-border);
+    --form-field-focus-font-color: var(--theme-text-important);
+    --form-field-interactive-border-color: var(--theme-border-active);
+    --form-field-choice-active-background-color: var(--theme-text-important);
+    --form-field-checkbox-active-icon-color: var(--theme-background);
+    --form-field-checkbox-active-icon-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' %3E%3Cpath d='M389-235 163-460l84-85 142 142 324-323 84 84-408 407Z'/%3E%3C/svg%3E");
+
     display: flex;
     flex-direction: column;
 }
@@ -31,13 +28,13 @@
 
 .form-label {
     font-weight: var(--font-weight-semibold);
-    color: var(--color-font);
+    color: var(--theme-text);
 }
 
 .form-label__required {
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
-    color: var(--color-muted);
+    color: var(--theme-text-muted);
 }
 
 .form-field--default {
@@ -63,7 +60,7 @@
 
 .is--focusable .form-field--default:focus,
 .is--focusable .form-field--default:focus-visible {
-    outline: 1px solid var(--color-focus-outline);
+    outline: 1px solid var(--theme-outline);
     outline-offset: 4px;
 }
 
@@ -78,14 +75,14 @@
 }
 
 .form-field--error {
-    --form-field-border-color: var(--color-error);
-    --form-field-interactive-border-color: var(--color-error);
+    --form-field-border-color: var(--theme-error);
+    --form-field-interactive-border-color: var(--theme-error);
 }
 
 .form-description {
     margin: 0 0 4px;
     font-size: var(--font-size-small);
-    color: var(--color-muted);
+    color: var(--theme-text-muted);
 }
 
 .form-error {
@@ -95,7 +92,7 @@
     list-style: none;
     margin: 4px 0 0;
     font-size: var(--font-size-small);
-    color: var(--color-error);
+    color: var(--theme-error);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -130,7 +127,7 @@
         .is--focusable &:focus,
         .is--focusable &:focus-visible {
             & + .form-label {
-                outline: 1px solid var(--color-focus-outline);
+                outline: 1px solid var(--theme-outline);
                 outline-offset: 4px;
             }
         }
@@ -138,9 +135,10 @@
 
     .form-field--error {
         & + .form-label {
-            --color-font: var(--color-error);
-            --form-field-border-color: var(--color-error);
-            --form-field-interactive-border-color: var(--color-error);
+            --form-field-border-color: var(--theme-error);
+            --form-field-interactive-border-color: var(--theme-error);
+
+            color: var(--theme-error);
         }
     }
 

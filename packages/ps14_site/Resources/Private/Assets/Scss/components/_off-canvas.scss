@@ -6,7 +6,7 @@
 .off-canvas {
     --off-canvas-width: min(100vw, 400px);
     --off-canvas-transition-duration: 250ms;
-    --off-canvas-background-color: var(--color-background);
+    --off-canvas-background-color: var(--theme-background);
     --off-canvas-backdrop-color: rgb(0 0 0 / 30%);
 
     @media (prefers-reduced-motion: reduce) {

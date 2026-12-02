@@ -61,7 +61,7 @@
 
                 <f:comment><!-- Spalte für Inhalte: Inhaltselemente aus dem Seitenfeld "Navigation > Inhalte" (tx_foundation_navigation_content) der Seite der ersten Ebene. --></f:comment>
                 <f:if condition="{page.data.tx_foundation_navigation_content}">
-                    <div class="main-menu__content">
+                    <div class="main-menu__content" data-theme="muted">
                         <f:cObject typoscriptObjectPath="block.navigationContent" data="{page.data}" />
                     </div>
                 </f:if>

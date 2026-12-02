@@ -118,7 +118,7 @@ und `co:navigation.list.item` (`<li>` mit Link).
   den Block `navigation-item` bzw. dessen Modifier.
 - Ist eine Trennlinie vorhanden:
   - wird sie als `border-bottom` am `<li>`-Element definiert,
-  - wird dafür die Variable `var(--color-ruler)` verwendet.
+  - wird dafür die Variable `var(--theme-ruler)` verwendet.
 - Wird die Navigation auf einem farbigen Hintergrund dargestellt, setze die
   Hintergrundfarbe über `--navigation-background-color` (greift am
   `<nav class="navigation">`).

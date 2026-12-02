@@ -1,19 +1,4 @@
 // ---------------------------------------------------------------------------------------------------------------------
-// Variables
-:root {
-    --button-height: 43px;
-    --button-padding: 0 var(--spacing-32);
-    --button-font-color: var(--color-font);
-    --button-background-color: transparent;
-    --button-border-color: transparent;
-    --button-interactive-font-color: var(--color-font);
-    --button-interactive-background-color: var(--color-neutral-100);
-    --button-interactive-border-color: var(--color-neutral-100);
-    --button-icon-size: var(--button-height);
-    --button-icon-object-size: 16px;
-}
-
-// ---------------------------------------------------------------------------------------------------------------------
 // Defintion
 @mixin button-default {
     min-height: var(--button-height);
@@ -30,15 +15,6 @@
     text-decoration: none;
 }
 
-@mixin button-default-outline {
-    --button-background-color: transparent;
-    --button-interactive-font-color: var(--color-neutral-900);
-    --button-interactive-background-color: transparent;
-    --button-interactive-border-color: var(--color-neutral-800);
-
-    border: 2px solid var(--button-border-color);
-}
-
 @mixin button-default-interactive {
     color: var(--button-interactive-font-color);
     background: var(--button-interactive-background-color);
@@ -46,13 +22,24 @@
 }
 
 @mixin button-default-focus {
-    outline: 2px solid var(--color-focus-outline);
+    outline: 2px solid var(--theme-outline);
     outline-offset: 2px;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Classes
 .button {
+    --button-height: 43px;
+    --button-padding: 0 var(--spacing-32);
+    --button-font-color: var(--theme-text);
+    --button-background-color: transparent;
+    --button-border-color: transparent;
+    --button-interactive-font-color: var(--theme-text);
+    --button-interactive-background-color: var(--theme-neutral);
+    --button-interactive-border-color: var(--theme-neutral);
+    --button-icon-size: var(--button-height);
+    --button-icon-object-size: 16px;
+
     @include button-default;
 
     &:disabled,
@@ -73,21 +60,22 @@
 }
 
 .button--default {
-    --button-background-color: var(--color-neutral-200);
-    --button-interactive-font-color: var(--color-neutral-50);
-    --button-interactive-background-color: var(--color-neutral-800);
+    --button-background-color: var(--theme-neutral);
+    --button-interactive-font-color: var(--theme-background);
+    --button-interactive-background-color: var(--theme-text-important);
 }
 
 .button--primary {
-    --button-font-color: var(--color-neutral-800);
-    --button-background-color: var(--color-primary-500);
-    --button-interactive-background-color: var(--color-primary-300);
+    --button-font-color: var(--theme-primary-foreground);
+    --button-background-color: var(--theme-primary);
+    --button-interactive-font-color: var(--theme-primary-foreground);
+    --button-interactive-background-color: var(--theme-primary-active);
 }
 
 .button--default-outline,
 .button--primary-outline {
     --button-background-color: transparent;
-    --button-interactive-font-color: var(--color-neutral-900);
+    --button-interactive-font-color: var(--theme-text-important);
     --button-interactive-background-color: transparent;
     --button-interactive-border-color: var(--button-border-color);
 
@@ -95,13 +83,13 @@
 }
 
 .button--default-outline {
-    --button-interactive-background-color: var(--color-neutral-100);
-    --button-border-color: var(--color-neutral-400);
+    --button-interactive-background-color: var(--theme-neutral);
+    --button-border-color: var(--theme-border);
 }
 
 .button--primary-outline {
-    --button-interactive-background-color: var(--color-neutral-100);
-    --button-border-color: var(--color-primary-500);
+    --button-interactive-background-color: var(--theme-neutral);
+    --button-border-color: var(--theme-primary);
 }
 
 .button__icon {

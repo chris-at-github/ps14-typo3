@@ -28,7 +28,7 @@ Selektoren betroffen sind, legen die Komponenten-Spezifikationen fest.
 - Übernimm für den Fokus-Style die vollständige Definition aus dem
   Hover-Style.
 - Füge zusätzlich einen sinnvollen Outline-Style mit ausreichend Kontrast
-  hinzu (`var(--color-focus-outline)`).
+  hinzu (`var(--theme-outline)`).
 - Setze die Outline nur in Komponenten, die einen Fokus erhalten können, nicht
   global.
 

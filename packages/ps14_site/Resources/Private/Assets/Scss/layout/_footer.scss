@@ -7,8 +7,7 @@
 // Aufbau: Inhalt (Marke [colPos 20] + Navigation [colPos 21]) und Meta-Zeile (Copyright + rechtliche Navigation).
 // Die Inhalte sind normale Inhaltselemente; ihre Styles liegen in den jeweiligen Modulen und Komponenten.
 .page-footer {
-    // Farben: Der Footer liegt auf --color-neutral-100, die Standardwerte der Navigation waeren darauf nicht sichtbar
-    --color-muted: var(--color-neutral-700);
+    // Farben: Theme muted (data-theme im Template), die Standardwerte der Navigation waeren darauf nicht sichtbar
     --navigation-description-color: var(--color-neutral-700);
     --navigation-icon-background-color: var(--color-neutral-200);
     --navigation-active-background-color: var(--color-neutral-200);
@@ -16,8 +15,6 @@
 
     padding: var(--spacing-64) var(--container-spacing-x) var(--spacing-32);
     font-size: var(--font-size-small);
-    color: var(--color-font);
-    background-color: var(--color-neutral-100);
 
     @media (width <= 600px) {
         padding-top: var(--spacing-48);
@@ -97,8 +94,8 @@
     align-items: baseline;
     justify-content: space-between;
     padding-top: var(--spacing-24);
-    color: var(--color-muted);
-    border-top: 1px solid var(--color-ruler);
+    color: var(--theme-text-muted);
+    border-top: 1px solid var(--theme-ruler);
 
     @media (width <= 600px) {
         flex-direction: column;

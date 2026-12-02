@@ -1,17 +1,4 @@
 // ---------------------------------------------------------------------------------------------------------------------
-// Variables
-:root {
-    --badge-height: 27px;
-    --badge-padding: 0 12px;
-    --badge-color: var(--color-font);
-    --badge-background: transparent;
-    --badge-interactive-color: var(--color-font);
-    --badge-interactive-background: var(--color-neutral-100);
-    --badge-focus-color-outline: var(--color-focus-outline);
-    --badge-icon-object-size: 20px;
-}
-
-// ---------------------------------------------------------------------------------------------------------------------
 // Defintion
 @mixin badge-default {
     min-height: var(--badge-height);
@@ -41,6 +28,15 @@
 // ---------------------------------------------------------------------------------------------------------------------
 // Classes
 .badge {
+    --badge-height: 27px;
+    --badge-padding: 0 12px;
+    --badge-color: var(--theme-text);
+    --badge-background: transparent;
+    --badge-interactive-color: var(--theme-text);
+    --badge-interactive-background: var(--theme-neutral);
+    --badge-focus-color-outline: var(--theme-outline);
+    --badge-icon-object-size: 20px;
+
     @include badge-default;
 
     &:disabled,
@@ -61,9 +57,9 @@
 }
 
 .badge--default {
-    --badge-background: var(--color-neutral-200);
-    --badge-interactive-color: var(--color-neutral-50);
-    --badge-interactive-background: var(--color-neutral-900);
+    --badge-background: var(--theme-neutral);
+    --badge-interactive-color: var(--theme-background);
+    --badge-interactive-background: var(--theme-text-important);
 }
 
 .badge__icon {

@@ -1,12 +1,9 @@
 // ---------------------------------------------------------------------------------------------------------------------
-// Variables
-:root {
-    --list-bullet-point-color: var(--color-neutral-700);
-}
-
-// ---------------------------------------------------------------------------------------------------------------------
 // Definitions
+// Die Variable steht im Mixin, damit sie auf jeder Liste (.list--default, Richtext) das Theme des Bereichs uebernimmt
 @mixin list-default {
+    --list-bullet-point-color: var(--theme-text-muted);
+
     list-style: none;
     display: flex;
     flex-direction: column;
@@ -46,7 +43,7 @@
         content: counter(ol) ".";
         position: absolute;
         top: 0; left: 0;
-        font-size: var(--font-size-normal);
+        font-size: var(--font-size-default);
         font-weight: var(--font-weight-semibold);
         color: var(--list-bullet-point-color);
     }
