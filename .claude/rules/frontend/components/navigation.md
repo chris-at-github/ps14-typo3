@@ -67,10 +67,10 @@ und `co:navigation.list.item` (`<li>` mit Link).
   | Variable | Standard | `-active` |
   |---|---|---|
   | `--navigation-item-font-color` | `--theme-text` | `--theme-text-important` |
-  | `--navigation-item-background-color` | `transparent` | `--theme-neutral` |
+  | `--navigation-item-background-color` | `transparent` | `--theme-subtle` |
   | `--navigation-item-description-color` | `--theme-text-muted` | `--theme-text` |
   | `--navigation-item-icon-color` | `--theme-text` | `--theme-text-important` |
-  | `--navigation-item-icon-background-color` | `--theme-neutral` | `--theme-neutral-active` |
+  | `--navigation-item-icon-background-color` | `--theme-subtle` | `--theme-subtle-active` |
 
 - Maße des Eintrags werden über die Variablen `--navigation-item-*` gesteuert
   (z. B. `--navigation-item-gap`, `--navigation-item-padding-x`).

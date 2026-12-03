@@ -8,6 +8,8 @@
 // Regeln für die Werte:
 //   - --theme-neutral muss sich von --theme-background UND --theme-surface abheben,
 //     damit gefüllte Buttons auch auf Cards sichtbar bleiben.
+//   - --theme-subtle ist eine Stufe heller als --theme-neutral (Hover transparenter Elemente, Icon-Kacheln) und
+//     muss sich ebenfalls von --theme-background abheben.
 //   - Nur --theme-* setzen, nie die Palette.
 // =====================================================================================================================
 
@@ -25,6 +27,8 @@
     --theme-surface: var(--color-neutral-50);
     --theme-neutral: var(--color-neutral-200);
     --theme-neutral-active: var(--color-neutral-300);
+    --theme-subtle: var(--color-neutral-100);
+    --theme-subtle-active: var(--color-neutral-200);
     --theme-border: var(--color-neutral-600);
     --theme-border-active: var(--color-neutral-900);
     --theme-primary: var(--color-primary-500);
@@ -44,6 +48,8 @@
     --theme-surface: oklch(100% 0 0deg);
     --theme-neutral: var(--color-neutral-300);
     --theme-neutral-active: var(--color-neutral-400);
+    --theme-subtle: var(--color-neutral-200);
+    --theme-subtle-active: var(--color-neutral-300);
     --theme-border: var(--color-neutral-600);
     --theme-border-active: var(--color-neutral-900);
     --theme-primary: var(--color-primary-500);
@@ -63,6 +69,8 @@
     --theme-surface: var(--color-neutral-900);
     --theme-neutral: var(--color-neutral-800);
     --theme-neutral-active: var(--color-neutral-700);
+    --theme-subtle: var(--color-neutral-900);
+    --theme-subtle-active: var(--color-neutral-800);
     --theme-border: var(--color-neutral-500);
     --theme-border-active: var(--color-neutral-200);
     --theme-primary: var(--color-primary-500);

@@ -8,10 +8,10 @@
 // (var(--navigation-item-…, var(--theme-…))). Kontexte setzen sie auf einem beliebigen Vorfahren und nur dort, wo sie
 // vom Theme abweichen. "active" = Hover + Focus-Visible.
 //   --navigation-item-font-color              (--theme-text)            -active (--theme-text-important)
-//   --navigation-item-background-color        (transparent)             -active (--theme-neutral)
+//   --navigation-item-background-color        (transparent)             -active (--theme-subtle)
 //   --navigation-item-description-color       (--theme-text-muted)      -active (--theme-text)
 //   --navigation-item-icon-color              (--theme-text)            -active (--theme-text-important)
-//   --navigation-item-icon-background-color   (--theme-neutral)         -active (--theme-neutral-active)
+//   --navigation-item-icon-background-color   (--theme-subtle)          -active (--theme-subtle-active)
 :root {
     --navigation-item-gap: var(--spacing-12);
     --navigation-item-padding-x: var(--spacing-8);
@@ -46,7 +46,7 @@
 .navigation-item:hover,
 .navigation-item:focus-visible {
     color: var(--navigation-item-font-color-active, var(--theme-text-important));
-    background-color: var(--navigation-item-background-color-active, var(--theme-neutral));
+    background-color: var(--navigation-item-background-color-active, var(--theme-subtle));
 }
 
 .navigation-item:focus-visible {
@@ -91,7 +91,7 @@
         grid-area: icon;
         padding: var(--spacing-8);
         color: var(--navigation-item-icon-color, var(--theme-text));
-        background-color: var(--navigation-item-icon-background-color, var(--theme-neutral));
+        background-color: var(--navigation-item-icon-background-color, var(--theme-subtle));
         border-radius: var(--border-radius-default);
     }
 
@@ -116,7 +116,7 @@
     &:hover .navigation-item__icon,
     &:focus-visible .navigation-item__icon {
         color: var(--navigation-item-icon-color-active, var(--theme-text-important));
-        background-color: var(--navigation-item-icon-background-color-active, var(--theme-neutral-active));
+        background-color: var(--navigation-item-icon-background-color-active, var(--theme-subtle-active));
     }
 
     &:hover .navigation-item__description,
@@ -137,12 +137,12 @@
     margin-inline: 0;
     padding: 0;
     color: var(--navigation-item-icon-color, var(--theme-text));
-    background-color: var(--navigation-item-icon-background-color, var(--theme-neutral));
+    background-color: var(--navigation-item-icon-background-color, var(--theme-subtle));
 
     &:hover,
     &:focus-visible {
         color: var(--navigation-item-icon-color-active, var(--theme-text-important));
-        background-color: var(--navigation-item-icon-background-color-active, var(--theme-neutral-active));
+        background-color: var(--navigation-item-icon-background-color-active, var(--theme-subtle-active));
     }
 
     .navigation-item__title {

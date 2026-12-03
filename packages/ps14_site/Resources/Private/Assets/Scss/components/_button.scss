@@ -35,8 +35,8 @@
     --button-background-color: transparent;
     --button-border-color: transparent;
     --button-interactive-font-color: var(--theme-text);
-    --button-interactive-background-color: var(--theme-neutral);
-    --button-interactive-border-color: var(--theme-neutral);
+    --button-interactive-background-color: var(--theme-subtle);
+    --button-interactive-border-color: var(--theme-subtle);
     --button-icon-size: var(--button-height);
     --button-icon-object-size: 16px;
 
@@ -83,12 +83,12 @@
 }
 
 .button--default-outline {
-    --button-interactive-background-color: var(--theme-neutral);
+    --button-interactive-background-color: var(--theme-subtle);
     --button-border-color: var(--theme-border);
 }
 
 .button--primary-outline {
-    --button-interactive-background-color: var(--theme-neutral);
+    --button-interactive-background-color: var(--theme-subtle);
     --button-border-color: var(--theme-primary);
 }
 

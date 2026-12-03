@@ -90,7 +90,8 @@ Basispfad: `packages/ps14_site/Resources/Private/Assets/Scss/`
 |---|---|
 | `--theme-background` | Hintergrund des Bereichs |
 | `--theme-surface` | Flächen: Cards, Panels, Dialoge |
-| `--theme-neutral` / `--theme-neutral-active` | Graue Flächen: gefüllte Buttons, Badges, Eingabefelder, Kacheln, Hover transparenter Elemente |
+| `--theme-neutral` / `--theme-neutral-active` | Graue Flächen: gefüllte Buttons, Badges, Eingabefelder, Kacheln |
+| `--theme-subtle` / `--theme-subtle-active` | Dezente Flächen, eine Stufe heller als neutral: Hover transparenter Elemente, Icon-Kacheln |
 | `--theme-text` | Fließtext |
 | `--theme-text-important` | Überschriften, wichtige Werte |
 | `--theme-text-muted` | Nebeninformationen, Beschriftungen |
@@ -118,6 +119,7 @@ Basispfad: `packages/ps14_site/Resources/Private/Assets/Scss/`
   `--theme-*` Variablen setzt, plus ein Selektor `[data-theme="<name>"]`.
 - `--theme-neutral` muss sich von `--theme-background` und `--theme-surface`
   abheben, damit gefüllte Buttons auch auf Cards sichtbar sind.
+- `--theme-subtle` muss sich von `--theme-background` abheben.
 
 ### Schrift, Abstände, Radien
 
