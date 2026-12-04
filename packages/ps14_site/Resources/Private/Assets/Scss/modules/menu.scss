@@ -20,7 +20,7 @@
             }
 
             &::after {
-                content: iconfont-item(arrow-right);
+                content: var(--icon-font-arrow-right);
                 margin-left: rem(5px);
                 padding-right: rem(5px);
                 font-family: $font-family-icon;

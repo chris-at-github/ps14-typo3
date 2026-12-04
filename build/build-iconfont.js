@@ -13,6 +13,9 @@ const result = await __webfont({
   files: 'packages/ps14_site/Resources/Private/Assets/Svg/Font/**/*.svg',
   fontName: 'iconfont',
   formats: ['woff2'],
+  // unitsPerEm must be 16-16384, otherwise browsers reject the font; every glyph is scaled to the full font height
+  fontHeight: 1000,
+  normalize: true,
   template: path.resolve(__dirname, "./template.scss.njk"),
   templateClassName: 'icon-font',
   templateFontPath: 'EXT:ps14_site/Resources/Public/Fonts/',
