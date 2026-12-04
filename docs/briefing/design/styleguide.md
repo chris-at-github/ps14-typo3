@@ -10,6 +10,38 @@ erklärt, wie sie zu verwenden sind. Bei Abweichungen gilt `_root.scss`.
   `_root.scss`. Keine eigenen Werte erfinden.
 - **Frei:** Layout, Komposition, Bildsprache, Gewichtung von Flächen, Wahl der
   Themes je Bereich, neue Module und Komponenten.
+- **Ausdrücklich erwünscht:** eigene Inhaltselemente, wo die vorhandenen nicht
+  passen, weitere Laufweiten für Sections (z. B. breit, volle Breite) und
+  weitere Hintergründe als neue Themes (z. B. in der Akzentfarbe).
+  Neue Elemente, Laufweiten und Themes am Ende des Entwurfs kurz auflisten.
+
+## Umfang des Entwurfs
+
+Der erste Entwurf umfasst nur zwei Seiten:
+
+- **Startseite:** Einstieg, Schwerpunkte und Wege zu den wichtigsten Inhalten.
+- **Unterseite:** eine typische Inhaltsseite mit einer sinnvollen Auswahl an
+  Beispielmodulen und echten Inhalten. Nicht alle Inhaltselemente unten
+  zeigen, sondern die, die für das Projekt typisch sind.
+
+Komponenten, Module und weitere Seiten folgen in späteren Schritten, wenn
+diese beiden Seiten verfeinert sind.
+
+Mögliche Inhaltselemente (Auswahl für die Unterseite):
+
+- Seitentitel mit Einleitung
+- Fließtext mit Zwischenüberschriften, Listen, Tabelle und Zitat
+- Text mit Bild (Bild links und rechts)
+- Bild mit Bildunterschrift
+- Spalten (zwei und drei Spalten)
+- Accordion
+- Teaser-Liste (Cards zu Unterseiten)
+- Linkliste „Mehr zum Thema“ (Navigation mit Icon und Beschreibung)
+- Call-to-Action mit Button
+- Trenner
+- Kontaktformular
+
+Eigene Inhaltselemente dürfen ergänzt werden, wenn sie zum Projekt passen.
 
 ## Seitenaufbau
 
@@ -44,7 +76,8 @@ Checkbox, Radio, Upload, Datum).
 Ein Bereich bekommt ein Theme über das Attribut `data-theme`. Alles darin
 übernimmt die Farben automatisch, auch Komponenten. Ohne Attribut gilt
 `default`. Verfügbar: `default` (weiß), `muted` (grau hinterlegt, Cards
-werden weiß), `dark` (dunkel).
+werden weiß), `dark` (dunkel). Weitere Themes für andere Hintergründe sind
+erlaubt.
 
 ```html
 <section data-theme="dark">
@@ -96,7 +129,8 @@ Schrift und Größen stehen in `_root.scss`. Größen sind fluid: Mobil-Wert bis
   `--spacing-element`, `--spacing-block`, `--spacing-section`,
   `--spacing-grid`.
 - Laufweite des Inhalts: `--container-width-default`, seitlicher Abstand
-  `--container-spacing-x`.
+  `--container-spacing-x`. Weitere Laufweiten sind erlaubt und werden als
+  eigene Variable benannt (z. B. `--container-width-wide`).
 - Vertikaler Abstand von Sections: `--container-spacing-y-*`
   (`none`, `small`, `medium`, `large`, `huge`).
 

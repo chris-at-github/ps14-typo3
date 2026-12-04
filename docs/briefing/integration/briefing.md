@@ -7,7 +7,8 @@ interaction-states.md, svg.md, javascript.md, components/*.md). Bei Änderungen
 an diesen Regeln diese Datei mitziehen.
 
 Den Export für Claude Design (im selben Projekt wie Schritt 1) erstellt der
-Skill preparing-design-briefings (Schritt 2).
+Skill preparing-design-briefings (Schritt 2). In Schritt 3 (weitere
+Seitenentwürfe) wird diese Datei erneut beigefügt.
 -->
 
 Der Entwurf aus Schritt 1 wird jetzt so verfeinert, dass HTML und SCSS fast
@@ -22,7 +23,7 @@ geändert werden Markup, Klassen und CSS nach den Regeln unten.
 - Eine Übersichtsseite mit allen Modulen, jeweils allen Varianten und allen
   Zuständen (Hover, Fokus, Disabled, offen/geschlossen).
 - Jedes Modul bei 375 px und 1200 px Fensterbreite.
-- Eine Liste der neuen Komponenten, Module, Modifier und Themes.
+- Eine Liste der neuen Komponenten, Module, Modifier, Laufweiten und Themes.
 
 ## Seitenaufbau
 
@@ -46,11 +47,15 @@ Jede Seite besteht aus Page > Section > Modul > Komponente.
   `section--outer`. Laufweite und seitlicher Abstand sind vorgegeben
   (`--container-width-default`, `--container-spacing-x`), der vertikale
   Abstand kommt aus `--container-spacing-y-*`. Sections haben keine eigenen
-  Breiten, Abstände oder Blöcke auf `.section`/`.section__inner` und stylen
-  nie ihren Inhalt.
+  Abstände oder Blöcke auf `.section`/`.section__inner` und stylen nie ihren
+  Inhalt. Weitere Laufweiten aus dem Entwurf als Variable
+  `--container-width-<name>` plus Modifier `section--layout-<name>`, der nur
+  `max-width` von `.section__inner` setzt; in der Liste der Neuerungen
+  aufführen.
 - **Theme:** Farbe eines Bereichs nur über `data-theme` (`default`, `muted`,
   `dark`), nie über Klassen oder Farben im Modul. Hellgraue Bereiche sind
-  `data-theme="muted"`.
+  `data-theme="muted"`. Weitere Hintergründe aus dem Entwurf werden neue
+  Themes (siehe Farben).
 - **Modul:** ein Inhaltsblock mit eindeutigem Namen (z. B. `feature-cards`),
   direkt in `.section__inner`. Hintergrund- und Schriftfarbe kommen aus dem
   Theme und werden im Modul nicht neu gesetzt.

@@ -11,7 +11,10 @@ Den Export für Claude Design erstellt der Skill preparing-design-briefings
 
 ## Auftrag
 
-Was soll entworfen werden (z. B. Startseite, Unterseite, einzelne Module)?
+Schwerpunkt der Startseite und Besonderheiten des Entwurfs. Der erste
+Entwurf umfasst immer Startseite und eine Unterseite mit sinnvollen
+Beispielmodulen; weitere Seiten folgen später. Bei einem Feature: was genau
+entworfen werden soll.
 
 ## Unternehmen
 
