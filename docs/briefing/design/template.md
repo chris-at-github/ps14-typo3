@@ -3,14 +3,10 @@
 <!--
 Vorlage für Schritt 1 (Gestaltung). Auf dem Kundenbranch als project.md
 kopieren und ausfüllen, diese Datei nicht ändern. Ideen und Referenzen
-gehören in ideas.md.
+gehören in ideas.md, Logo und Bilder in assets/.
 
-Übergabe an Claude Design:
-- project.md (ausgefüllt)
-- ideas.md (optional)
-- styleguide.md
-- packages/ps14_site/Resources/Private/Assets/Scss/bootstrap/_root.scss
-- Logo, Bilder und Beispielinhalte
+Den Export für Claude Design erstellt der Skill preparing-design-briefings
+(Schritt 1).
 -->
 
 ## Auftrag

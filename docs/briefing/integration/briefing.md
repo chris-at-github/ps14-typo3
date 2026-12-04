@@ -6,11 +6,8 @@ Abgeleitet aus .claude/rules/frontend/ (html-bem.md, hierarchy.md, scss.md,
 interaction-states.md, svg.md, javascript.md, components/*.md). Bei Änderungen
 an diesen Regeln diese Datei mitziehen.
 
-Übergabe an Claude Design (im selben Projekt wie Schritt 1):
-- briefing.md
-- packages/ps14_site/Resources/Private/Assets/Scss/bootstrap/_root.scss
-- optional: SCSS der vorhandenen Komponenten aus
-  packages/ps14_site/Resources/Private/Assets/Scss/components/
+Den Export für Claude Design (im selben Projekt wie Schritt 1) erstellt der
+Skill preparing-design-briefings (Schritt 2).
 -->
 
 Der Entwurf aus Schritt 1 wird jetzt so verfeinert, dass HTML und SCSS fast
