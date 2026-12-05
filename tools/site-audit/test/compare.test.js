@@ -40,7 +40,7 @@ describe('createNormaliser', () => {
     assert.equal(value('title', 'Home | KIST', null, 'reference'), 'Home');
     assert.equal(
       value('ogImage', 'https://a.ddev.site/fileadmin/_processed_/1/2/csm_x_abcdef0123.jpg', null, 'test'),
-      '{main}/fileadmin/_processed_/1/2/csm_x_#.jpg',
+      '{main}/fileadmin/_processed_/csm_x_#.jpg',
     );
   });
 

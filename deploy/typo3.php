@@ -46,6 +46,7 @@ set('artifact_excludes', [
     './package.json',
     './phpstan.neon',
     './phpstan.paths.php',
+    './reports',
     './rector.php',
     './sql',
     './temp',

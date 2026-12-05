@@ -56,7 +56,12 @@ describe('parseConfig', () => {
     const [processed, cacheBuster] = parseConfig(minimal(), { root }).normalize;
     assert.equal(
       'https://x.org/fileadmin/_processed_/a/b/csm_photo_0123456789.jpg'.replace(processed.pattern, processed.replace),
-      'https://x.org/fileadmin/_processed_/a/b/csm_photo_#.jpg',
+      'https://x.org/fileadmin/_processed_/csm_photo_#.jpg',
+    );
+    assert.equal(
+      'https://x.org/fileadmin/_processed_/csm_photo_0123456789.jpg'.replace(processed.pattern, processed.replace),
+      'https://x.org/fileadmin/_processed_/csm_photo_#.jpg',
+      'processed files without sub folders (older TYPO3 versions)',
     );
     assert.equal('/_assets/main.css?1733300000'.replace(cacheBuster.pattern, cacheBuster.replace), '/_assets/main.css');
   });

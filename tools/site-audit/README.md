@@ -31,8 +31,10 @@ ddev site-audit run               # crawl test + compare
 - Die Referenz lässt sich einfrieren: einmal crawlen und beliebig oft
   gegen lokal oder Staging vergleichen, auch wenn Live längst das neue
   System ist. Vor dem Go-Live `var/site-audit/reference.json` nach
-  `config/site-audit/reference-<datum>.json` kopieren und committen; zum
-  Vergleichen zurück nach `var/site-audit/reference.json` kopieren.
+  `reports/site-audit/reference-<datum>.json` kopieren und committen
+  (`reports/` im Projekt-Root, gleiche Struktur wie `var/`, wird nicht
+  deployt); zum Vergleichen zurück nach `var/site-audit/reference.json`
+  kopieren.
 - Exit-Code von `compare`/`run`: `0` keine offenen Unterschiede, `1`
   offene Unterschiede, `2` Fehler. `ddev` reicht nur „0 oder nicht 0“
   durch; die genauen Codes liefert

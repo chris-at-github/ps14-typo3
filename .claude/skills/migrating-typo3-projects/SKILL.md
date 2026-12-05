@@ -269,7 +269,7 @@ ddev exec vendor/bin/ps14-migrate
 - Before the switch: freeze the site-audit reference of the old live site
   (`ddev site-audit crawl reference`, then copy
   `var/site-audit/reference.json` to
-  `config/site-audit/reference-<date>.json` and commit it if < 10 MB) —
+  `reports/site-audit/reference-<date>.json` and commit it if < 10 MB) —
   after the switch the old site cannot be crawled any more.
 - Final run with `ps14-migrate --go-live` (skips `DEV*` SQL).
 - Remove project wizards, `config/migration/` and
