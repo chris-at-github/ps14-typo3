@@ -26,7 +26,8 @@ export function writeJson(file, data) {
   const directory = join(file, '..');
   mkdirSync(directory, { recursive: true });
   const temporary = `${file}.${process.pid}.tmp`;
-  writeFileSync(temporary, `${JSON.stringify(data, null, 1)}\n`);
+  // Indented like every JSON file of the project (.editorconfig), so a versioned reference passes the linters
+  writeFileSync(temporary, `${JSON.stringify(data, null, 4)}\n`);
   renameSync(temporary, file);
 }
 

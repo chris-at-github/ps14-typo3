@@ -195,7 +195,7 @@ den Funktionsumfang; es wird kein Code und kein Text daraus übernommen.
 
 - O1: Eingefrorene Referenz versionieren? `var/site-audit/` ist nicht
   versioniert; ein `var`-Aufräumen würde sie löschen. Vorschlag: nach dem
-  Einfrieren nach `config/site-audit/reference-<datum>.json` kopieren und
+  Einfrieren nach `reports/site-audit/reference-<datum>.json` kopieren und
   committen (Größe bei KIST prüfen, erwartet wenige MB). **Entschieden:
   ja, wenn < 10 MB.**
 - O2: Doku: kurze `tools/site-audit/README.md` (Befehle,
@@ -389,6 +389,19 @@ lokaler Probelauf, Go-Live-Plan ergänzen; Live-Crawl nur auf Anweisung.
 - Probelauf lokal `crawl test --limit 20`: 20 Seiten, 0 Fehler. Live
   wurde nicht gecrawlt (nur auf Anweisung).
 
+### Nachtrag 2026-12-05 (nach dem ersten Live-Crawl von KIST)
+- Erster Crawl gegen Live (KIST, auf Anweisung): 584 Seiten, 0 Fehler;
+  Vergleich mit lokal: 574 gleich, 10 `ogImage` — 8 nur wegen des
+  `_processed_`-Unterordners (`/b/0/` vs. `/0/5/`), 2 wegen eines neueren
+  Bildes auf Live (Datenstand).
+- Standard-Normalisierung blendet jetzt auch die Unterordner von
+  `_processed_` aus (beide Hash-abhängig; ohne Unterordner wie in älteren
+  TYPO3-Versionen ebenfalls).
+- Eingefrorene Referenzen liegen in `reports/site-audit/` im Projekt-Root
+  (Nutzer: `config/` ist der falsche Ort), nicht im Deploy-Artefakt.
+- JSON wird mit 4 Leerzeichen geschrieben (`.editorconfig`), damit eine
+  versionierte Referenz editorconfig-checker besteht.
+
 # Status
 
 - 2026-12-04: Plan angelegt (Branch `feature/site-audit`).
@@ -400,5 +413,6 @@ lokaler Probelauf, Go-Live-Plan ergänzen; Live-Crawl nur auf Anweisung.
 - 2026-12-05: Task 6 erledigt.
 - 2026-12-05: Task 4 komplett (Extraktor `seo`), 65 Tests grün. Task 7
   freigegeben, wartet auf die Freigabe der Squash-Commit-Message.
-- 2026-12-05: Task 7 in KIST (`feature/site-audit`); offen: Merge nach
-  `kist-escherich` und der erste Crawl gegen Live (beides auf Anweisung).
+- 2026-12-05: Task 7 in KIST, squashed in `kist-escherich` (0c2886d).
+- 2026-12-05: Erster Crawl gegen Live, Referenz vorläufig in
+  `reports/site-audit/reference-2026-12-05.json`.

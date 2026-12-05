@@ -9,9 +9,9 @@ export const SIDES = ['reference', 'test'];
 // Applied before comparing unless "normalizeDefaults" is false.
 export const DEFAULT_NORMALIZE = [
   {
-    pattern: '(/_processed_/(?:[^/"\\s]+/)*[^/"\\s]+_)[0-9a-f]{10}(\\.[a-z0-9]+)',
-    replace: '$1#$2',
-    why: 'TYPO3 adds a hash of the processing configuration to processed file names',
+    pattern: '(/_processed_/)(?:[0-9a-f]/[0-9a-f]/)?([^/"\\s]+_)[0-9a-f]{10}(\\.[a-z0-9]+)',
+    replace: '$1$2#$3',
+    why: 'TYPO3 derives the sub folders and the end of processed file names from a hash of the processing configuration',
   },
   {
     pattern: '(\\.(?:css|js|png|jpe?g|gif|svg|webp|avif|woff2?))\\?\\d+',

@@ -180,7 +180,7 @@ Jeder Server-Schritt nur auf Anweisung des Nutzers (`CLAUDE.md`).
    Danach (Claude, auf Anweisung) die **site-audit-Referenz einfrieren**:
    `ddev site-audit crawl reference` gegen v12 live (gedrosselt, zuerst
    `--limit 20`), `var/site-audit/reference.json` nach
-   `config/site-audit/reference-<datum>.json` kopieren und committen — nach
+   `reports/site-audit/reference-<datum>.json` kopieren und committen — nach
    Schritt 12 ist v12 nicht mehr erreichbar.
 3. **PDFs exportieren** (nur lesend): `cache_ps14_pdf_hash` als TSV und den
    PDF-Ordner mit Datum (`rsync -a`) in ein Verzeichnis außerhalb von
