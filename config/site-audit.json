@@ -1,0 +1,25 @@
+{
+    "sites": [
+        {
+            "id": "kist",
+            "reference": "https://www.kist-escherich.com/",
+            "test": "https://kist-escherich-com-v14.ddev.site/"
+        }
+    ],
+    "sitemaps": true,
+    "follow": {
+        "enabled": true,
+        "maxPages": 2000
+    },
+    "ignore": [
+        "^/typo3/",
+        "^/fileadmin/",
+        "[?&](no_cache|cHash)="
+    ],
+    "normalize": [],
+    "request": {
+        "concurrency": 2,
+        "delay": 250
+    },
+    "output": "var/site-audit"
+}

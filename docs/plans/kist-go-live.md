@@ -115,7 +115,7 @@ Ziele:
 | Dateien und Datenbank passen nicht zusammen | Sync direkt nach dem Pull, beides im Inhaltsstopp |
 | `.htaccess-production` (FcgidWrapper, OPcache) wirkt nicht | Erster Deploy der Produktion vor dem Go-live, Prüfung per CLI und über eine Vorschau (Task 3) |
 | Mailversand (Formulare, Passwort-Reset) fehlt | Mail-Konfiguration in `shared/` (2.11), Testmail vor der Freigabe |
-| Redirects fehlen → 404 bei alten URLs | 2.10 (EXT:redirects), Stichprobe der 676 Redirects und Vergleich der Sitemaps live gegen v14 |
+| Redirects fehlen → 404 bei alten URLs | 2.10 (EXT:redirects), Stichprobe der 676 Redirects und `site-audit` live gegen v14 (fehlende Seiten, geänderte Weiterleitungen) |
 | PDFs werden massenhaft neu erzeugt (Credits) | Import der v12-PDFs vor der Freigabe, Budget, `kist:pdf:status` beobachten |
 | Inhaltsstopp dauert länger als geplant | Zeitmessung im Probelauf, Termin außerhalb der Geschäftszeit, Abbruchkriterium: v12 bleibt live |
 | Suchindex leer | `ke_search:indexing` vor der Freigabe |
@@ -128,8 +128,11 @@ Ziele:
 - **Prüfliste** (Probelauf und Go-live):
   - HTTP 200 aller Seiten aus Haupt-, Meta- und Footer-Navigation (de/en),
     Produkt- und News-Detailseiten, Backend-Login.
-  - Vergleich der Sitemaps (URL-Listen) live gegen v14, Stichprobe der
-    Redirects.
+  - `ddev site-audit` (`config/site-audit.json`, Referenz = v12 live,
+    eingefroren): Status, Weiterleitungen und Head-Daten (Title,
+    Description, Canonical, hreflang, Robots, OG) aller URLs aus Sitemaps
+    und Links live gegen v14; gewollte Abweichungen als `normalize`-Regel
+    mit `why`. Dazu Stichprobe der Redirects.
   - Formulare absenden (Testmail), Newsletter-Anmeldung.
   - Suche, Kontakt-Suche, Produktfilter, PDF-Download (aus der Ablage).
   - `upgrade:list` leer, TYPO3-Log und PDF-Log ohne Fehler.
@@ -163,7 +166,10 @@ Optimierungen, die vor dem Go-live nötig sind, ausgewählt.
 ### Task 4: Probelauf auf Staging
 Ablauf von Task 5, Schritte 2–11, mit `staging-v14` statt `production-v14`
 (Sync `production → staging-v14`, Deploy `staging`), Zeiten notieren,
-Prüfliste abarbeiten, Abnahme durch den Nutzer.
+Prüfliste abarbeiten, Abnahme durch den Nutzer. `site-audit` gegen Staging:
+Test-Basis `https://staging-v14.kist-escherich.com/` (eigene Konfiguration
+oder `--config`), Basic Auth über `SITE_AUDIT_AUTH_TEST` in der lokalen
+`.env` (Nutzer).
 
 ### Task 5: Go-live-Tag
 Jeder Server-Schritt nur auf Anweisung des Nutzers (`CLAUDE.md`).
@@ -171,6 +177,11 @@ Jeder Server-Schritt nur auf Anweisung des Nutzers (`CLAUDE.md`).
 1. **Ankündigen**: Inhaltsstopp ab Uhrzeit X an die Redaktion.
 2. **v12 sperren und sichern** (Nutzer): `typo3conf/LOCK_BACKEND` anlegen;
    Backup von v12-Datenbank und `fileadmin` (bestehende Sicherung).
+   Danach (Claude, auf Anweisung) die **site-audit-Referenz einfrieren**:
+   `ddev site-audit crawl reference` gegen v12 live (gedrosselt, zuerst
+   `--limit 20`), `var/site-audit/reference.json` nach
+   `config/site-audit/reference-<datum>.json` kopieren und committen — nach
+   Schritt 12 ist v12 nicht mehr erreichbar.
 3. **PDFs exportieren** (nur lesend): `cache_ps14_pdf_hash` als TSV und den
    PDF-Ordner mit Datum (`rsync -a`) in ein Verzeichnis außerhalb von
    `releases/`.
@@ -197,7 +208,9 @@ Jeder Server-Schritt nur auf Anweisung des Nutzers (`CLAUDE.md`).
     (Nutzer); `cache:warmup`, danach `crawler:report`.
 12. **Umstellen** (Nutzer, konsoleH): Document Root von
     `www.kist-escherich.com` auf `production-v14/current/public`.
-13. **Prüfen**: Prüfliste gegen `https://www.kist-escherich.com/`. Bei
+13. **Prüfen**: Prüfliste gegen `https://www.kist-escherich.com/`;
+    `site-audit` mit der eingefrorenen Referenz und Test-Basis
+    `https://www.kist-escherich.com/`. Bei
     schweren Fehlern: Document Root zurück auf `production`,
     `LOCK_BACKEND` in v12 entfernen.
 14. **Freigeben**: Redaktion arbeitet in v14. v12 bleibt gesperrt.

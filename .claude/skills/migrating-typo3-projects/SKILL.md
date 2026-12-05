@@ -232,13 +232,17 @@ ddev exec vendor/bin/ps14-migrate
   (scripts and SVGs reduced; random ids, `cHash`, processed image paths and
   ±1 px image heights ignored) and diff per page or per element
   (`id="c<uid>"`). It finds wrong links, missing captions and fallbacks that
-  counts of elements miss. Compare head data (title, canonical, hreflang,
-  meta tags) and the URL lists of every sub-sitemap separately. Compare
+  counts of elements miss. Compare
   inline JSON (e.g. `xna.settings.*` in `<script>`) as parsed data: a list
   that turned into an object breaks the JS without changing the markup.
-  A reusable
-  script is planned (own plan); until then keep the script of the step in
-  `temp/`.
+  A reusable content comparison (Playwright) is planned (own plan); until
+  then keep the script of the step in `temp/`.
+- URLs, status, redirects and head data of all pages: `ddev site-audit`
+  (`tools/site-audit/README.md`, configuration `config/site-audit.json`).
+  Crawl the live site once as reference (only on the user's instruction,
+  throttled, outside business hours) and compare the local or staging
+  site as often as needed (`ddev site-audit run`). Document intended
+  differences as `normalize` rules with `why`.
 - AJAX plugins: send the request the JS sends (form action plus
   `type=<pageType>`, all form fields as multipart POST) to the live page and
   to the new page with the same arguments (several combinations, every
@@ -262,6 +266,11 @@ ddev exec vendor/bin/ps14-migrate
 
 ### 7. Go-live and cleanup
 
+- Before the switch: freeze the site-audit reference of the old live site
+  (`ddev site-audit crawl reference`, then copy
+  `var/site-audit/reference.json` to
+  `config/site-audit/reference-<date>.json` and commit it if < 10 MB) —
+  after the switch the old site cannot be crawled any more.
 - Final run with `ps14-migrate --go-live` (skips `DEV*` SQL).
 - Remove project wizards, `config/migration/` and
   `composer remove --dev ps14/ps14_migration` in one commit.

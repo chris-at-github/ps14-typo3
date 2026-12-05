@@ -49,6 +49,7 @@ set('artifact_excludes', [
     './rector.php',
     './sql',
     './temp',
+    './tools',
     './var',
     './vite.config.js',
 ]);

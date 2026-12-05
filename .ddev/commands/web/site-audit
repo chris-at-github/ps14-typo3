@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+## Description: Crawl a reference and a test site and compare them (tools/site-audit)
+## Usage: site-audit crawl reference|test | compare | run [--site <id>] [--limit <n>] [--config <file>]
+## Example: "ddev site-audit crawl test --limit 20" or "ddev site-audit compare"
+## ExecRaw: true
+
+set -eu
+
+cd /var/www/html
+exec node tools/site-audit/bin/site-audit.js "$@"
