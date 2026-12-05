@@ -1,0 +1,34 @@
+{
+    "sites": [
+        {
+            "id": "main",
+            "reference": "https://www.example.org/",
+            "test": "https://example.ddev.site/"
+        }
+    ],
+    "sitemaps": true,
+    "urlLists": [],
+    "follow": {
+        "enabled": false,
+        "maxPages": 5000
+    },
+    "ignore": [
+        "^/fileadmin/",
+        "^/typo3/",
+        "[?&](no_cache|cHash)="
+    ],
+    "normalize": [
+        {
+            "field": "robots",
+            "side": "test",
+            "pattern": "^noindex,\\s*nofollow$",
+            "replace": "index,follow",
+            "why": "the local system is not meant to be indexed"
+        }
+    ],
+    "request": {
+        "concurrency": 2,
+        "delay": 250
+    },
+    "output": "var/site-audit"
+}

@@ -13,7 +13,7 @@ export default [
     },
   },
   {
-    files: ['*.js', 'build/**/*.js'],
+    files: ['*.js', 'build/**/*.js', 'tools/**/*.js'],
     languageOptions: {
       globals: globals.node,
     },
