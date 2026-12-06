@@ -16,6 +16,11 @@ Selektoren betroffen sind, legen die Komponenten-Spezifikationen fest.
 - Falls es im Design keine Definition gibt, definiere einen eigenen,
   sinnvollen Hover-Style mit deutlich sichtbarer Änderung.
 - Achte auf ausreichend Kontrast zwischen Hintergrund und Text.
+- Elemente ohne eigenen Hintergrund (transparent, z. B. Navigationslinks,
+  Outline-Buttons, interaktive Badges) erhalten bei Hover
+  `var(--theme-subtle)` als Hintergrund, nicht `--theme-neutral`.
+  Gefüllte Elemente wechseln von `--theme-neutral` auf
+  `--theme-neutral-active`.
 - Setze bei Hover und Fokus nur Eigenschaften, die sich gegenüber dem
   initialen Zustand ändern.
 
@@ -28,7 +33,7 @@ Selektoren betroffen sind, legen die Komponenten-Spezifikationen fest.
 - Übernimm für den Fokus-Style die vollständige Definition aus dem
   Hover-Style.
 - Füge zusätzlich einen sinnvollen Outline-Style mit ausreichend Kontrast
-  hinzu (`var(--color-focus-outline)`).
+  hinzu (`var(--theme-outline)`).
 - Setze die Outline nur in Komponenten, die einen Fokus erhalten können, nicht
   global.
 

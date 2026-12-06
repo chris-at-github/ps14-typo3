@@ -86,44 +86,27 @@ Definiert in `layout/_section.scss`:
 
 ### Farben und Theme
 
-Theme-Modifier:
+Eine Section erhält ihr Farb-Theme über das Attribut `data-theme`
+(`default`, `muted`, `dark`), nicht über Klassen:
 
-```scss
-.section--theme-primary {
-    --color-theme-background: var(--color-...);
-    --color-theme-font: var(--color-...);
-
-    background-color: var(--color-theme-background);
-}
-```
-
-Ein gemeinsamer Selektor außerhalb des `.section`-Blocks setzt `color` für
-alle Theme-Modifier automatisch:
-
-```scss
-[class*="section--theme-"] {
-    color: var(--color-theme-font);
-}
+```html
+<section class="section section--outer" data-theme="dark">
+    <div class="section__inner">
+        <!-- html -->
+    </div>
+</section>
 ```
 
 Regeln:
 
-- Farbregeln werden per Modifier `.section--theme-<name>` definiert.
-- **Verwende, falls definiert, die CSS Custom Properties** aus
-  `bootstrap/_root.scss` für die Farbanpassung.
-- **Überschreibe innerhalb des Theme-Modifiers die CSS Custom Properties**,
-  statt Unterelemente direkt zu selektieren.
-- Definiere pro Theme immer diese beiden semantischen Tokens:
-  - `--color-theme-background` → Hintergrundfarbe der Section
-  - `--color-theme-font` → Textfarbe (Überschriften, Fließtext, Icons)
-- Setze `background-color: var(--color-theme-background)` direkt im
-  Theme-Modifier.
-- `color: var(--color-theme-font)` wird **nicht** im Modifier gesetzt, sondern
-  greift automatisch über den gemeinsamen `[class*="section--theme-"]`-Selektor.
-- Überschreibe **keine** globalen Basis-Variablen (z. B. die neutrale
-  Farbpalette) innerhalb eines Theme-Modifiers — verwende stattdessen die
-  semantischen Theme-Tokens.
-- Optional: `--color-primary` → Linkfarbe, Akzentfarbe.
+- Die Themes sind in `bootstrap/_root.scss` definiert. Der Selektor
+  `[data-theme]` setzt `background` und `color` automatisch; alles darin
+  übernimmt die `--theme-*` Variablen, auch Komponenten.
+- Selektiere keine Unterelemente, um Farben anzupassen, und setze in der
+  Section keine Palettenfarben (`--color-*`).
+- Ein neues Theme legst du in `bootstrap/_root.scss` an (Mixin
+  `theme-<name>` und Selektor `[data-theme="<name>"]`, siehe
+  [scss.md](scss.md)) — nur nach Rückfrage.
 
 ## Modul
 
@@ -134,9 +117,9 @@ Regeln:
   `modules/_feature-cards.scss`).
 - Das Padding der Module auf dem Root-Level ist bereits über `section__inner`
   definiert.
-- Die Grundfarben für Hintergrund (`--color-theme-background`) und Schrift
-  (`--color-theme-font`) sind bereits über die Section definiert. Definiere sie
-  im Modul nur, falls sie abweichen.
+- Die Grundfarben für Hintergrund (`--theme-background`) und Schrift
+  (`--theme-text`) kommen bereits aus dem Theme der Section. Setze sie im
+  Modul nicht neu.
 
 ### Komponenten in Modulen
 

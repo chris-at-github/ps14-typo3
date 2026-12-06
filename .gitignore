@@ -32,3 +32,6 @@
 /.env
 /.env.local
 /.env.*.local
+
+# Exporte aus Claude Design (nicht versioniert)
+/docs/briefing/**/export/
