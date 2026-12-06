@@ -3,11 +3,11 @@
   * Copyright 2011-2021 The Bootstrap Authors (https://github.com/twbs/bootstrap/graphs/contributors)
   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
   */
+// KIST: only the global branch of the UMD wrapper. The Vite build treats UMD files as CommonJS modules, and
+// that branch needs a module loader the browser does not have.
 (function (global, factory) {
-  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
-  typeof define === 'function' && define.amd ? define(factory) :
-  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.EventHandler = factory());
-}(this, (function () { 'use strict';
+  global.EventHandler = factory();
+}(globalThis, (function () { 'use strict';
 
   /**
    * --------------------------------------------------------------------------
