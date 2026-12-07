@@ -130,7 +130,7 @@ $stylesheet-context: 'screen' !default;
 
     ul {
         display: flex;
-        margin: rem(0 - 5px);
+        margin: 0 rem(-5px);
         padding: 0;
         list-style: none;
     }

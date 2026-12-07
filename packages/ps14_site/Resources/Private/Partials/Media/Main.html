@@ -17,7 +17,9 @@
                 </f:else>
             </f:if>
 
-            <f:render section="Caption" arguments="{file: file, settings: settings}" />
+            <f:if condition="!{hideCaption}">
+                <f:render section="Caption" arguments="{file: file, settings: settings}" />
+            </f:if>
         </div>
     </f:section>
 

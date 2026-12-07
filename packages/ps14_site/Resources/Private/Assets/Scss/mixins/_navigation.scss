@@ -227,7 +227,7 @@
                     }
 
                     ul {
-                        margin: rem(15px - 10px 0 - 10px);
+                        margin: rem(15px) rem(-10px) 0;
                         padding: 0;
                     }
 
@@ -325,7 +325,7 @@
                     display: grid;
                     gap: 0 20px;
                     grid-template-columns: 1fr 1fr;
-                    margin: rem(0 - 10px);
+                    margin: 0 rem(-10px);
                     padding: rem(0 0 20px 0);
                 }
             }
