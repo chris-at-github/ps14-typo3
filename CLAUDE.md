@@ -39,7 +39,7 @@ The following commands are explicitly allowed (no confirmation needed):
 | `ddev exec npm run lint` | Alle Linter ausführen (Stylelint, ESLint, editorconfig-checker, PHP-CS-Fixer, PHPStan) |
 | `ddev exec npm run lint:*` | Einzelne Linter ausführen bzw. automatisch fixen (z. B. `lint:php`, `lint:js-fix`, `lint:fix`) |
 | `ddev typo3 crawler:*` | Crawler lokal (`crawler:sync`, `crawler:invalidate`, `crawler:run`, `crawler:report`) |
-| `ddev site-audit …` | Referenz/Test crawlen und vergleichen (`tools/site-audit`); Crawl gegen Live nur auf Anweisung |
+| `ddev site-audit …` | Referenz/Test crawlen, Screenshots aufnehmen und vergleichen (`tools/site-audit`, inkl. `shoot`/`visual`); Crawl und Screenshots gegen Live nur auf Anweisung |
 | `ddev exec npm run test:site-audit` | Tests von `tools/site-audit` (`node:test`) |
 
 ## Scripts

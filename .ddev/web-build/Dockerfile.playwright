@@ -1,0 +1,6 @@
+# Chromium for the visual comparison of site-audit (tools/site-audit).
+# Keep the version equal to "playwright" in package.json (pinned exactly),
+# otherwise Playwright does not find its browser.
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
+RUN npx -y playwright@1.65.2 install --with-deps --only-shell chromium \
+    && chmod -R a+rX /opt/ms-playwright

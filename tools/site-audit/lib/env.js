@@ -6,16 +6,17 @@ import { parseEnv } from 'node:util';
 export const authVariable = (side) => `SITE_AUDIT_AUTH_${side.toUpperCase()}`;
 
 /**
- * HTTP Basic Auth header value for a side, or null.
+ * HTTP Basic Auth credentials of a side, or null.
  *
  * Read from the environment, else from the project's .env (gitignored). Only the SITE_AUDIT_AUTH_* keys are taken
- * from the file; nothing else of it is used. The value is never logged or written to a snapshot.
+ * from the file; nothing else of it is used. The values are never logged or written to a snapshot.
  *
  * @param {'reference'|'test'} side
  * @param {string} root project root
  * @param {NodeJS.ProcessEnv} env
+ * @returns {{username: string, password: string}|null}
  */
-export function basicAuth(side, root, env = process.env) {
+export function basicCredentials(side, root, env = process.env) {
   const name = authVariable(side);
   let value = env[name];
   if (value === undefined) {
@@ -27,8 +28,17 @@ export function basicAuth(side, root, env = process.env) {
   if (value === undefined || value === '') {
     return null;
   }
-  if (!value.includes(':')) {
+  const colon = value.indexOf(':');
+  if (colon < 0) {
     throw new Error(`${name}: "user:password" expected`);
   }
-  return `Basic ${Buffer.from(value).toString('base64')}`;
+  return { username: value.slice(0, colon), password: value.slice(colon + 1) };
+}
+
+/**
+ * HTTP Basic Auth header value of a side, or null (see basicCredentials()).
+ */
+export function basicAuth(side, root, env = process.env) {
+  const credentials = basicCredentials(side, root, env);
+  return credentials ? `Basic ${Buffer.from(`${credentials.username}:${credentials.password}`).toString('base64')}` : null;
 }

@@ -30,5 +30,35 @@
         "concurrency": 2,
         "delay": 250
     },
-    "output": "var/site-audit"
+    "output": "var/site-audit",
+    "visual": {
+        "hide": [
+            ".cookie-banner"
+        ],
+        "mask": [
+            ".news-item__date"
+        ],
+        "scenarios": {
+            "menu-open": {
+                "viewports": [
+                    "mobile"
+                ],
+                "steps": [
+                    {
+                        "click": ".offcanvas-toggle"
+                    }
+                ],
+                "target": "viewport"
+            }
+        },
+        "pages": [
+            "/de/",
+            {
+                "path": "/de/kontakt/",
+                "scenarios": [
+                    "menu-open"
+                ]
+            }
+        ]
+    }
 }

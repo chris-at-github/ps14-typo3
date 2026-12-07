@@ -11,6 +11,10 @@ Vergleich läuft ohne neue Anfragen auf den gespeicherten Daten. Das
 Werkzeug spricht nur HTTP und funktioniert mit jedem CMS und jeder
 Version als Referenz.
 
+Zusätzlich vergleicht es das Aussehen: Screenshots derselben Seiten
+beider Seiten, Pixel für Pixel, auch mit geöffneten JS-Elementen
+(siehe [Visueller Vergleich](#visueller-vergleich)).
+
 ## Ablauf
 
 ```bash
@@ -129,10 +133,148 @@ den Host der jeweiligen Seite.
 Felder werden nur verglichen, wenn Status und Weiterleitung auf beiden
 Seiten gleich sind; eine neue Weiterleitung erscheint als solche.
 
+## Visueller Vergleich
+
+Screenshots mit Chromium (Playwright) von Referenz und Test, Vergleich
+mit `pixelmatch`. Gleicher Aufbau wie der Crawl: aufnehmen, einfrieren,
+beliebig oft vergleichen.
+
+```bash
+ddev site-audit shoot reference   # Referenz aufnehmen (einmal, einfrieren)
+ddev site-audit shoot test        # Test aufnehmen
+ddev site-audit visual            # vergleichen, Bericht schreiben
+ddev site-audit visual run        # shoot test + visual
+```
+
+| Option | Bedeutung |
+|---|---|
+| `--all` | alle HTML-Seiten (200, ohne Weiterleitung) aus dem Referenz-Schnappschuss von `crawl reference` statt `visual.pages` — Volllauf, am besten mit `--viewport desktop` |
+| `--page <pfad>` | nur diese Seite (auch eine nicht gelistete), ergänzt die früheren Aufnahmen |
+| `--viewport <name>` | nur diese Auflösung, ergänzt die früheren Aufnahmen |
+| `--limit <n>` | höchstens n Seiten je Site |
+
+Beide Seiten im selben Container aufnehmen: gleiche Browser-Version und
+Schriften, nur echte Unterschiede bleiben übrig. Der Bericht warnt, wenn
+die Browser-Versionen von Referenz und Test abweichen (z. B. eine alte,
+eingefrorene Referenz nach einem Playwright-Update).
+
+Chromium steckt im DDEV-Web-Image (`.ddev/web-build/Dockerfile.playwright`,
+Headless-Shell). Die Version von `playwright` ist in `package.json`
+exakt gepinnt und muss zur Version im Dockerfile passen; nach einer
+Änderung `ddev restart`. Zertifikate lokaler `*.ddev.site`-Adressen
+werden nicht geprüft (Chromium kennt die DDEV-CA nicht), alle anderen
+schon.
+
+### Konfiguration `visual`
+
+Abschnitt in `config/site-audit.json` (Beispiel in
+[`site-audit.example.json`](site-audit.example.json)). Sites,
+Zugangsdaten, `ignore`, `request.delay`, `request.userAgent` und `output`
+gelten wie beim Crawl.
+
+| Schlüssel | Bedeutung |
+|---|---|
+| `pages` | Seiten: Pfad (`"/de/"`) oder `{path, viewports, hide, mask, scenarios}` |
+| `viewports` | `{name: {width, height}}`, Standard `mobile` 375×812, `tablet` 768×1024, `desktop` 1440×900 |
+| `maxHeight` | höchste Aufnahme in px (20000), darüber abgeschnitten |
+| `hide` | Selektoren, die auf allen Seiten unsichtbar werden (`visibility: hidden`, Platz bleibt), z. B. Cookie-Banner, Videos |
+| `hideDefaults` | `video` und `iframe` immer ausblenden (Standard `true`) |
+| `mask` | Selektoren, die auf allen Seiten magenta abgedeckt werden, z. B. Datum, Slider |
+| `cookies` | `[{name, value}]`, vor dem Aufruf gesetzt (z. B. Consent) |
+| `scenarios` | JS-Zustände, siehe unten |
+| `threshold` | Farbabstand, ab dem ein Pixel als anders gilt (0.1) |
+| `maxDiffRatio` | Anteil abweichender Pixel, bis zu dem eine Aufnahme gleich ist (0.001 = 0,1 %) |
+| `concurrency` | gleichzeitige Seiten (1) |
+| `timeout` | ms je Seite (30000) |
+| `settle` | ms Pause vor der Aufnahme (500) |
+
+Ein Selektor ist ein String für beide Seiten oder `{"reference": …,
+"test": …}`, wenn sich das Markup unterscheidet (Migration).
+
+`hide` oder `mask`? Eine Maske wird über alles gezeichnet, auch über ein
+Menü oder Overlay, das darüber liegt (Off-Canvas, Flyout über einem
+Hero-Video). Elemente, die verdeckt werden können, daher ausblenden;
+maskieren nur, was sichtbar bleiben soll und sich von selbst ändert.
+
+Vor jeder Aufnahme: Übergänge aus, CSS-Animationen angehalten,
+`prefers-reduced-motion`, Lazy-Bilder geladen (Seite durchgescrollt),
+Warten auf Schriften, Bilder und Netzwerkruhe.
+
+### Szenarien
+
+Zustände nach Klicks (Akkordeon, Off-Canvas, Dropdown, Tabs, Lightbox):
+
+```json
+"scenarios": {
+    "menu-open": {
+        "viewports": ["mobile"],
+        "steps": [{ "click": { "reference": ".navbar-toggler", "test": ".offcanvas-toggle" } }],
+        "target": "viewport"
+    },
+    "accordion-open": {
+        "steps": [{ "click": ".accordion__button" }, { "wait": 200 }],
+        "target": ".accordion"
+    }
+},
+"pages": [{ "path": "/de/module/akkordeon/", "scenarios": ["accordion-open", "menu-open"] }]
+```
+
+- Schritte: `click`, `hover`, `waitFor` (bis sichtbar), `scroll` (in den
+  Viewport) mit Selektor; `press` mit Tastenname (`"Escape"`); `wait` mit
+  ms. Es zählt jeweils das erste passende Element.
+- Ziel: `page` (ganze Seite, Standard), `viewport` (sichtbarer Bereich,
+  z. B. für Off-Canvas) oder ein Selektor (nur dieses Element).
+- Ein Szenario läuft zusätzlich zur normalen Aufnahme, in den Viewports
+  der Seite, die es mit `viewports` zulässt.
+- Scheitert ein Schritt, ist nur diese Aufnahme ein Fehler
+  (`step 2 (click .x): …`).
+
+### Ablage und Bericht
+
+`<output>/visual/`:
+
+| Pfad | Inhalt |
+|---|---|
+| `reference.json`, `test.json` | Manifest: Browser-Version, je Aufnahme URL, Status, Größe, Fehler |
+| `reference/`, `test/` | `<site>/<viewport>/<pfad>-<hash>[--<szenario>].png` |
+| `diff/` | Diff-Bilder der Abweichungen (abweichende Pixel rot) |
+| `report.html` | Referenz, Test und Diff nebeneinander, Filter nach Kategorie, Viewport, Site, Pfad |
+| `report.md`, `report.json` | Übersicht bzw. alle Daten |
+
+| Kategorie | Bedeutung |
+|---|---|
+| Error | Aufnahme fehlgeschlagen (Laden, Szenario-Schritt) oder Breiten verschieden |
+| Status differs | HTTP-Status verschieden (z. B. 200 → 404) |
+| Height differs | Seitenhöhe verschieden; Pixel über die gemeinsame Höhe verglichen |
+| Pixels differ | mehr als `maxDiffRatio` der Pixel anders |
+| One side only | nur auf einer Seite aufgenommen (z. B. `--limit`), nicht offen |
+| Matched | gleich im Rahmen der Toleranz |
+
+Exit-Code wie bei `compare`. Ein neuer Lauf schreibt die Bilder erst in
+ein temporäres Verzeichnis; bricht er ab, bleiben Bilder und Manifest des
+letzten Laufs stehen. `--page` und `--viewport` ergänzen die früheren
+Aufnahmen, jeder andere Lauf ersetzt sie.
+
+Die Bilder kommen nicht ins Git (bei 50 Seiten × 3 Auflösungen einige
+100 MB). Eine eingefrorene Referenz zum Aufbewahren als Ganzes kopieren
+(`visual/reference.json` und `visual/reference/`), z. B. nach
+`temp/site-audit/visual-reference-<datum>/`.
+
+### Einsatz
+
+- **Migration**: Referenz = alte Live-Seite, Test = lokal oder Staging.
+  Datenstand vorher angleichen; Selektoren je Seite für Szenarien,
+  `hide` und `mask`.
+- **Release**: zweite Konfiguration (z. B.
+  `config/site-audit-release.json`, Referenz = Staging vor dem Deploy,
+  Test = Staging danach), Aufruf mit `--config`.
+- Aufnahmen gegen Live wie der Crawl: gedrosselt (`concurrency` 1,
+  `request.delay`), zuerst `--limit`.
+
 ## Entwicklung
 
 ```bash
-ddev exec npm run test:site-audit   # node:test, lokale HTTP-Server
+ddev exec npm run test:site-audit   # node:test, lokale HTTP-Server, Chromium (im Container)
 ddev exec npm run lint
 ```
 
@@ -145,8 +287,11 @@ ddev exec npm run lint
 | `lib/discover/` | `robots.txt`, Sitemaps, URL-Listen |
 | `lib/fetch/` | HTTP-Client mit Drosselung, Retry, Abbruch |
 | `lib/extract/` | Extraktoren (Fakten aus einer Seite) |
-| `lib/analyse/` | Auswertungen (`compare`) |
+| `lib/analyse/` | Auswertungen (`compare`, `visual`) |
 | `lib/report/` | Ausgabeformate |
+| `lib/shoot.js` | Ablauf der Aufnahmen je Site, Manifest |
+| `lib/browser/` | Chromium (Playwright), Stabilisierung, Szenario-Schritte |
+| `lib/visual/` | Konfiguration `visual` |
 
 Ein neuer Extraktor ist ein Objekt
 `{name, fields, extract({html, headers, url}) => {fields, links}}` in
