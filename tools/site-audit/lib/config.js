@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { isAbsolute, resolve } from 'node:path';
 import { VERSION } from './version.js';
+import { parseVisual } from './visual/config.js';
 
 export const DEFAULT_CONFIG_FILE = 'config/site-audit.json';
 
@@ -37,6 +38,7 @@ const DEFAULTS = {
     abortAfterBlocked: 20,
   },
   output: 'var/site-audit',
+  visual: null,
 };
 
 const TOP_LEVEL_KEYS = ['sites', ...Object.keys(DEFAULTS)];
@@ -269,6 +271,7 @@ export function parseConfig(raw, { root, file = DEFAULT_CONFIG_FILE }) {
     fields,
     request: request(value('request'), problems),
     output: isNonEmptyString(value('output')) ? resolve(root, value('output')) : null,
+    visual: parseVisual(raw.visual, problems),
   };
 
   if (problems.length) {

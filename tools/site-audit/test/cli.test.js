@@ -32,6 +32,27 @@ describe('parseArguments', () => {
     assert.equal(parseArguments(['crawl', 'test', '--limit', '20']).options.limit, 20);
   });
 
+  it('parses the screenshot options', () => {
+    assert.deepEqual(parseArguments(['shoot', 'test', '--page', '/de/', '--viewport', 'mobile']).options, {
+      config: 'config/site-audit.json',
+      page: '/de/',
+      viewport: 'mobile',
+    });
+    assert.equal(parseArguments(['shoot', 'reference', '--all', '--limit', '5']).options.all, true);
+    assert.throws(() => parseArguments(['crawl', 'test', '--all']), /--all: only for shoot and visual run/);
+    assert.equal(parseArguments(['visual']).command, 'visual');
+    assert.deepEqual(parseArguments(['visual', 'run', '--viewport', 'mobile']), {
+      command: 'visual run',
+      side: null,
+      options: { config: 'config/site-audit.json', viewport: 'mobile' },
+    });
+    assert.throws(() => parseArguments(['visual', '--page', '/de/']), /--page: only for shoot and visual run/);
+    assert.throws(() => parseArguments(['visual', 'test']), /unexpected argument "test"/);
+    assert.throws(() => parseArguments(['shoot', 'test', '--page', 'de/']), /--page: path with a leading slash/);
+    assert.throws(() => parseArguments(['shoot', 'test', '--page', '/de/', '--all']), /exclude each other/);
+    assert.throws(() => parseArguments(['shoot']), /side "reference" or "test" expected/);
+  });
+
   it('rejects wrong input', () => {
     const cases = [
       [[], /command missing/],

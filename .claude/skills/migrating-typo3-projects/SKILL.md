@@ -235,8 +235,8 @@ ddev exec vendor/bin/ps14-migrate
   counts of elements miss. Compare
   inline JSON (e.g. `xna.settings.*` in `<script>`) as parsed data: a list
   that turned into an object breaks the JS without changing the markup.
-  A reusable content comparison (Playwright) is planned (own plan); until
-  then keep the script of the step in `temp/`.
+  A reusable markup comparison is not part of `site-audit` yet; keep the
+  script of the step in `temp/`.
 - URLs, status, redirects and head data of all pages: `ddev site-audit`
   (`tools/site-audit/README.md`, configuration `config/site-audit.json`).
   Crawl the live site once as reference (only on the user's instruction,
@@ -257,8 +257,15 @@ ddev exec vendor/bin/ps14-migrate
   filters, detail, canonical, hreflang, sitemap) and the translation
   (`SELECT`). Delete the test records afterwards. It finds sync and
   relation errors that a comparison of existing data cannot show.
-- Browser check by the user (layout, JS); later visual regression with
-  Playwright.
+- Look: `ddev site-audit shoot reference|test` and `ddev site-audit visual`
+  (screenshots per viewport with Playwright, pixel diff, `report.html`
+  side by side). List representative pages in `visual.pages` (home page,
+  one page per page type, the module example pages, every language); use
+  `--all --viewport desktop` once for outliers. Capture JS states
+  (off-canvas, accordion, dropdown) as `scenarios`; selectors per side
+  (`{reference, test}`) where the old markup differs. Mask what changes by
+  itself (dates, sliders, maps). Screenshots of the live site only on the
+  user's instruction. Then the browser check by the user (layout, JS).
 - Data that only lives in `cache_*` tables (e.g. hashes of generated files)
   is missing in the dump (`prod-db-dump.php`): export it separately before
   the go-live. Files under `var/` are not shared by the Deployer deploy —
@@ -269,8 +276,11 @@ ddev exec vendor/bin/ps14-migrate
 - Before the switch: freeze the site-audit reference of the old live site
   (`ddev site-audit crawl reference`, then copy
   `var/site-audit/reference.json` to
-  `reports/site-audit/reference-<date>.json` and commit it if < 10 MB) —
-  after the switch the old site cannot be crawled any more.
+  `reports/site-audit/reference-<date>.json` and commit it if < 10 MB) and
+  the screenshots (`ddev site-audit shoot reference`, copy
+  `var/site-audit/visual/reference.json` and `reference/` to
+  `temp/site-audit/`, not into git) — after the switch the old site cannot
+  be crawled any more.
 - Final run with `ps14-migrate --go-live` (skips `DEV*` SQL).
 - Remove project wizards, `config/migration/` and
   `composer remove --dev ps14/ps14_migration` in one commit.

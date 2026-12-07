@@ -1,0 +1,165 @@
+{
+    "sites": [
+        {
+            "id": "kist",
+            "reference": "https://staging-v14.kist-escherich.com/",
+            "test": "https://staging-v14.kist-escherich.com/"
+        }
+    ],
+    "sitemaps": true,
+    "follow": {
+        "enabled": true,
+        "maxPages": 2000
+    },
+    "ignore": [
+        "^/typo3/",
+        "^/fileadmin/",
+        "[?&](no_cache|cHash)="
+    ],
+    "normalize": [
+        {
+            "field": "robots",
+            "pattern": "^noindex,\\s*nofollow$",
+            "replace": "index,follow",
+            "why": "staging is not meant to be indexed"
+        }
+    ],
+    "request": {
+        "concurrency": 2,
+        "delay": 250
+    },
+    "output": "var/site-audit-release",
+    "visual": {
+        "scenarios": {
+            "offcanvas-open": {
+                "viewports": [
+                    "mobile"
+                ],
+                "steps": [
+                    {
+                        "click": ".hamburger"
+                    },
+                    {
+                        "wait": 300
+                    }
+                ],
+                "target": "viewport"
+            },
+            "mainmenu-products": {
+                "viewports": [
+                    "desktop"
+                ],
+                "steps": [
+                    {
+                        "hover": ".main-navigation > ul > li:first-child > .navigation-item"
+                    },
+                    {
+                        "wait": 300
+                    }
+                ],
+                "target": "viewport"
+            },
+            "search-open": {
+                "viewports": [
+                    "desktop"
+                ],
+                "steps": [
+                    {
+                        "click": ".search-widget--link"
+                    },
+                    {
+                        "wait": 300
+                    }
+                ],
+                "target": "viewport"
+            },
+            "product-accordion-open": {
+                "steps": [
+                    {
+                        "click": "[data-bs-target=\"#product--technical-data-container\"]"
+                    },
+                    {
+                        "click": "[data-bs-target=\"#product--technical-drawings-container\"]"
+                    },
+                    {
+                        "click": "[data-bs-target=\"#product--downloads-container\"]"
+                    },
+                    {
+                        "wait": 300
+                    }
+                ],
+                "target": ".product--accordion"
+            },
+            "product-tab-second": {
+                "steps": [
+                    {
+                        "click": "[data-bs-target=\"#product--technical-drawings-container\"]"
+                    },
+                    {
+                        "click": "[data-bs-toggle=\"tab\"][aria-selected=\"false\"]"
+                    },
+                    {
+                        "wait": 300
+                    }
+                ],
+                "target": ".product--accordion"
+            }
+        },
+        "pages": [
+            {
+                "path": "/de/",
+                "scenarios": [
+                    "offcanvas-open",
+                    "mainmenu-products",
+                    "search-open"
+                ]
+            },
+            "/de/produkte",
+            "/de/produkte/reinigung",
+            "/de/produkte/reinigung/reinigung-2d-bauteile",
+            {
+                "path": "/de/produkte/reinigung/reinigung-2d-bauteile/taifun-clean-015",
+                "scenarios": [
+                    "product-accordion-open",
+                    "product-tab-second"
+                ]
+            },
+            "/de/technologien",
+            "/de/technologien/elektrostatik",
+            "/de/technologien/reinigung/crossjet",
+            "/de/branchenloesungen",
+            "/de/branchenloesungen/e-mobility",
+            "/de/branchenloesungen/e-mobility/reinigung-von-batteriefolien",
+            "/de/unternehmen",
+            "/de/unternehmen/ueber-kist-escherich",
+            "/de/unternehmen/tech-center",
+            "/de/unternehmen/karriere",
+            "/de/unternehmen/karriere/stellenangebote",
+            "/de/unternehmen/messen-events",
+            "/de/unternehmen/news-presse",
+            "/de/unternehmen/news-presse/meldung/hyjoin-neue-eigenstaendigkeit-fuer-innovative-verbindungstechnologien",
+            "/de/kontakt",
+            "/de/service-support",
+            "/de/suche",
+            "/de/newsletter",
+            "/de/impressum",
+            "/de/datenschutz",
+            {
+                "path": "/en/",
+                "scenarios": [
+                    "offcanvas-open"
+                ]
+            },
+            {
+                "path": "/en/products/static-control/systems-for-static-control/smart-ion-121",
+                "scenarios": [
+                    "product-accordion-open"
+                ]
+            },
+            "/en/industry-solutions/e-mobility",
+            "/en/company/news-press/message/successful-premier-kist-escherich-at-the-battery-show-europe-2024",
+            "/en/contact",
+            "/en/search"
+        ]
+    }
+}

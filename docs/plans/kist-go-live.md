@@ -133,6 +133,11 @@ Ziele:
     Description, Canonical, hreflang, Robots, OG) aller URLs aus Sitemaps
     und Links live gegen v14; gewollte Abweichungen als `normalize`-Regel
     mit `why`. Dazu Stichprobe der Redirects.
+  - `ddev site-audit shoot`/`visual` (Abschnitt `visual` in
+    `config/site-audit.json`): Screenshots von 31 repräsentativen Seiten
+    (de/en) in 3 Auflösungen plus Szenarien (Off-Canvas, Hauptmenü-Flyout,
+    Suche, Produkt-Akkordeon/Tabs), v12 live gegen v14; Bericht
+    `var/site-audit/visual/report.html`.
   - Formulare absenden (Testmail), Newsletter-Anmeldung.
   - Suche, Kontakt-Suche, Produktfilter, PDF-Download (aus der Ablage).
   - `upgrade:list` leer, TYPO3-Log und PDF-Log ohne Fehler.
@@ -170,6 +175,11 @@ Prüfliste abarbeiten, Abnahme durch den Nutzer. `site-audit` gegen Staging:
 Test-Basis `https://staging-v14.kist-escherich.com/` (eigene Konfiguration
 oder `--config`), Basic Auth über `SITE_AUDIT_AUTH_TEST` in der lokalen
 `.env` (Nutzer).
+Für Releases nach dem Go-live: `config/site-audit-release.json` (Referenz
+und Test = Staging): vor dem Deploy `ddev site-audit shoot reference
+--config config/site-audit-release.json`, nach dem Deploy `visual run`
+mit derselben Konfiguration (Basic Auth über `SITE_AUDIT_AUTH_REFERENCE`
+und `SITE_AUDIT_AUTH_TEST`).
 
 ### Task 5: Go-live-Tag
 Jeder Server-Schritt nur auf Anweisung des Nutzers (`CLAUDE.md`).
@@ -180,8 +190,11 @@ Jeder Server-Schritt nur auf Anweisung des Nutzers (`CLAUDE.md`).
    Danach (Claude, auf Anweisung) die **site-audit-Referenz einfrieren**:
    `ddev site-audit crawl reference` gegen v12 live (gedrosselt, zuerst
    `--limit 20`), `var/site-audit/reference.json` nach
-   `reports/site-audit/reference-<datum>.json` kopieren und committen — nach
-   Schritt 12 ist v12 nicht mehr erreichbar.
+   `reports/site-audit/reference-<datum>.json` kopieren und committen;
+   ebenso die **Screenshot-Referenz**: `ddev site-audit shoot reference`
+   (zuerst `--limit 2`), `var/site-audit/visual/reference.json` und
+   `reference/` nach `temp/site-audit/visual-reference-<datum>/` kopieren
+   (nicht ins Git) — nach Schritt 12 ist v12 nicht mehr erreichbar.
 3. **PDFs exportieren** (nur lesend): `cache_ps14_pdf_hash` als TSV und den
    PDF-Ordner mit Datum (`rsync -a`) in ein Verzeichnis außerhalb von
    `releases/`.
@@ -210,7 +223,7 @@ Jeder Server-Schritt nur auf Anweisung des Nutzers (`CLAUDE.md`).
     `www.kist-escherich.com` auf `production-v14/current/public`.
 13. **Prüfen**: Prüfliste gegen `https://www.kist-escherich.com/`;
     `site-audit` mit der eingefrorenen Referenz und Test-Basis
-    `https://www.kist-escherich.com/`. Bei
+    `https://www.kist-escherich.com/` (`run` und `visual run`). Bei
     schweren Fehlern: Document Root zurück auf `production`,
     `LOCK_BACKEND` in v12 entfernen.
 14. **Freigeben**: Redaktion arbeitet in v14. v12 bleibt gesperrt.
