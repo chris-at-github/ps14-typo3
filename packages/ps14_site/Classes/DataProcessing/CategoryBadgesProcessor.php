@@ -7,13 +7,15 @@ namespace Ps14\Site\DataProcessing;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\ParameterType;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 use TYPO3\CMS\Frontend\ContentObject\DataProcessorInterface;
 
 /**
  * Kategorien einer Seite als Badges (Teaser): nur Kategorien, deren Elternkategorie in "parentCategories" steht.
- * Ersetzt Page::getBadges() aus dem v12-Plugin ps14_teaser.
+ * Die Titel werden in die Sprache der Seite übersetzt; Kategorien ohne Übersetzung entfallen wie Datensätze ohne
+ * Overlay. Ersetzt Page::getBadges() aus dem v12-Plugin ps14_teaser.
  *
  * Beispiel (als Unter-Processor eines Menues):
  *   50 = Ps14\Site\DataProcessing\CategoryBadgesProcessor
@@ -54,8 +56,8 @@ final readonly class CategoryBadgesProcessor implements DataProcessorInterface
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable('sys_category');
 
-        return $queryBuilder
-            ->select('category.uid', 'category.title')
+        $rows = $queryBuilder
+            ->select('category.*')
             ->from('sys_category', 'category')
             ->join(
                 'category',
@@ -72,5 +74,17 @@ final readonly class CategoryBadgesProcessor implements DataProcessorInterface
             ->orderBy('mm.sorting_foreign')
             ->executeQuery()
             ->fetchAllAssociative();
+
+        // Relationen zeigen auf die Kategorie der Standardsprache, der Titel kommt aus dem Overlay der aktuellen Sprache
+        $pageRepository = GeneralUtility::makeInstance(PageRepository::class);
+        $badges = [];
+        foreach ($rows as $row) {
+            $overlay = $pageRepository->getLanguageOverlay('sys_category', $row);
+            if ($overlay !== null) {
+                $badges[] = ['uid' => (int)$row['uid'], 'title' => (string)$overlay['title']];
+            }
+        }
+
+        return $badges;
     }
 }
