@@ -7,3 +7,5 @@ dependencies:
   - foundation/settings
   - ps14/container
   - ps14/menu
+  - ps14/modules
+  - ps14/prototype
