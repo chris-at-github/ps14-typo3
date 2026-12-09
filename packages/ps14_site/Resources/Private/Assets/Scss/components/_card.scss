@@ -120,9 +120,9 @@
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Variants
-.card--neutral {
-    --card-background-color: var(--theme-neutral);
-    --card-interactive-background-color: var(--theme-neutral-active);
+.card--surface {
+    --card-background-color: var(--theme-surface);
+    --card-interactive-background-color: var(--theme-surface-active);
 }
 
 .card--neutral-outline {

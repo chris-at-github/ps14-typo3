@@ -6,10 +6,10 @@
 // Themes: <div data-theme="muted"> … </div>. Alles darin übernimmt die Werte des Themes, auch Komponenten.
 // Jedes Theme setzt alle --theme-* Variablen. "-active" gilt für Hover, Focus-Visible und gedrückt.
 // Regeln für die Werte:
-//   - --theme-neutral muss sich von --theme-background UND --theme-surface abheben,
-//     damit gefüllte Buttons auch auf Cards sichtbar bleiben.
-//   - --theme-subtle ist eine Stufe heller als --theme-neutral (Hover transparenter Elemente, Icon-Kacheln) und
-//     muss sich ebenfalls von --theme-background abheben.
+//   - --theme-surface (Cards, Panels, Felder ohne Rahmen) hebt sich sichtbar von --theme-background ab,
+//     auf Weiß mindestens neutral-100.
+//   - --theme-subtle (Hover transparenter Elemente, Icon-Kacheln) und --theme-neutral (gefüllte Buttons, Badges)
+//     heben sich von --theme-background UND --theme-surface ab.
 //   - Nur --theme-* setzen, nie die Palette.
 // =====================================================================================================================
 
@@ -24,11 +24,12 @@
     --theme-text-muted: var(--color-neutral-600);
     --theme-ruler: var(--color-neutral-300);
     --theme-outline: var(--color-neutral-700);
-    --theme-surface: var(--color-neutral-50);
+    --theme-surface: var(--color-neutral-100);
+    --theme-surface-active: var(--color-neutral-200);
     --theme-neutral: var(--color-neutral-200);
     --theme-neutral-active: var(--color-neutral-300);
-    --theme-subtle: var(--color-neutral-100);
-    --theme-subtle-active: var(--color-neutral-200);
+    --theme-subtle: var(--color-neutral-200);
+    --theme-subtle-active: var(--color-neutral-300);
     --theme-border: var(--color-neutral-600);
     --theme-border-active: var(--color-neutral-900);
     --theme-primary: var(--color-primary-500);
@@ -46,6 +47,7 @@
     --theme-ruler: var(--color-neutral-400);
     --theme-outline: var(--color-neutral-700);
     --theme-surface: oklch(100% 0 0deg);
+    --theme-surface-active: var(--color-neutral-100);
     --theme-neutral: var(--color-neutral-300);
     --theme-neutral-active: var(--color-neutral-400);
     --theme-subtle: var(--color-neutral-200);
@@ -67,10 +69,11 @@
     --theme-ruler: var(--color-neutral-800);
     --theme-outline: var(--color-neutral-200);
     --theme-surface: var(--color-neutral-900);
-    --theme-neutral: var(--color-neutral-800);
-    --theme-neutral-active: var(--color-neutral-700);
-    --theme-subtle: var(--color-neutral-900);
-    --theme-subtle-active: var(--color-neutral-800);
+    --theme-surface-active: var(--color-neutral-800);
+    --theme-neutral: var(--color-neutral-700);
+    --theme-neutral-active: var(--color-neutral-600);
+    --theme-subtle: var(--color-neutral-800);
+    --theme-subtle-active: var(--color-neutral-700);
     --theme-border: var(--color-neutral-500);
     --theme-border-active: var(--color-neutral-200);
     --theme-primary: var(--color-primary-500);
@@ -135,6 +138,7 @@
     // Hintergrund, Text, Flächen und Hauptaktion kommen aus den Themes (--theme-*).
     --color-error: oklch(53.4% 0.195 28.7deg);
     --color-error-light: oklch(70% 0.16 28.7deg); // Fehlerfarbe auf dunklem Grund (Theme dark)
+    --color-overlay: rgb(0 0 0 / 30%); // Hintergrund hinter Dialogen und Off-Canvas
 
     // -------------------------------------------------------------------------------------------------------------------
     // Fluid: Schriftgrößen und Abstände wachsen zwischen 375px und 1200px Viewport-Breite
@@ -148,7 +152,9 @@
     --font-weight-normal: 400;
     --font-weight-semibold: 500;
     --font-weight-bold: 600;
-    --font-line-height: 1.7;
+    --font-line-height: 1.7; // Fließtext
+    --font-line-height-small: 1.4; // kurze oder kleine Texte: Navigation, Bildunterschriften
+    --font-size-xsmall: clamp(0.75rem, 0.7216rem + 0.1212vw, 0.8125rem); // 12 → 13px
     --font-size-small: clamp(0.875rem, 0.8466rem + 0.1212vw, 0.9375rem); // 14 → 15px
     --font-size-default: clamp(1rem, 0.9716rem + 0.1212vw, 1.0625rem); // 16 → 17px
     --font-size-large: clamp(1.125rem, 1.0682rem + 0.2424vw, 1.25rem); // 18 → 20px
@@ -205,6 +211,14 @@
     // Border Radius
     --border-radius-small: 2px;
     --border-radius-default: 4px;
+
+    // -------------------------------------------------------------------------------------------------------------------
+    // Transitions: Ein- und Ausblenden, Aufklappen; bei reduzierter Bewegung ohne Animation
+    --transition-duration: 200ms;
+
+    @media (prefers-reduced-motion: reduce) {
+        --transition-duration: 0s;
+    }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

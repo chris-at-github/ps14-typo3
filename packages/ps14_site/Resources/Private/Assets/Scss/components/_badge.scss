@@ -21,7 +21,7 @@
 }
 
 @mixin badge-default-focus {
-    outline: 1px solid var(--badge-focus-color-outline);
+    outline: 2px solid var(--badge-focus-color-outline);
     outline-offset: 2px;
 }
 

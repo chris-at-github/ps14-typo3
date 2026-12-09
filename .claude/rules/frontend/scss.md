@@ -56,6 +56,11 @@ Basispfad: `packages/ps14_site/Resources/Private/Assets/Scss/`
   Variable, ob es sie dort schon gibt.
 - Hardcodierte Werte wie `#0f4058` oder `20px` sind nur erlaubt, wenn es keine
   CSS-Variable dafür gibt.
+- Globale Tokens in `bootstrap/_root.scss` nur für Werte, die seitenweit
+  einheitlich sein sollen (Farben, Schrift, Abstände, Radius, Übergänge).
+  Werte, die nur eine Komponente betreffen (z. B. Icon-Größen, z-index,
+  Zeilenhöhe eines Badges), stehen in der Komponente, fest oder als
+  Komponentenvariable. Lege dafür kein neues globales Token an.
 
 ### Ebenen
 
@@ -89,14 +94,14 @@ Basispfad: `packages/ps14_site/Resources/Private/Assets/Scss/`
 | Variable | Verwendung |
 |---|---|
 | `--theme-background` | Hintergrund des Bereichs |
-| `--theme-surface` | Flächen: Cards, Panels, Dialoge |
-| `--theme-neutral` / `--theme-neutral-active` | Graue Flächen: gefüllte Buttons, Badges, Eingabefelder, Kacheln |
-| `--theme-subtle` / `--theme-subtle-active` | Dezente Flächen, eine Stufe heller als neutral: Hover transparenter Elemente, Icon-Kacheln |
+| `--theme-surface` / `--theme-surface-active` | Flächen: Cards (`card--surface`), Panels, Dialoge, Formularfelder ohne Rahmen |
+| `--theme-neutral` / `--theme-neutral-active` | Graue Flächen: gefüllte Buttons, Badges, Kacheln |
+| `--theme-subtle` / `--theme-subtle-active` | Dezente Flächen: Hover transparenter Elemente, Icon-Kacheln |
 | `--theme-text` | Fließtext |
 | `--theme-text-important` | Überschriften, wichtige Werte |
 | `--theme-text-muted` | Nebeninformationen, Beschriftungen |
 | `--theme-ruler` | Trennlinien, dekorative Rahmen |
-| `--theme-border` / `--theme-border-active` | Rahmen von Bedienelementen (Formularfelder, Outline-Buttons), Linkunterstreichung |
+| `--theme-border` / `--theme-border-active` | Rahmen und Unterstreichungen von Bedienelementen, z. B. Formularfelder, Outline-Buttons, Links (nicht für Trennlinien: `--theme-ruler`) |
 | `--theme-outline` | Fokusrahmen |
 | `--theme-primary` / `--theme-primary-active` | Hauptaktion, Akzentfarbe (auch für Text) |
 | `--theme-primary-foreground` | Schrift und Icons auf Primary |
@@ -117,16 +122,23 @@ Basispfad: `packages/ps14_site/Resources/Private/Assets/Scss/`
 - Ein Theme setzt nur `--theme-*` Variablen, nie die Palette. Ein neues Theme
   ist ein Mixin `theme-<name>` in `bootstrap/_root.scss`, das alle
   `--theme-*` Variablen setzt, plus ein Selektor `[data-theme="<name>"]`.
-- `--theme-neutral` muss sich von `--theme-background` und `--theme-surface`
-  abheben, damit gefüllte Buttons auch auf Cards sichtbar sind.
-- `--theme-subtle` muss sich von `--theme-background` abheben.
+- `--theme-surface` muss sich sichtbar von `--theme-background` abheben, auf
+  Weiß mindestens `neutral-100`.
+- `--theme-neutral` und `--theme-subtle` müssen sich von `--theme-background`
+  und `--theme-surface` abheben, damit gefüllte Buttons und Hover-Flächen auch
+  auf Cards sichtbar sind.
+- Global, unabhängig vom Theme: `--color-overlay` (Hintergrund hinter Dialogen
+  und Off-Canvas).
 
 ### Schrift, Abstände, Radien
 
-- Schriftgrößen: `--font-size-small`, `--font-size-default`,
-  `--font-size-large`, Überschriften `--display-1-font-size` bis
-  `--display-4-font-size`; Schnitte `--font-weight-*`. Die Größen sind fluid
-  (375px → 1200px Viewport).
+- Schriftgrößen: `--font-size-xsmall`, `--font-size-small`,
+  `--font-size-default`, `--font-size-large`, Überschriften
+  `--display-1-font-size` bis `--display-4-font-size`; Schnitte
+  `--font-weight-*`. Die Größen sind fluid (375px → 1200px Viewport).
+- Zeilenhöhen: `--font-line-height` (Fließtext), `--font-line-height-small`
+  (kurze oder kleine Texte, z. B. Navigation, Bildunterschriften),
+  `--display-line-height` (Überschriften).
 - Abstände: `--spacing-<px>`, benannt nach dem Desktop-Wert; ab 20px wachsen
   sie fluid. Semantische Abstände (`--spacing-heading`, `--spacing-element`,
   `--spacing-block`, `--spacing-section`, `--spacing-grid`) bevorzugen, wenn
@@ -135,13 +147,23 @@ Basispfad: `packages/ps14_site/Resources/Private/Assets/Scss/`
   (Desktop) exakt entspricht. Gibt es keinen exakten Treffer, verwende den
   Rohwert (z. B. `gap: 15px`) — erfinde keine Variable.
 - Radien: `--border-radius-small`, `--border-radius-default`.
+- Übergänge: `--transition-duration`; bei reduzierter Bewegung ist der Wert
+  zentral `0s`, Komponenten brauchen keine eigene
+  `prefers-reduced-motion`-Abfrage.
 
 ### Benennung
 
 - Keine Abkürzungen: `button` statt `btn`, `background` statt `bg`, `small`
   statt `sm`.
-- Größenbezeichnungen: `small`, `medium`, `default`, `large`, `huge`.
-- Reihenfolge Bereich, Eigenschaft, Zustand: `--button-background-active`,
+- Größen:
+  - Benannte Stufen `small`, `medium`, `default`, `large`, `huge` für
+    Varianten und semantische Größen, z. B. `--font-size-small`,
+    `--container-spacing-y-large`, `button--small`. Nicht jede Stufe muss es
+    geben. Schriftgrößen haben zusätzlich `xsmall`.
+  - Zahlen nur in zwei festen Skalen: `--spacing-*` (Zahl = Desktop-Wert in
+    px) und `--display-*` (Zahl = Überschriftenebene, 1 = größte).
+- Reihenfolge Bereich, Eigenschaft, Zustand:
+  `--button-interactive-background-color`,
   `--theme-primary-foreground`.
 - Zustände: `-active` für Hover, Focus-Visible und gedrückt gemeinsam;
   `-foreground` für Schrift und Icons auf einer Fläche.

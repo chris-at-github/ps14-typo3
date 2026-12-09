@@ -135,14 +135,14 @@ Jede Seite besteht aus Page > Section > Modul > Komponente.
 | Variable | Verwendung |
 |---|---|
 | `--theme-background` | Hintergrund des Bereichs |
-| `--theme-surface` | Cards, Panels, Dialoge |
-| `--theme-neutral` / `-active` | Graue Flächen: gefüllte Buttons, Badges, Eingabefelder, Kacheln |
+| `--theme-surface` / `-active` | Cards, Panels, Dialoge, Formularfelder ohne Rahmen |
+| `--theme-neutral` / `-active` | Graue Flächen: gefüllte Buttons, Badges, Kacheln |
 | `--theme-subtle` / `-active` | Hover transparenter Elemente, Icon-Kacheln |
 | `--theme-text` | Fließtext |
 | `--theme-text-important` | Überschriften, wichtige Werte |
 | `--theme-text-muted` | Nebeninformationen, Beschriftungen |
 | `--theme-ruler` | Trennlinien, dekorative Rahmen |
-| `--theme-border` / `-active` | Rahmen von Bedienelementen, Linkunterstreichung |
+| `--theme-border` / `-active` | Rahmen und Unterstreichungen von Bedienelementen, z. B. Formularfelder, Outline-Buttons, Links (nicht für Trennlinien: `--theme-ruler`) |
 | `--theme-outline` | Fokusrahmen |
 | `--theme-primary` / `-active` | Hauptaktion, Akzentfarbe |
 | `--theme-primary-foreground` | Schrift und Icons auf Primary |
@@ -156,8 +156,15 @@ Jede Seite besteht aus Page > Section > Modul > Komponente.
 ### Benennung
 
 - Keine Abkürzungen: `button` statt `btn`, `background` statt `bg`.
-- Größen: `small`, `medium`, `default`, `large`, `huge`.
-- Variablen: Bereich, Eigenschaft, Zustand (`--button-background-active`).
+- Größen:
+  - Benannte Stufen `small`, `medium`, `default`, `large`, `huge` für
+    Varianten und semantische Größen, z. B. `--font-size-small`,
+    `--container-spacing-y-large`, `button--small`. Nicht jede Stufe muss es
+    geben. Schriftgrößen haben zusätzlich `xsmall`.
+  - Zahlen nur in zwei festen Skalen: `--spacing-*` (Zahl = Desktop-Wert in
+    px) und `--display-*` (Zahl = Überschriftenebene, 1 = größte).
+- Variablen: Bereich, Eigenschaft, Zustand
+  (`--button-interactive-background-color`).
 - `-active` steht für Hover, Focus-Visible und gedrückt gemeinsam;
   `-foreground` für Schrift und Icons auf einer Fläche.
 

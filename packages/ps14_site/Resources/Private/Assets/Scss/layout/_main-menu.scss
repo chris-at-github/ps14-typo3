@@ -4,7 +4,7 @@
 // (components/_navigation-item.scss). Eintraege mit Unterseiten sind ein Button, der die zweite Ebene oeffnet:
 // am Desktop als Dropdown unter dem Header, im Off-Canvas faehrt sie von rechts ein (Js/components/main-menu.js).
 .main-menu {
-    --main-menu-transition-duration: 200ms;
+    --main-menu-transition-duration: var(--transition-duration);
     --main-menu-closed-translate: 0 -8px; // Startframe der zweiten Ebene (Dropdown): leicht nach oben versetzt ...
     --main-menu-closed-opacity: 0; // ... und transparent
     --main-menu-column-width: 300px; // Breite einer Spalte des Dropdowns (Unterseiten bzw. Inhalte)
@@ -20,10 +20,6 @@
         flex-direction: column;
         gap: 0;
         padding-block: var(--spacing-8) var(--spacing-24);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        --main-menu-transition-duration: 0s;
     }
 }
 

@@ -70,6 +70,8 @@ Checkbox, Radio, Upload, Datum).
 
 - Komponenten verwenden nur `--theme-*` Farben, nie `--color-*` direkt.
 - Keine festen Farbwerte, Schriftgrößen oder Abstände in Komponenten.
+- Neue globale Tokens nur für seitenweit einheitliche Werte. Werte einzelner
+  Komponenten (Icon-Größen, z-index, Sonderfälle) bleiben in der Komponente.
 
 ## Themes
 
@@ -93,18 +95,25 @@ erlaubt.
 | `--theme-text-important` | Überschriften, wichtige Werte |
 | `--theme-text-muted` | Nebeninformationen, Beschriftungen |
 | `--theme-ruler` | Trennlinien |
-| `--theme-outline` | Fokusrahmen |
-| `--theme-surface` | Cards, Panels, Dialoge |
+| `--theme-outline` | Fokusrahmen, einzige Fokusfarbe |
+| `--theme-surface` | Cards, Panels, Dialoge, Formularfelder ohne Rahmen |
 | `--theme-neutral` | Gefüllte Flächen von Buttons, Badges, Icons |
 | `--theme-subtle` | Hover-Hintergrund transparenter Elemente, Icon-Kacheln |
-| `--theme-border` | Rahmen und Unterstreichungen, z. B. Formularfelder, Links |
+| `--theme-border` | Rahmen und Unterstreichungen von Bedienelementen, z. B. Formularfelder, Outline-Buttons, Links (nicht für Trennlinien: `--theme-ruler`) |
 | `--theme-primary` | Hauptaktion |
 | `--theme-primary-foreground` | Schrift und Icons auf Primary |
 | `--theme-error` | Fehlermeldungen |
 
-Zu `neutral`, `subtle`, `border` und `primary` gibt es jeweils eine Variante
-`-active` für Hover, Fokus und gedrückt. Ein neues Theme setzt alle
-`--theme-*` Variablen und nie die Palette.
+Zu `surface`, `neutral`, `subtle`, `border` und `primary` gibt es jeweils
+eine Variante `-active` für Hover, Fokus und gedrückt. Ein neues Theme setzt
+alle `--theme-*` Variablen und nie die Palette.
+
+Abstufung der Flächen in jedem Theme: `surface` hebt sich sichtbar von
+`background` ab (auf Weiß mindestens `neutral-100`); `subtle` und `neutral`
+heben sich von `background` und `surface` ab.
+
+Global (unabhängig vom Theme): `--color-overlay` für den Hintergrund hinter
+Dialogen und Off-Canvas.
 
 ## Typografie
 
@@ -120,6 +129,12 @@ Schrift und Größen stehen in `_root.scss`. Größen sind fluid: Mobil-Wert bis
 | `--font-size-large` | Einleitungen, hervorgehobener Text |
 | `--font-size-default` | Fließtext |
 | `--font-size-small` | Hinweise, Metadaten, Tabellen |
+| `--font-size-xsmall` | Kleingedrucktes, Badges, Bildnachweise |
+| `--font-line-height` | Zeilenhöhe Fließtext |
+| `--font-line-height-small` | Zeilenhöhe kurzer oder kleiner Texte: Navigation, Bildunterschriften |
+
+Übergänge (Ein- und Ausblenden, Aufklappen) dauern `--transition-duration`;
+bei reduzierter Bewegung ist der Wert `0s`.
 
 ## Abstände und Raster
 
@@ -146,8 +161,14 @@ Schrift und Größen stehen in `_root.scss`. Größen sind fluid: Mobil-Wert bis
 ## Benennung
 
 - Keine Abkürzungen: `button` statt `btn`, `background` statt `bg`.
-- Größen: `small`, `medium`, `default`, `large`, `huge`.
+- Größen:
+  - Benannte Stufen `small`, `medium`, `default`, `large`, `huge` für
+    Varianten und semantische Größen, z. B. `--font-size-small`,
+    `--container-spacing-y-large`, `button--small`. Nicht jede Stufe muss es
+    geben. Schriftgrößen haben zusätzlich `xsmall`.
+  - Zahlen nur in zwei festen Skalen: `--spacing-*` (Zahl = Desktop-Wert in
+    px) und `--display-*` (Zahl = Überschriftenebene, 1 = größte).
 - Klassen nach BEM: Block `.card`, Element `.card__title`, Modifier
   `.card--highlight`.
 - Variablen in der Reihenfolge Bereich, Eigenschaft, Zustand:
-  `--button-background-active`.
+  `--button-interactive-background-color`.

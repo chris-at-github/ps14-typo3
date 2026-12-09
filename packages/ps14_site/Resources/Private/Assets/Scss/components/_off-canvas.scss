@@ -5,13 +5,9 @@
 // Off-Canvas sind dann ausgeblendet. Ob das Off-Canvas aktiv ist, steuert --off-canvas-enabled am Block (0 oder 1).
 .off-canvas {
     --off-canvas-width: min(100vw, 400px);
-    --off-canvas-transition-duration: 250ms;
+    --off-canvas-transition-duration: var(--transition-duration);
     --off-canvas-background-color: var(--theme-background);
-    --off-canvas-backdrop-color: rgb(0 0 0 / 30%);
-
-    @media (prefers-reduced-motion: reduce) {
-        --off-canvas-transition-duration: 0s;
-    }
+    --off-canvas-backdrop-color: var(--color-overlay);
 }
 
 .off-canvas__toggle,
