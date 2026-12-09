@@ -11,6 +11,7 @@ const SHARED_PACKAGES = [
   'ps14/ps14_foundation',
   'ps14/ps14_menu',
   'ps14/ps14_modules',
+  'ps14/ps14_prototype',
   'ps14/ps14_textmedia',
 ];
 
