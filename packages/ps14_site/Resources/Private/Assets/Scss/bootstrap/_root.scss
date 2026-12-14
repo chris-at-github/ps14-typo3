@@ -108,30 +108,30 @@
     //   50–300  hell     kleine Schritte   Hintergründe, Cards, Controls, Linien
     //   400–600 normal   große Schritte    kräftige Linien, Icons, gedämpfter Text
     //   700–950 dunkel   kleinere Schritte Text, dunkle Hintergründe
-    --color-neutral-50: oklch(98.5% 0.003 87deg);
-    --color-neutral-100: oklch(96.4% 0.004 87deg);
-    --color-neutral-200: oklch(93.4% 0.006 87deg);
-    --color-neutral-300: oklch(88.5% 0.008 87deg);
-    --color-neutral-400: oklch(79% 0.009 87deg);
-    --color-neutral-500: oklch(68% 0.009 87deg);
-    --color-neutral-600: oklch(56.2% 0.01 87deg);
-    --color-neutral-700: oklch(46% 0.01 87deg);
-    --color-neutral-800: oklch(37.9% 0.009 87deg);
-    --color-neutral-900: oklch(31% 0.008 87deg);
-    --color-neutral-950: oklch(24.5% 0.007 87deg);
+    --color-neutral-50: oklch(98.5% 0.0015 87deg);
+    --color-neutral-100: oklch(96.4% 0.002 87deg);
+    --color-neutral-200: oklch(93.4% 0.003 87deg);
+    --color-neutral-300: oklch(88.5% 0.004 87deg);
+    --color-neutral-400: oklch(79% 0.0045 87deg);
+    --color-neutral-500: oklch(68% 0.0045 87deg);
+    --color-neutral-600: oklch(56.2% 0.005 87deg);
+    --color-neutral-700: oklch(46% 0.005 87deg);
+    --color-neutral-800: oklch(37.9% 0.0045 87deg);
+    --color-neutral-900: oklch(31% 0.004 87deg);
+    --color-neutral-950: oklch(24.5% 0.0035 87deg);
 
-    // Skala aus #f26a1b (500), gleiche Helligkeitsverteilung wie neutral, 600 etwas heller für Hover
-    --color-primary-50: oklch(98.5% 0.007 44.8deg);
-    --color-primary-100: oklch(96.4% 0.019 44.8deg);
-    --color-primary-200: oklch(93.4% 0.035 44.8deg);
-    --color-primary-300: oklch(88.5% 0.065 44.8deg);
-    --color-primary-400: oklch(79% 0.129 44.8deg);
-    --color-primary-500: oklch(68.2% 0.186 44.8deg);
-    --color-primary-600: oklch(61% 0.175 44.8deg);
-    --color-primary-700: oklch(46% 0.131 44.8deg);
-    --color-primary-800: oklch(37.9% 0.108 44.8deg);
-    --color-primary-900: oklch(31% 0.088 44.8deg);
-    --color-primary-950: oklch(24.5% 0.07 44.8deg);
+    // Skala aus #da1249 (500), sonst gleiche Helligkeitsverteilung wie neutral, 600 dunkler für Hover
+    --color-primary-50: oklch(98.5% 0.007 15.7deg);
+    --color-primary-100: oklch(96.4% 0.017 15.7deg);
+    --color-primary-200: oklch(93.4% 0.033 15.7deg);
+    --color-primary-300: oklch(88.5% 0.061 15.7deg);
+    --color-primary-400: oklch(79% 0.122 15.7deg);
+    --color-primary-500: oklch(56.9% 0.221 15.7deg);
+    --color-primary-600: oklch(51.5% 0.206 15.7deg);
+    --color-primary-700: oklch(46% 0.155 15.7deg);
+    --color-primary-800: oklch(37.9% 0.128 15.7deg);
+    --color-primary-900: oklch(31% 0.104 15.7deg);
+    --color-primary-950: oklch(24.5% 0.084 15.7deg);
 
     // -------------------------------------------------------------------------------------------------------------------
     // Colors: global (unabhängig vom Theme)
