@@ -136,8 +136,8 @@
     // -------------------------------------------------------------------------------------------------------------------
     // Colors: global (unabhängig vom Theme)
     // Hintergrund, Text, Flächen und Hauptaktion kommen aus den Themes (--theme-*).
-    --color-error: oklch(53.4% 0.195 28.7deg);
-    --color-error-light: oklch(70% 0.16 28.7deg); // Fehlerfarbe auf dunklem Grund (Theme dark)
+    --color-error: oklch(56.9% 0.221 15.7deg);
+    --color-error-light: oklch(93.4% 0.033 15.7deg); // Fehlerfarbe auf dunklem Grund (Theme dark)
     --color-overlay: rgb(0 0 0 / 30%); // Hintergrund hinter Dialogen und Off-Canvas
 
     // -------------------------------------------------------------------------------------------------------------------
@@ -164,7 +164,7 @@
     --display-font-family: var(--font-family-default);
     --display-font-weight: 500;
     --display-line-height: 1.2;
-    --display-1-font-size: clamp(1.5rem, 1.3864rem + 0.4848vw, 1.75rem); // 24 → 28px
+    --display-1-font-size: clamp(1.625rem, 1.4545rem + 0.7273vw, 2rem); // 26 → 32px
     --display-2-font-size: clamp(1.1875rem, 1.1307rem + 0.2424vw, 1.3125rem); // 19 → 21px
     --display-3-font-size: clamp(1.0625rem, 1.0341rem + 0.1212vw, 1.125rem); // 17 → 18px
     --display-4-font-size: clamp(1.0625rem, 1.0341rem + 0.1212vw, 1.125rem); // 17 → 18px
@@ -211,6 +211,7 @@
     // Border Radius
     --border-radius-small: 2px;
     --border-radius-default: 4px;
+    --border-radius-large: 8px; // Bilder, Cards
 
     // -------------------------------------------------------------------------------------------------------------------
     // Transitions: Ein- und Ausblenden, Aufklappen; bei reduzierter Bewegung ohne Animation
