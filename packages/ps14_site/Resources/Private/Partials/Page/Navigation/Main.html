@@ -29,7 +29,10 @@
             <fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/chevron-down.svg" class="main-menu__indicator" />
         </button>
 
-        <div class="main-menu__container" id="main-menu-container-{page.data.uid}" hidden="hidden">
+        <f:comment><!-- Darstellung der Unterseiten: Seitenfeld "Navigation > Layout" (tx_foundation_navigation_layout) der Seite der ersten Ebene. Ohne Auswahl einfache Liste, "listing" mit Icon und Beschreibung, "group" in Gruppen (zweite Ebene = Gruppentitel, dritte Ebene = Einträge mit Icon und Beschreibung). Im Layout "group" erscheinen nur Seiten der zweiten Ebene mit Unterseiten. --></f:comment>
+        <f:variable name="layout" value="{page.data.tx_foundation_navigation_layout}" />
+
+        <div class="main-menu__container{f:if(condition: '{layout} == \'group\'', then: ' main-menu__container--wide')}" id="main-menu-container-{page.data.uid}" hidden="hidden">
             <div class="main-menu__header">
                 <button class="button button--icon-prefix main-menu__back" type="button">
                     <fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/chevron-left.svg" class="button__icon" />
@@ -39,24 +42,46 @@
 
             <div class="main-menu__body">
                 <div class="main-menu__navigation">
-                    <f:comment><!-- Der übergeordnete Punkt ist auf der zweiten Ebene nochmals als Link vorhanden, da der Eintrag der ersten Ebene nur die Ebene öffnet. --></f:comment>
-                    <f:if condition="{page.data.tx_foundation_navigation_not_linked} == 0">
-                        <a class="heading heading--layout-3 main-menu__parent" href="{page.link}" target="{page.target}" aria-current="{f:if(condition: page.current, then: 'page')}">{page.title}</a>
-                    </f:if>
+                    <f:if condition="{layout} == 'group'">
+                        <f:then>
+                            <f:comment><!-- Die erste Seite mit Unterseiten wird die breite Gruppe mit zwei Spalten (Seiten ohne Unterseiten werden übersprungen). --></f:comment>
+                            <f:variable name="firstGroupUid" value="0" />
+                            <f:for each="{page.children}" as="group">
+                                <f:if condition="{group.children} && {firstGroupUid} == 0">
+                                    <f:variable name="firstGroupUid" value="{group.data.uid}" />
+                                </f:if>
+                            </f:for>
 
-                    <f:comment><!-- Darstellung der Unterseiten: Seitenfeld "Navigation > Layout" (tx_foundation_navigation_layout) der Seite der ersten Ebene. Ohne Auswahl einfache Liste, "listing" mit Icon und Beschreibung. --></f:comment>
-                    <co:navigation.list class="main-menu__list">
-                        <f:for each="{page.children}" as="child">
-                            <f:if condition="{page.data.tx_foundation_navigation_layout} == 'listing'">
-                                <f:then>
-                                    <co:navigation.list.item variant="listing" link="{child.link}" target="{child.target}" current="{child.current}" icon="{child.icon.0}" description="{child.data.abstract}">{child.title}</co:navigation.list.item>
-                                </f:then>
-                                <f:else>
-                                    <co:navigation.list.item link="{child.link}" target="{child.target}" current="{child.current}">{child.title}</co:navigation.list.item>
-                                </f:else>
-                            </f:if>
-                        </f:for>
-                    </co:navigation.list>
+                            <div class="main-menu__groups">
+                                <f:for each="{page.children}" as="group">
+                                    <f:if condition="{group.children}">
+                                        <co:navigation landmark="{false}" class="main-menu__group{f:if(condition: '{group.data.uid} == {firstGroupUid}', then: ' main-menu__group--columns')}" title="{group.title}" titleType="0" id="main-menu-group-{group.data.uid}">
+                                            <co:navigation.title type="0" class="main-menu__group-title" id="main-menu-group-{group.data.uid}">{group.title}</co:navigation.title>
+                                            <co:navigation.list class="main-menu__list">
+                                                <f:for each="{group.children}" as="child">
+                                                    <co:navigation.list.item class="main-menu__entry" variant="listing" link="{child.link}" target="{child.target}" current="{child.current}" icon="{child.icon.0}" description="{child.data.abstract}">{child.title}</co:navigation.list.item>
+                                                </f:for>
+                                            </co:navigation.list>
+                                        </co:navigation>
+                                    </f:if>
+                                </f:for>
+                            </div>
+                        </f:then>
+                        <f:else>
+                            <co:navigation.list class="main-menu__list">
+                                <f:for each="{page.children}" as="child">
+                                    <f:if condition="{layout} == 'listing'">
+                                        <f:then>
+                                            <co:navigation.list.item class="main-menu__entry" variant="listing" link="{child.link}" target="{child.target}" current="{child.current}" icon="{child.icon.0}" description="{child.data.abstract}">{child.title}</co:navigation.list.item>
+                                        </f:then>
+                                        <f:else>
+                                            <co:navigation.list.item class="main-menu__entry" link="{child.link}" target="{child.target}" current="{child.current}">{child.title}</co:navigation.list.item>
+                                        </f:else>
+                                    </f:if>
+                                </f:for>
+                            </co:navigation.list>
+                        </f:else>
+                    </f:if>
                 </div>
 
                 <f:comment><!-- Spalte für Inhalte: Inhaltselemente aus dem Seitenfeld "Navigation > Inhalte" (tx_foundation_navigation_content) der Seite der ersten Ebene. --></f:comment>
@@ -66,6 +91,22 @@
                     </div>
                 </f:if>
             </div>
+
+            <f:comment><!-- Der übergeordnete Punkt ist hier nochmals als Link vorhanden, da der Eintrag der ersten Ebene nur die Ebene öffnet. Text: Untertitel der Seite (subtitle), sonst "Alle anzeigen: Titel". Icon: Icon der Seite (tx_foundation_icon). --></f:comment>
+            <f:if condition="{page.data.tx_foundation_navigation_not_linked} == 0">
+                <div class="main-menu__footer" data-theme="muted">
+                    <f:link.typolink parameter="{page.link}" target="{page.target}" class="main-menu__more" additionalAttributes="{'aria-current': '{f:if(condition: page.current, then: \'page\')}'}">
+                        <f:if condition="{page.icon.0}">
+                            <fo:svg.inline source="{page.icon.0}" class="main-menu__more-icon" />
+                        </f:if>
+                        <f:if condition="{page.data.subtitle}">
+                            <f:then>{page.data.subtitle}</f:then>
+                            <f:else><f:translate key="main-menu.more" domain="ps14_site.messages" arguments="{0: page.title}" /></f:else>
+                        </f:if>
+                        <fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/arrow-right.svg" class="main-menu__more-arrow" />
+                    </f:link.typolink>
+                </div>
+            </f:if>
         </div>
     </f:section>
 </html>

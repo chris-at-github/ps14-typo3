@@ -90,6 +90,11 @@ und `co:navigation.list.item` (`<li>` mit Link).
 - Die Navigation ist ein `<nav>`-Tag mit der Klasse `navigation`.
   - Das `<nav>`-Tag erhält ein `aria-label`, um die Navigation für
     Screenreader zugänglich zu machen.
+- Gruppen mit Titel innerhalb einer Navigation (z. B. im Panel der
+  Hauptnavigation) sind kein eigenes `<nav>`, sondern ein
+  `<div class="navigation" role="group">`, benannt per `aria-labelledby` auf
+  den Titel (`co:navigation` mit `landmark="{false}"`). Der Titel ist ein
+  `<div>`, keine Überschrift.
 - Die Liste ist ein `<ul>`-Element mit der Klasse `navigation__list`.
 - Jeder Listeneintrag ist ein `<li>`-Element mit der Klasse
   `navigation__item` und enthält ein `navigation-item`.

@@ -4,14 +4,23 @@
     data-namespace-typo3-fluid="true">
     <f:section name="Main">
         <f:if condition="{navigationLanguage}">
-            <co:navigation title="{f:translate(key: 'page-header.language-navigation', domain: 'ps14_site.messages')}" class="page-header__language">
-                <co:navigation.list class="page-header__language-list">
+            <co:navigation title="{f:translate(key: 'page-footer.language-navigation', domain: 'ps14_site.messages')}" class="page-footer__language">
+                <co:navigation.list class="page-footer__language-list">
                     <f:for each="{navigationLanguage}" as="language">
                         <f:if condition="{language.available}">
                             <li class="navigation__item">
-                                <a class="navigation-item page-header__language-link" href="{language.link}" hreflang="{language.hreflang}" lang="{language.hreflang}" title="{language.navigationTitle}" aria-current="{f:if(condition: language.active, then: 'true')}">
-                                    <span class="navigation-item__title">{language.twoLetterIsoCode}</span>
-                                </a>
+                                <f:if condition="{language.active}">
+                                    <f:then>
+                                        <a class="navigation-item page-footer__language-link" href="{language.link}" hreflang="{language.hreflang}" lang="{language.hreflang}" title="{language.navigationTitle}" aria-current="true">
+                                            <span class="navigation-item__title">{language.twoLetterIsoCode}</span>
+                                        </a>
+                                    </f:then>
+                                    <f:else>
+                                        <a class="navigation-item page-footer__language-link" href="{language.link}" hreflang="{language.hreflang}" lang="{language.hreflang}" title="{language.navigationTitle}">
+                                            <span class="navigation-item__title">{language.twoLetterIsoCode}</span>
+                                        </a>
+                                    </f:else>
+                                </f:if>
                             </li>
                         </f:if>
                     </f:for>

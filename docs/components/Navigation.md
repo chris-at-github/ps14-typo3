@@ -5,6 +5,7 @@ Die `<co:navigation>`-Komponente rendert ein `<nav>`-Element mit der Klasse `nav
 
 - `aria-label="{title}"` wird ausgegeben, wenn `titleType` = `100` ist (Standard), `title` leer ist oder keine `id` gesetzt ist.
 - `aria-labelledby="{id}"` wird ausgegeben, wenn `title`, `id` und ein `titleType` ungleich `100` gesetzt sind. Die Überschrift mit dieser ID wird in der Regel über `<co:navigation.title>` erzeugt.
+- Mit `landmark="{false}"` wird statt `<nav>` ein `<div role="group">` ausgegeben: eine benannte Gruppe innerhalb einer Navigation (z. B. Gruppen im Panel der Hauptnavigation), die keinen eigenen Navigationsbereich für Screenreader bildet.
 
 ## Aufruf
 ```html
@@ -21,6 +22,7 @@ Die `<co:navigation>`-Komponente rendert ein `<nav>`-Element mit der Klasse `nav
 | `title`     | string | nein    | –        | Titel der Navigation; wird als `aria-label` ausgegeben, falls kein `aria-labelledby` verwendet wird |
 | `titleType` | int    | nein    | `100`    | `100` = Titel nur als `aria-label`; jeder andere Wert = sichtbare Überschrift, Verweis per `aria-labelledby` |
 | `id`        | string | nein    | –        | ID der sichtbaren Überschrift für `aria-labelledby` |
+| `landmark`  | bool   | nein    | `true`   | `true` = `<nav>` (eigener Navigationsbereich); `false` = `<div role="group">` für benannte Gruppen innerhalb einer Navigation |
 
 ## Slot
 | Slot          | Beschreibung |
@@ -44,6 +46,18 @@ Die `<co:navigation>`-Komponente rendert ein `<nav>`-Element mit der Klasse `nav
     <co:navigation.title id="nav-related" type="2">Mehr zum Thema</co:navigation.title>
     <co:navigation.list>
         <co:navigation.list.item link="t3://page?uid=12">Unterseite</co:navigation.list.item>
+    </co:navigation.list>
+</co:navigation>
+```
+
+### Benannte Gruppe innerhalb einer Navigation
+Der Titel ist ein `<div>` (`type="0"`) und benennt die Gruppe per `aria-labelledby`.
+
+```html
+<co:navigation landmark="{false}" class="main-menu__group" title="Standard-Elemente" titleType="0" id="main-menu-group-137">
+    <co:navigation.title type="0" class="main-menu__group-title" id="main-menu-group-137">Standard-Elemente</co:navigation.title>
+    <co:navigation.list class="main-menu__list">
+        ...
     </co:navigation.list>
 </co:navigation>
 ```

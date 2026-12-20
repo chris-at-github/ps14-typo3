@@ -9,6 +9,9 @@
             <trans-unit id="pages.navigation-layout.card">
                 <source>Cards</source>
             </trans-unit>
+            <trans-unit id="pages.navigation-layout.group">
+                <source>Groups (only pages with subpages, third level as entries)</source>
+            </trans-unit>
             <trans-unit id="backend-layout.footer.brand">
                 <source>Footer: brand (text, social media)</source>
             </trans-unit>

@@ -3,16 +3,22 @@
     <file source-language="en" datatype="plaintext" original="messages" date="2026-11-11T00:00:00Z" product-name="ps14_site">
         <header/>
         <body>
+            <trans-unit id="page.skip-link">
+                <source>Skip to content</source>
+            </trans-unit>
+            <trans-unit id="breadcrumb.label">
+                <source>Breadcrumb</source>
+            </trans-unit>
+            <trans-unit id="breadcrumb.home">
+                <source>Home</source>
+            </trans-unit>
             <trans-unit id="page-header.logo">
                 <source>%s – go to homepage</source>
             </trans-unit>
             <trans-unit id="page-header.main-navigation">
                 <source>Main navigation</source>
             </trans-unit>
-            <trans-unit id="page-header.meta-navigation">
-                <source>Service</source>
-            </trans-unit>
-            <trans-unit id="page-header.language-navigation">
+            <trans-unit id="page-footer.language-navigation">
                 <source>Language</source>
             </trans-unit>
             <trans-unit id="page-header.menu-open">
@@ -23,6 +29,9 @@
             </trans-unit>
             <trans-unit id="main-menu.back">
                 <source>Back</source>
+            </trans-unit>
+            <trans-unit id="main-menu.more">
+                <source>Show all: %s</source>
             </trans-unit>
             <trans-unit id="page-footer.title">
                 <source>Footer</source>

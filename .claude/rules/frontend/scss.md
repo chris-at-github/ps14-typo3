@@ -56,6 +56,7 @@ Basispfad: `packages/ps14_site/Resources/Private/Assets/Scss/`
   Variable, ob es sie dort schon gibt.
 - Hardcodierte Werte wie `#0f4058` oder `20px` sind nur erlaubt, wenn es keine
   CSS-Variable dafür gibt.
+- Verwende keine `em`-Werte; Größen und Abstände in `rem` oder `px`.
 - Globale Tokens in `bootstrap/_root.scss` nur für Werte, die seitenweit
   einheitlich sein sollen (Farben, Schrift, Abstände, Radius, Übergänge).
   Werte, die nur eine Komponente betreffen (z. B. Icon-Größen, z-index,
@@ -68,14 +69,16 @@ Basispfad: `packages/ps14_site/Resources/Private/Assets/Scss/`
 |---|---|---|---|
 | 1 Palette | `--color-*` | Rohwerte ohne Bedeutung | `bootstrap/_root.scss`, `:root` |
 | 2 Theme | `--theme-*` | Bedeutung (Hintergrund, Text, Fläche, Hauptaktion) | `bootstrap/_root.scss`, je Theme |
-| 3 Komponente | z. B. `--button-*` | Nur Werte, die sich je Variante oder Zustand ändern | Komponentendatei, auf der Komponente selbst |
+| 3 Komponente | z. B. `--button-*` | Nur Werte, die sich je Einsatz, Variante, Zustand oder Media Query ändern | Komponentendatei, auf der Komponente selbst |
 
 - Komponenten verwenden für Farben nur `--theme-*`, nie die Palette
   (`--color-*`) direkt.
-- Komponentenvariablen (`--<block>-*`) nur für Werte, die sich je Variante
-  oder Zustand ändern. Definiere sie auf dem Block selbst (`.button { … }`),
-  nicht auf `:root`, mit Standardwert aus `--theme-*` — nur so übernehmen sie
-  das Theme des umgebenden Bereichs.
+- Komponentenvariablen (`--<block>-*`) nur für Eigenschaften, die sich
+  ändern: je nach Einsatz (z. B. im Header oder Footer), je Variante, je
+  Zustand (z. B. Hover) oder per Media Query. Alle anderen Eigenschaften
+  erhalten feste Werte direkt in der Regel. Definiere sie auf dem Block selbst
+  (`.button { … }`), nicht auf `:root`, mit Standardwert aus `--theme-*` — nur
+  so übernehmen sie das Theme des umgebenden Bereichs.
 - Varianten (Modifier) setzen nur Komponentenvariablen neu, keine
   Eigenschaften.
 - Kontexte wie Header oder Footer setzen nur Komponentenvariablen und greifen

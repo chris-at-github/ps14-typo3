@@ -1,0 +1,22 @@
+// ---------------------------------------------------------------------------------------------------------------------
+// Block
+// Sprungmarke zum Inhalt: erstes fokussierbares Element der Seite, nur bei Tastaturfokus sichtbar.
+// Liegt ueber dem Header (z-index 100, layout/_header.scss).
+.skip-link {
+    position: absolute;
+    top: var(--spacing-8);
+    left: var(--spacing-8);
+    z-index: 110;
+    padding: var(--spacing-8) var(--spacing-16);
+    font-weight: var(--font-weight-semibold);
+    color: var(--theme-text-important);
+    background-color: var(--theme-background);
+    border-radius: var(--border-radius-default);
+    transform: translateY(-200%);
+
+    &:focus-visible {
+        outline: 2px solid var(--theme-outline);
+        outline-offset: var(--spacing-4);
+        transform: none;
+    }
+}

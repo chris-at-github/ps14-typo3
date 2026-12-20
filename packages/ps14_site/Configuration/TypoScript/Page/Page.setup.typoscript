@@ -18,10 +18,6 @@ page {
       20 = EXT:ps14_site/Resources/Private/Partials/
     }
 
-    variables {
-      breadcrumb < navigation.breadcrumb
-    }
-
     dataProcessing {
       150 = TYPO3\CMS\Frontend\DataProcessing\SiteProcessor
 
@@ -35,12 +31,13 @@ page {
       }
 
       // Navigationen im Header (Ausgabe in Partials/Page/Layout/Header.html)
-      // Hauptnavigation mit zwei Ebenen: Die zweite Ebene zeigt Icon (tx_foundation_icon) und Beschreibung (abstract)
+      // Hauptnavigation mit bis zu drei Ebenen (dritte Ebene: Navigation > Layout "group"). Die Eintraege zeigen Icon
+      // (tx_foundation_icon) und Beschreibung (abstract)
       210 = menu
       210 {
         special = directory
         special.value = {$navigation.main}
-        levels = 2
+        levels = 3
         expandAll = 1
         as = navigationMain
 
@@ -51,14 +48,6 @@ page {
             references.fieldName = tx_foundation_icon
           }
         }
-      }
-
-      220 = menu
-      220 {
-        special = directory
-        special.value = {$navigation.meta}
-        levels = 1
-        as = navigationMeta
       }
 
       230 = language-menu

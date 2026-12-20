@@ -4,15 +4,22 @@
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Block
-// Aufbau: Inhalt (Marke [colPos 20] + Navigation [colPos 21]) und Meta-Zeile (Copyright + rechtliche Navigation).
-// Die Inhalte sind normale Inhaltselemente; ihre Styles liegen in den jeweiligen Modulen und Komponenten.
+// Aufbau: Inhalt (Marke [colPos 20] + Navigation [colPos 21]) und Meta-Zeile (Copyright, rechtliche Navigation,
+// Sprachwechsel). Die Inhalte sind normale Inhaltselemente; ihre Styles liegen in den jeweiligen Modulen und
+// Komponenten. Die Navigationen im Footer sind einfache Links ohne Hover-Flaeche, die bei Hover und Fokus
+// unterstrichen werden; die Icon-Kacheln (Social Media) sind grau gefuellt.
 .page-footer {
-    padding: var(--spacing-64) var(--container-spacing-x) var(--spacing-32);
-    font-size: var(--font-size-small);
+    --navigation-gap: var(--spacing-8);
+    --navigation-item-padding-x: 0;
+    --navigation-item-padding-y: 0;
+    --navigation-item-line-height: var(--font-line-height);
+    --navigation-item-background-color-active: transparent;
+    --navigation-item-text-decoration-active: underline 1px var(--theme-border);
+    --navigation-item-icon-background-color: var(--theme-neutral);
+    --navigation-item-icon-background-color-active: var(--theme-neutral-active);
 
-    @media (width <= 600px) {
-        padding-top: var(--spacing-48);
-    }
+    padding: var(--container-spacing-y-huge) var(--container-spacing-x) var(--spacing-32);
+    font-size: var(--font-size-small);
 }
 
 // Unsichtbare Ueberschrift des Footers; alle Ueberschriften der Inhaltselemente liegen als h3 darunter
@@ -27,34 +34,21 @@
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Inhalt: Marke + Navigation
-// Die Navigation uebernimmt die Spalten per Subgrid: Jedes Inhaltselement belegt eine Spalte.
+// Die Navigation uebernimmt die Spalten per Subgrid: Jedes Inhaltselement belegt eine Spalte. Mobil steht die Marke
+// ueber der Navigation, die Navigation in zwei Spalten.
 .page-footer__content {
     display: grid;
     grid-template-areas: "brand navigation navigation navigation";
-    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
-    gap: var(--spacing-40);
+    grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 3fr));
+    gap: var(--spacing-40) var(--spacing-grid);
     padding-bottom: var(--spacing-48);
 
-    @media (width <= 860px) {
-        grid-template-areas:
-            "brand brand brand"
-            "navigation navigation navigation";
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    @media (width <= 600px) {
+    @media (width < 48rem) {
         grid-template-areas:
             "brand brand"
             "navigation navigation";
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--spacing-32) var(--spacing-24);
-    }
-
-    @media (width <= 380px) {
-        grid-template-areas:
-            "brand"
-            "navigation";
-        grid-template-columns: minmax(0, 1fr);
+        gap: var(--spacing-40) var(--spacing-24);
     }
 }
 
@@ -69,7 +63,7 @@
     flex-direction: column;
     grid-area: brand;
     gap: var(--spacing-24);
-    max-width: 320px; // Laufweite des Textes begrenzen
+    max-width: 20rem; // Laufweite des Textes begrenzen
 }
 
 .page-footer__navigation {
@@ -80,25 +74,26 @@
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Meta: Copyright + rechtliche Navigation
+// Meta: Copyright, rechtliche Navigation und Sprachwechsel
 .page-footer__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-12) var(--spacing-32);
-    align-items: baseline;
+    gap: var(--spacing-16) var(--spacing-32);
+    align-items: center;
     justify-content: space-between;
-    padding-top: var(--spacing-24);
-    color: var(--theme-text-muted);
-    border-top: 1px solid var(--theme-ruler);
+    padding-top: var(--spacing-32);
+    border-top: 1px solid var(--theme-neutral);
+}
 
-    @media (width <= 600px) {
-        flex-direction: column;
-    }
+.page-footer__end {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-16) var(--spacing-24);
+    align-items: center;
 }
 
 .page-footer__meta-list {
-    // Die Links ragen um ihr Padding (8px) aus der Liste: 24px Abstand ergeben 8px Luft zwischen den Hover-Flaechen
-    --navigation-gap: 0 var(--spacing-24);
+    --navigation-gap: var(--spacing-8) var(--spacing-24);
 
     flex-flow: row wrap;
 }
@@ -106,7 +101,50 @@
 // Button zum Oeffnen der Cookie-Einstellungen: sieht aus wie die Links der Navigation
 .page-footer__consent-button {
     appearance: none;
+    cursor: pointer;
     background-color: transparent;
     border: 0;
-    cursor: pointer;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Sprachwechsel: kleine Flaechen statt Unterstreichung, die aktive Sprache grau gefuellt. Ab 36rem durch eine Linie von
+// der rechtlichen Navigation getrennt.
+.page-footer__language {
+    --navigation-item-padding-x: var(--spacing-8);
+    --navigation-item-padding-y: var(--spacing-4);
+    --navigation-item-line-height: var(--font-line-height-small);
+    --navigation-item-background-color-active: var(--theme-subtle);
+    --navigation-item-text-decoration-active: none;
+
+    display: flex;
+    gap: var(--spacing-16);
+    align-items: center;
+
+    @media (width >= 36rem) {
+        &::before {
+            width: 1px;
+            height: 1.25rem;
+            content: "";
+            background-color: var(--theme-neutral);
+        }
+    }
+}
+
+// Die Eintraege ragen nicht aus der Liste; nur die Liste ragt um das Padding nach rechts, der Text bleibt buendig
+.page-footer__language-list {
+    --navigation-gap: var(--spacing-4);
+
+    flex-flow: row wrap;
+    margin-inline-end: calc(var(--spacing-8) * -1);
+}
+
+.page-footer__language-link {
+    margin-inline: 0;
+    text-transform: uppercase;
+}
+
+.page-footer__language-link[aria-current="true"] {
+    --navigation-item-font-color: var(--theme-text-important);
+    --navigation-item-background-color: var(--theme-neutral);
+    --navigation-item-background-color-active: var(--theme-neutral);
 }

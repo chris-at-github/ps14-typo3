@@ -1,19 +1,9 @@
 // ---------------------------------------------------------------------------------------------------------------------
-// Variables
-// Hoehe und Offset des Headers: siehe --page-header-height und --page-header-offset in bootstrap/_root.scss
-@media (width <= 860px) {
-    :root {
-        --page-header-height: 88px;
-    }
-}
-
-// ---------------------------------------------------------------------------------------------------------------------
 // Block
-// Der Header ist immer fixiert, der Inhalt beginnt mit --page-header-offset (siehe .page in layout/_main.scss). So
-// springt die Seite beim Scrollen nicht. Aufbau: Logo, Meta (Meta-Menue + Sprachwechsel) und Hauptnavigation.
+// Der Header ist immer fixiert und nimmt keinen Platz im Seitenfluss ein: Der Inhalt beginnt mit --page-header-offset
+// (siehe .page in layout/_main.scss), so springt die Seite beim Scrollen nicht. Die Hoehe (--page-header-height) steht
+// in bootstrap/_root.scss. Aufbau: Logo (Wortmarke) und Hauptnavigation.
 .page-header {
-    --page-header-spacing-y: var(--spacing-20); // fester Abstand oben und unten
-
     position: fixed;
     top: 0;
     left: 0;
@@ -30,162 +20,52 @@
 }
 
 .page-header__inner {
+    position: relative; // Bezugsrahmen fuer das Panel der Hauptnavigation (layout/_main-menu.scss)
     display: grid;
-    grid-template-areas:
-        "logo meta"
-        "logo navigation";
+    grid-template-areas: "logo navigation";
     grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--spacing-8) var(--spacing-48);
-    align-content: space-between; // Der Abstand oben und unten ist fest: Ein hoeherer Header vergroessert nur den Abstand zwischen Meta und Hauptnavigation
+    gap: var(--spacing-24);
     align-items: center;
     max-width: var(--container-width-default);
     height: 100%;
     margin-inline: auto;
-    padding-block: var(--page-header-spacing-y);
-
-    @media (width <= 860px) {
-        grid-template-areas: "logo navigation";
-        align-content: center;
-        padding-block: 0;
-    }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Logo
-// Die Flaeche des Logos ist der Hintergrund des Links, das Zeichen im SVG uebernimmt die Schriftfarbe (currentColor)
+// Logo: Wortmarke (Zeichen + Name der Website)
+// Das Zeichen im SVG uebernimmt die Schriftfarbe (currentColor)
 .page-header__logo {
-    display: block;
+    display: flex;
     grid-area: logo;
-    align-self: end; // Unterkante buendig mit der Hauptnavigation (die beiden Zeilen daneben sind hoeher als das Logo)
-    width: 80px;
+    gap: var(--spacing-12);
+    align-items: center;
     color: var(--theme-text-important);
-    background-color: var(--theme-neutral);
-    border-radius: 8%; // Rundung der Logo-Flaeche, sie waechst mit der Groesse des Logos
+    text-decoration: none;
+    border-radius: var(--border-radius-small);
+    transition: color var(--transition-duration);
 
     &:hover,
     &:focus-visible {
-        background-color: var(--theme-neutral-active);
+        color: var(--theme-primary);
     }
 
     &:focus-visible {
         outline: 2px solid var(--theme-outline);
-        outline-offset: 2px;
-    }
-
-    @media (width <= 860px) {
-        align-self: center;
-        width: 64px;
+        outline-offset: var(--spacing-4);
     }
 }
 
 .page-header__logo-object {
     display: block;
-    width: 100%;
-    height: auto;
+    width: auto;
+    height: var(--spacing-32);
 }
 
-// ---------------------------------------------------------------------------------------------------------------------
-// Meta: Meta-Menue + Sprachwechsel
-// Wird doppelt ausgegeben, damit die Tab-Reihenfolge der Darstellung entspricht: --bar steht am Desktop vor der
-// Hauptnavigation, --off-canvas mobil dahinter. Die jeweils andere Kopie ist ausgeblendet.
-.page-header__meta {
-    --navigation-item-font-color: var(--theme-text-muted);
-
-    font-size: var(--font-size-small);
-}
-
-.page-header__meta--bar {
-    display: flex;
-    grid-area: meta;
-    gap: var(--spacing-24);
-    align-items: center;
-    justify-self: end;
-
-    @media (width <= 860px) {
-        display: none;
-    }
-}
-
-.page-header__meta--off-canvas {
-    display: none;
-
-    // Im Off-Canvas: am unteren Rand, Theme muted (data-theme im Template) wie im Footer
-    @media (width <= 860px) {
-        display: flex;
-        flex-direction: column;
-        gap: var(--spacing-16);
-        margin-top: auto;
-        padding: var(--spacing-16) var(--container-spacing-x) var(--spacing-24);
-    }
-}
-
-.page-header__meta-list {
-    // Die Links ragen um ihr Padding (8px) aus der Liste: 24px Abstand ergeben 8px Luft zwischen den Hover-Flaechen
-    --navigation-gap: 0 var(--spacing-24);
-
-    flex-flow: row wrap;
-
-    @media (width <= 860px) {
-        --navigation-gap: var(--spacing-4);
-
-        flex-flow: column nowrap;
-    }
-}
-
-// Aktive Seite: dunkle Schrift statt der gedaempften Farbe der uebrigen Eintraege
-.page-header__meta-link[aria-current="page"] {
-    --navigation-item-font-color: var(--theme-text-important);
-}
-
-// Sprachwechsel: am Desktop durch eine Linie vom Meta-Menue getrennt. Die Linie ist nur so hoch wie der Text
-.page-header__language {
-    display: flex;
-    gap: var(--spacing-24);
-    align-items: center;
-
-    &::before {
-        width: 1px;
-        height: 1em;
-        content: "";
-        background-color: var(--theme-ruler);
-    }
-
-    @media (width <= 860px) {
-        display: block;
-
-        &::before {
-            display: none;
-        }
-
-        // Im Off-Canvas: waagerechte Trennlinie zum Meta-Menue
-        .page-header__meta-navigation + & {
-            padding-top: var(--spacing-16);
-            border-top: 1px solid var(--theme-ruler);
-        }
-    }
-}
-
-.page-header__language-list {
-    --navigation-gap: var(--spacing-4);
-
-    flex-flow: row wrap;
-
-    @media (width <= 860px) {
-        // Die Eintraege ragen nicht aus der Liste: buendig zu den Links des Meta-Menues ausrichten
-        margin-inline: calc(var(--navigation-item-padding-x) * -1);
-    }
-}
-
-.page-header__language-link {
-    --navigation-item-padding-y: var(--spacing-4);
-
-    margin-inline: 0;
-    text-transform: uppercase;
-}
-
-.page-header__language-link[aria-current="true"] {
-    --navigation-item-font-color: var(--theme-text-important);
-    --navigation-item-background-color: var(--theme-subtle);
+.page-header__wordmark {
+    font-family: var(--display-font-family);
+    font-size: var(--display-2-font-size);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--display-line-height);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -195,19 +75,28 @@
 .page-header__navigation {
     --off-canvas-enabled: 0;
 
-    position: relative; // Bezugsrahmen fuer das Dropdown der Hauptnavigation (layout/_main-menu.scss)
     grid-area: navigation;
-    justify-self: start;
+    justify-self: end;
 
-    @media (width <= 860px) {
+    // Die Eintraege der ersten Ebene ragen um ihr Padding nach rechts, der Text bleibt buendig zum Inhalt
+    @media (width >= 48rem) {
+        margin-inline-end: calc(var(--spacing-12) * -1);
+    }
+
+    @media (width < 48rem) {
         --off-canvas-enabled: 1;
-
-        position: static;
-        justify-self: end; // Burger-Button rechts
     }
 }
 
-@media (width <= 860px) {
+// Burger- und Schliessen-Button: Die Flaeche ragt um ihr Padding nach rechts, das Icon bleibt buendig zum Inhalt
+.page-header__toggle,
+.page-header__close {
+    --button-height: 3rem;
+
+    margin-inline-end: calc(var(--spacing-12) * -1);
+}
+
+@media (width < 48rem) {
     // Bis das JavaScript initialisiert ist, bleibt der Inhalt des Off-Canvas ausgeblendet (kein Aufblitzen beim Laden)
     .page-header__navigation:not(.is--initialized) .off-canvas__container {
         display: none;
@@ -215,10 +104,5 @@
 
     .page-header__toggle {
         display: inline-flex;
-    }
-
-    // Ist die zweite Ebene der Hauptnavigation geoeffnet, ist das Meta-Menue ueberdeckt und nicht erreichbar
-    .page-header__navigation:has(.main-menu.is--active) .page-header__meta--off-canvas {
-        visibility: hidden;
     }
 }

@@ -240,6 +240,9 @@ of `00-prompt.md`.
 ## Not covered yet
 
 - Taking the result from Claude Design back into TYPO3. Add it here after the
-  first real run.
+  first real run. Known so far: write the header heights from the result
+  (mobile and desktop, rem) into `--page-header-height` in `_root.scss`
+  (mobile in the Page Header block, desktop in the media query at the end of
+  `:root`).
 - The rendered component page from TYPO3 as an additional export file for
   step 2 (planned, not built yet).

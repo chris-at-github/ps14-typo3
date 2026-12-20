@@ -9,6 +9,9 @@
             <trans-unit id="pages.navigation-layout.card">
                 <target>Karten</target>
             </trans-unit>
+            <trans-unit id="pages.navigation-layout.group">
+                <target>Gruppen (nur Seiten mit Unterseiten, dritte Ebene als Einträge)</target>
+            </trans-unit>
             <trans-unit id="backend-layout.footer.brand">
                 <target>Footer: Marke (Text, Social Media)</target>
             </trans-unit>

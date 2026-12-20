@@ -1,0 +1,48 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:fo="http://typo3.org/ns/Ps14/Foundation/ViewHelpers"
+    data-namespace-typo3-fluid="true">
+    <f:layout name="Default" />
+
+    <f:comment><!-- Breadcrumb: Startseite als Icon, die übrigen Seiten durch einen Pfeil getrennt, die aktuelle Seite als letzter Eintrag. Auf der Startseite (nur ein Eintrag) entfällt die Ausgabe. Seiten mit tx_foundation_breadcrumb_hidden werden übersprungen. --></f:comment>
+    <f:section name="Main">
+        <f:if condition="{navigation -> f:count()} > 1">
+            <f:spaceless>
+                <div class="section section--outer section--layout-0 section--breadcrumb section--space-before-large section--space-after-medium">
+                    <div class="section__inner">
+                        <nav class="breadcrumb" aria-label="{f:translate(key: 'breadcrumb.label', domain: 'ps14_site.messages')}">
+                            <ol class="breadcrumb__list" itemscope itemtype="https://schema.org/BreadcrumbList">
+                                <f:for each="{navigation}" as="item" iteration="iterator">
+                                    <f:if condition="{item.data.tx_foundation_breadcrumb_hidden} == 0">
+                                        <li class="breadcrumb__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                                            <f:if condition="{iterator.isFirst}">
+                                                <f:then>
+                                                    <a class="breadcrumb__link breadcrumb__link--home" href="{item.link}" itemprop="item" aria-label="{f:translate(key: 'breadcrumb.home', domain: 'ps14_site.messages')}">
+                                                        <fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/house.svg" class="breadcrumb__icon" />
+                                                        <meta itemprop="name" content="{item.title}">
+                                                    </a>
+                                                </f:then>
+                                                <f:else>
+                                                    <fo:svg.inline source="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/chevron-right.svg" class="breadcrumb__separator" />
+                                                    <f:if condition="{iterator.isLast}">
+                                                        <f:then>
+                                                            <a class="breadcrumb__link" href="{item.link}" itemprop="item" aria-current="page"><span itemprop="name">{item.title}</span></a>
+                                                        </f:then>
+                                                        <f:else>
+                                                            <a class="breadcrumb__link" href="{item.link}" itemprop="item"><span itemprop="name">{item.title}</span></a>
+                                                        </f:else>
+                                                    </f:if>
+                                                </f:else>
+                                            </f:if>
+                                            <meta itemprop="position" content="{iterator.cycle}">
+                                        </li>
+                                    </f:if>
+                                </f:for>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </f:spaceless>
+        </f:if>
+    </f:section>
+</html>

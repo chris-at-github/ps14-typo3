@@ -1,5 +1,5 @@
-// Der Header ist immer fixiert. Sobald die Seite gescrollt ist, erhält er den Modifier page-header--sticky
-// (abschließende Linie, siehe layout/_header.scss).
+// Der Header ist fixiert: Sobald die Seite gescrollt ist, erhält er den Modifier page-header--sticky (abschließende
+// Linie, siehe layout/_header.scss).
 const header = document.querySelector('.page-header');
 
 if (header !== null) {

@@ -2,7 +2,7 @@
 // HTML
 html {
     // Sprungmarken landen unterhalb des fixierten Headers, nicht dahinter
-    scroll-padding-top: var(--page-header-height);
+    scroll-padding-top: var(--page-header-offset);
 }
 
 body {
@@ -32,8 +32,8 @@ a {
 .page {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    padding-top: var(--page-header-offset); // Der Header ist immer fixiert: Der Inhalt beginnt mit einem festen Abstand
+    min-height: 100dvh;
+    padding-top: var(--page-header-offset); // Der Header ist fixiert: Der Inhalt beginnt mit einem festen Abstand
 }
 
 .page__main {

@@ -193,8 +193,9 @@
     --spacing-grid: var(--spacing-48); // Abstand zwischen Spalten im Grid, z.B. .columns
 
     // -------------------------------------------------------------------------------------------------------------------
-    // Page Header
-    --page-header-height: 152px; // Hoehe des fixierten Headers (mobil: siehe layout/_header.scss)
+    // Page Header: Hoehe des fixierten Headers in rem, mobil hier, Desktop am Ende von :root. Das Design darf die Hoehe
+    // anpassen; die Werte fuer mobil und Desktop werden nach der Designuebergabe hier eingetragen.
+    --page-header-height: 3.5rem;
     --page-header-offset: var(--page-header-height); // Abstand, mit dem der Inhalt unter dem fixierten Header beginnt
 
     // -------------------------------------------------------------------------------------------------------------------
@@ -219,6 +220,12 @@
 
     @media (prefers-reduced-motion: reduce) {
         --transition-duration: 0s;
+    }
+
+    // -------------------------------------------------------------------------------------------------------------------
+    // Page Header: Hoehe des fixierten Headers ab Desktop (siehe oben)
+    @media (width >= 48rem) {
+        --page-header-height: 4.5rem;
     }
 }
 

@@ -24,6 +24,8 @@ geändert werden Markup, Klassen und CSS nach den Regeln unten.
   Zuständen (Hover, Fokus, Disabled, offen/geschlossen).
 - Jedes Modul bei 375 px und 1200 px Fensterbreite.
 - Eine Liste der neuen Komponenten, Module, Modifier, Laufweiten und Themes.
+- Die Höhe des fixierten Headers mobil und ab Desktop in rem
+  (`--page-header-height`), auch wenn sie unverändert bleibt.
 
 ## Seitenaufbau
 
@@ -111,6 +113,7 @@ Jede Seite besteht aus Page > Section > Modul > Komponente.
   (`gap: 15px`), keine neue Variable erfinden.
 - Besondere CSS-Eigenschaften vollständig angeben (z. B.
   `text-underline-offset`, `letter-spacing`, `backdrop-filter`).
+- Keine `em`-Werte; Größen und Abstände in `rem` oder `px`.
 - Keine browserspezifischen Sonderregeln.
 
 ### Variablen
@@ -119,7 +122,12 @@ Jede Seite besteht aus Page > Section > Modul > Komponente.
 |---|---|---|
 | 1 Palette | `--color-*` | Nur in `_root.scss`, nie in Komponenten |
 | 2 Theme | `--theme-*` | Farben aller Komponenten und Module |
-| 3 Komponente | `--<block>-*` | Nur Werte, die sich je Variante oder Zustand ändern |
+| 3 Komponente | `--<block>-*` | Nur Werte, die sich je Einsatz, Variante, Zustand oder Media Query ändern |
+
+- Eine Komponentenvariable nur für eine Eigenschaft, die sich ändert: je nach
+  Einsatz (z. B. im Header oder Footer), je Variante, je Zustand (z. B.
+  Hover) oder per Media Query. Alle anderen Eigenschaften erhalten feste
+  Werte direkt in der Regel.
 
 - Komponentenvariablen auf dem Block selbst definieren (`.button { … }`), mit
   Standardwert aus `--theme-*`.

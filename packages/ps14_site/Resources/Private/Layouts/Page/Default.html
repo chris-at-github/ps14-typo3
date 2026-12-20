@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fo="http://typo3.org/ns/Ps14/Foundation/ViewHelpers" data-namespace-typo3-fluid="true">
+    <f:render partial="Page/Layout/Resources" arguments="{_all}" />
+
+    <a class="skip-link" href="#page-main"><f:translate key="page.skip-link" domain="ps14_site.messages" /></a>
+
+    <fo:format.html>
+        <f:render partial="Page/Layout/Header" section="Main" arguments="{_all}" />
+    </fo:format.html>
+
+    <main class="page__main" id="page-main">
+        <f:render partial="Page/Navigation/Breadcrumb" section="Main" arguments="{_all}" />
+        <f:render section="Main" />
+    </main>
+
+    <fo:format.html>
+        <f:render partial="Page/Layout/Footer" section="Main" arguments="{_all}" />
+    </fo:format.html>
+</html>

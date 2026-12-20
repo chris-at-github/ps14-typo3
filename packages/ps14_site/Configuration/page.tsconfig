@@ -46,4 +46,5 @@ TCEFORM.tt_content {
 TCEFORM.pages.tx_foundation_navigation_layout.addItems {
   listing = LLL:EXT:ps14_site/Resources/Private/Language/locallang_tca.xlf:pages.navigation-layout.listing
   card = LLL:EXT:ps14_site/Resources/Private/Language/locallang_tca.xlf:pages.navigation-layout.card
+  group = LLL:EXT:ps14_site/Resources/Private/Language/locallang_tca.xlf:pages.navigation-layout.group
 }

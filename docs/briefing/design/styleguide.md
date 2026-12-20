@@ -47,7 +47,10 @@ Eigene Inhaltselemente dürfen ergänzt werden, wenn sie zum Projekt passen.
 
 Jede Seite besteht aus Page > Section > Modul > Komponente:
 
-- **Page:** Seitenrahmen mit Header, Hauptbereich und Footer.
+- **Page:** Seitenrahmen mit Header, Hauptbereich und Footer. Der Header ist
+  immer fixiert, der Inhalt beginnt mit einem festen Abstand darunter. Seine
+  Höhe (`--page-header-height` in `_root.scss`) darf das Design anpassen,
+  mobil und Desktop auch unterschiedlich.
 - **Section:** seitenbreiter Bereich mit Abstand, Laufweite und Theme. Eine
   Seite ist eine Folge von Sections.
 - **Modul:** ein Inhaltsblock mit eigenem Layout, z. B. Intro, Text mit Bild,

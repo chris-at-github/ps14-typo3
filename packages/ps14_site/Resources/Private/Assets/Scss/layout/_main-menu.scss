@@ -1,69 +1,91 @@
 // ---------------------------------------------------------------------------------------------------------------------
 // Block
-// Hauptnavigation im Seiten-Header mit zwei Ebenen. Die Eintraege sind navigation-items
+// Hauptnavigation im Seiten-Header mit bis zu drei Ebenen. Die Eintraege sind navigation-items
 // (components/_navigation-item.scss). Eintraege mit Unterseiten sind ein Button, der die zweite Ebene oeffnet:
-// am Desktop als Dropdown unter dem Header, im Off-Canvas faehrt sie von rechts ein (Js/components/main-menu.js).
+// am Desktop als Panel unter dem Header, im Off-Canvas faehrt sie von rechts ein (Js/components/main-menu.js).
 .main-menu {
     --main-menu-transition-duration: var(--transition-duration);
-    --main-menu-closed-translate: 0 -8px; // Startframe der zweiten Ebene (Dropdown): leicht nach oben versetzt ...
+    --main-menu-closed-translate: 0 -0.5rem; // Startframe der zweiten Ebene (Panel): leicht nach oben versetzt ...
     --main-menu-closed-opacity: 0; // ... und transparent
-    --main-menu-column-width: 300px; // Breite einer Spalte des Dropdowns (Unterseiten bzw. Inhalte)
+    --main-menu-column-width: 20rem; // Breite einer Spalte des Panels ohne Gruppen (Unterseiten bzw. Inhalte)
 
     display: flex;
     gap: var(--spacing-8);
     list-style: none;
 
-    @media (width <= 860px) {
+    @media (width < 48rem) {
         --main-menu-closed-translate: 100% 0; // Startframe im Off-Canvas: rechts ausserhalb
         --main-menu-closed-opacity: 1;
 
         flex-direction: column;
         gap: 0;
-        padding-block: var(--spacing-8) var(--spacing-24);
+        padding: var(--spacing-8) var(--container-spacing-x) var(--spacing-48);
+    }
+}
+
+// Off-Canvas: Trennlinie unter jedem Eintrag der ersten Ebene
+@media (width < 48rem) {
+    .main-menu__item {
+        border-bottom: 1px solid var(--theme-ruler);
     }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Erste Ebene
-// Die Eintraege ragen nicht aus der Liste: Ihre Flaeche ist bei Hover und Fokus immer vollstaendig sichtbar
+// Am Desktop ohne Hover-Flaeche: Hover und geoeffnete Ebene zeigen eine Linie unter dem Eintrag, die aktive Seite bzw.
+// der aktive Bereich eine kraeftigere. Die Linie ist ein eigenes Element, damit sie gerade bleibt (der Eintrag selbst
+// ist rundum abgerundet).
 .main-menu__link {
-    --navigation-item-padding-x: var(--spacing-16);
+    --navigation-item-padding-x: var(--spacing-12);
+    --navigation-item-background-color-active: transparent;
 
+    position: relative;
     margin-inline: 0;
-    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-semibold);
+    transition: color var(--transition-duration);
 
-    @media (width <= 860px) {
-        --navigation-item-padding-x: calc(var(--container-spacing-x) - 3px); // abzueglich der Linie am linken Rand
-        --navigation-item-padding-y: var(--spacing-12);
-
-        border-left: 3px solid transparent;
-        border-radius: 0;
-
-        // Der Eintrag reicht bis an den Rand des Off-Canvas: Die Outline liegt innen, sonst wird sie abgeschnitten
-        &:focus-visible {
-            outline-offset: -2px;
+    @media (width >= 48rem) {
+        &::after {
+            position: absolute;
+            inset: auto var(--navigation-item-padding-x) 0;
+            height: 2px;
+            content: "";
+            background-color: transparent;
+            transition: background-color var(--transition-duration);
         }
+
+        &:hover::after,
+        &:focus-visible::after,
+        &[aria-expanded="true"]::after {
+            background-color: var(--theme-border);
+        }
+    }
+
+    // Off-Canvas: Die Eintraege spannen sich ohne Flaeche ueber die volle Breite, nur die Schrift wird dunkler
+    @media (width < 48rem) {
+        --navigation-item-padding-x: 0;
+        --navigation-item-padding-y: var(--spacing-16);
+
+        font-size: var(--display-3-font-size);
     }
 }
 
-// Aktive Seite bzw. aktiver Bereich: am Desktop eine Linie unter dem Eintrag, im Off-Canvas am linken Rand.
-// Die Linie ist ein eigenes Element, damit sie gerade bleibt (der Eintrag selbst ist rundum abgerundet).
+.main-menu__link[aria-expanded="true"] {
+    color: var(--theme-text-important);
+}
+
+// Aktive Seite bzw. aktiver Bereich: dunkle Schrift, am Desktop zusaetzlich die kraeftige Linie unter dem Eintrag
 .main-menu__link--active,
 .main-menu__link[aria-current="page"] {
-    @media (width > 860px) {
-        position: relative;
+    color: var(--theme-text-important);
 
-        &::after {
-            position: absolute;
-            inset: auto calc(var(--navigation-item-padding-x) - 1px) 0; // ragt je 1px ueber den Text hinaus
-            height: 2px;
-            content: "";
-            background-color: var(--theme-text-important);
+    @media (width >= 48rem) {
+        &::after,
+        &:hover::after,
+        &:focus-visible::after,
+        &[aria-expanded="true"]::after {
+            background-color: var(--theme-border-active);
         }
-    }
-
-    @media (width <= 860px) {
-        border-left-color: var(--theme-text-important);
     }
 }
 
@@ -74,15 +96,9 @@
     appearance: none;
     cursor: pointer;
     background-color: transparent;
-    border-top: 0;
-    border-right: 0;
-    border-bottom: 0;
+    border: 0;
 
-    @media (width > 860px) {
-        border-left: 0;
-    }
-
-    @media (width <= 860px) {
+    @media (width < 48rem) {
         justify-content: space-between;
         width: 100%;
         text-align: left;
@@ -92,18 +108,32 @@
 // Indikator fuer die zweite Ebene: zeigt am Desktop nach unten (geoeffnet nach oben), im Off-Canvas nach rechts
 .main-menu__indicator {
     flex-shrink: 0;
-    width: 16px;
-    height: 16px;
+    width: 1rem;
+    height: 1rem;
     transition: rotate var(--main-menu-transition-duration) ease;
 
-    @media (width <= 860px) {
-        width: 20px;
-        height: 20px;
+    // Off-Canvas: Der Pfeil zeigt nach rechts (die Ebene faehrt von rechts ein) und erhaelt bei Hover und Fokus eine
+    // Flaeche; sie ragt um ihr Padding aus der Zeile, der Pfeil bleibt buendig zum Inhalt
+    @media (width < 48rem) {
+        box-sizing: content-box;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin: calc(var(--spacing-12) * -1) calc(var(--spacing-12) * -1) calc(var(--spacing-12) * -1) 0;
+        padding: var(--spacing-12);
+        border-radius: var(--border-radius-default);
         rotate: -90deg;
+        transition: background-color var(--main-menu-transition-duration);
     }
 }
 
-@media (width > 860px) {
+@media (width < 48rem) {
+    .main-menu__toggle:hover .main-menu__indicator,
+    .main-menu__toggle:focus-visible .main-menu__indicator {
+        background-color: var(--theme-subtle);
+    }
+}
+
+@media (width >= 48rem) {
     .main-menu__toggle[aria-expanded="true"] .main-menu__indicator {
         rotate: 180deg;
     }
@@ -112,35 +142,56 @@
 // ---------------------------------------------------------------------------------------------------------------------
 // Zweite Ebene
 // Position und Deckkraft (translate, opacity) setzt das JavaScript als Inline-Style, das SCSS liefert die Transition.
-// Desktop: Dropdown unter dem Header, linksbuendig mit der Hauptnavigation (.page-header__navigation ist der
-// Bezugsrahmen). Es ist zwei Spalten breit: Unterseiten in zwei Spalten oder Unterseiten + Inhalte.
+// Desktop: Panel unter dem Header, rechtsbuendig mit dem Inhalt des Headers (.page-header__inner ist der
+// Bezugsrahmen). Mit Gruppen (--wide) ist es so breit wie der Inhalt des Headers.
+// Die Eintraege zeigen das Icon ohne Kachel und erhalten bei Hover und Fokus eine Flaeche.
 .main-menu__container {
+    --navigation-item-gap: var(--spacing-12);
+    --navigation-item-padding-x: var(--spacing-12);
+    --navigation-item-padding-y: var(--spacing-12);
+    --navigation-item-icon-size: 1.25rem;
+    --navigation-item-icon-padding: 0;
+    --navigation-item-font-color: var(--theme-text-important);
+    --navigation-item-background-color-active: var(--theme-surface);
+    --navigation-item-icon-color: var(--theme-text-important);
+    --navigation-item-icon-background-color: transparent;
+    --navigation-item-icon-background-color-active: transparent;
+    --navigation-item-description-color-active: var(--theme-text-muted);
+    --navigation-item-current-title-decoration: underline 2px var(--theme-border-active);
+
     position: absolute;
-    top: calc(100% + var(--page-header-spacing-y)); // Unterkante des Headers
-    left: 0;
+    top: calc(100% + var(--spacing-8)); // knapp unter dem Header
+    right: 0;
     z-index: 1;
     width: max-content;
-    max-height: calc(100dvh - var(--page-header-height));
+    max-height: calc(100dvh - var(--page-header-height) - var(--spacing-16));
     overflow: auto;
     overscroll-behavior: contain;
     font-size: var(--font-size-default);
     background-color: var(--theme-background);
     border: 1px solid var(--theme-ruler);
-    border-radius: var(--border-radius-default);
+    border-radius: var(--border-radius-large);
     transition:
         translate var(--main-menu-transition-duration) ease,
         opacity var(--main-menu-transition-duration) ease;
 
     // Off-Canvas: Die Ebene ueberdeckt den Inhalt des Off-Canvas unterhalb von dessen Header (Logo, Close-Button)
-    @media (width <= 860px) {
+    @media (width < 48rem) {
         position: fixed;
         top: var(--page-header-height);
         right: 0;
-        left: auto;
         width: var(--off-canvas-width);
         height: calc(100dvh - var(--page-header-height));
+        max-height: none;
         border: 0;
         border-radius: 0;
+    }
+}
+
+@media (width >= 48rem) {
+    .main-menu__container--wide {
+        left: 0;
+        width: auto;
     }
 }
 
@@ -153,7 +204,7 @@
 .main-menu__header {
     display: none;
 
-    @media (width <= 860px) {
+    @media (width < 48rem) {
         display: flex;
         padding: var(--spacing-8) var(--container-spacing-x) 0;
     }
@@ -161,12 +212,12 @@
 
 .main-menu__back {
     --button-padding: 0 var(--spacing-16) 0 var(--spacing-8);
-    --button-icon-object-size: 20px;
+    --button-icon-object-size: 1.25rem;
 
     gap: var(--spacing-4);
 }
 
-// Aufbau: Navigation (uebergeordneter Punkt + Unterseiten) und optional die Spalte fuer Inhalte
+// Aufbau: Navigation (Unterseiten bzw. Gruppen) und optional die Spalte fuer Inhalte
 .main-menu__body {
     display: grid;
     grid-template-areas: "navigation";
@@ -174,10 +225,10 @@
 
     &:has(.main-menu__content) {
         grid-template-areas: "navigation content";
-        grid-template-columns: auto auto;
+        grid-template-columns: minmax(0, 1fr) auto;
     }
 
-    @media (width <= 860px) {
+    @media (width < 48rem) {
         &:has(.main-menu__content) {
             grid-template-areas:
                 "navigation"
@@ -188,75 +239,159 @@
 }
 
 .main-menu__navigation {
-    display: flex;
-    flex-direction: column;
     grid-area: navigation;
-    padding: var(--spacing-24);
+    padding: var(--spacing-8) var(--spacing-20); // Hover-Flaechen der Eintraege rundum 8px vom Rand, Text bei 20px
 
-    @media (width <= 860px) {
+    @media (width < 48rem) {
         padding: var(--spacing-16) var(--container-spacing-x) var(--spacing-24);
     }
 }
 
-// Uebergeordneter Punkt: Der Eintrag der ersten Ebene oeffnet nur die zweite Ebene, hier ist er als Link erreichbar.
-// Groesse und Abstand kommen von der Ueberschrift (heading heading--layout-3, components/_heading.scss).
-.main-menu__parent {
-    display: block;
-    align-self: start;
-    color: var(--theme-text);
-    text-decoration: none;
-    border-radius: var(--border-radius-default);
-
-    &:hover,
-    &:focus-visible {
-        color: var(--theme-text-important);
-        text-decoration: underline;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 4px;
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--theme-outline);
-        outline-offset: 2px;
+// Gruppen: Der Gruppentitel (Text ohne Flaeche) steht oben wie links bei 20px
+.main-menu__container--wide .main-menu__navigation {
+    @media (width >= 48rem) {
+        padding-top: var(--spacing-20);
     }
 }
 
-// Unterseiten: am Desktop in zwei Spalten, neben der Spalte fuer Inhalte in einer.
-// Darstellung der Eintraege: einfache Liste oder "listing" (Icon, Titel, Beschreibung), siehe Main.html
+// Unterseiten ohne Gruppen: eine Spalte. Zeilen ohne Abstand: Das Padding der Eintraege (je --spacing-12) ergibt 24px
+// zwischen den Texten, die Hover-Flaechen stossen aneinander.
 .main-menu__list {
-    --navigation-gap: var(--spacing-4) var(--spacing-32);
+    --navigation-gap: 0 var(--spacing-32);
 
     display: grid;
-    grid-template-columns: repeat(2, var(--main-menu-column-width));
+    grid-template-columns: var(--main-menu-column-width);
 
-    @media (width <= 860px) {
+    @media (width < 48rem) {
         grid-template-columns: minmax(0, 1fr);
     }
 }
 
-@media (width > 860px) {
-    .main-menu__body:has(.main-menu__content) .main-menu__list {
-        grid-template-columns: var(--main-menu-column-width);
+// Off-Canvas: Die Eintraege stehen ohne Abstand untereinander, getrennt durch eine dezente Linie
+@media (width < 48rem) {
+    .main-menu__list {
+        --navigation-gap: 0;
+    }
+
+    .main-menu__entry + .main-menu__entry {
+        border-top: 1px solid var(--theme-subtle);
     }
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// Gruppen (Navigation > Layout "group"): Die erste Gruppe ist doppelt so breit und zeigt ihre Eintraege in zwei Spalten
+.main-menu__groups {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--spacing-32);
+
+    @media (width < 48rem) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-flow: row;
+    }
+}
+
+.main-menu__group-title {
+    margin-bottom: var(--spacing-16);
+    font-size: var(--font-size-small);
+    line-height: var(--font-line-height-small);
+    color: var(--theme-text-muted);
+}
+
+.main-menu__group .main-menu__list {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (width >= 48rem) {
+    .main-menu__group--columns .main-menu__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // Spalte fuer Inhalte: Inhaltselemente aus dem Seitenfeld "Navigation > Inhalte" (tx_foundation_navigation_content)
 .main-menu__content {
     // Die Inhaltselemente (.section--outer) erhalten hier keinen eigenen Seitenabstand
     --container-spacing-x: 0;
 
     grid-area: content;
-    padding: var(--spacing-24); // Hintergrund: Theme muted (data-theme im Template)
+    padding: var(--spacing-32); // Hintergrund: Theme muted (data-theme im Template)
 
-    @media (width > 860px) {
-        width: calc(var(--main-menu-column-width) + var(--spacing-24) * 2);
+    @media (width >= 48rem) {
+        width: calc(var(--main-menu-column-width) + var(--spacing-32) * 2);
     }
+
+    @media (width < 48rem) {
+        padding: var(--spacing-24) var(--container-spacing-x);
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Fusszeile: Link auf die Seite der ersten Ebene (deren Eintrag oeffnet nur die zweite Ebene)
+.main-menu__footer {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-20); // Text buendig mit den Eintraegen; Hintergrund: Theme muted (data-theme im Template)
+
+    // Off-Canvas: abgerundete Flaeche am Ende der Ebene, buendig mit den Flaechen der Eintraege
+    @media (width < 48rem) {
+        margin: 0 calc(var(--container-spacing-x) - var(--spacing-12)) var(--spacing-24);
+        padding: var(--spacing-16) var(--spacing-12);
+        border-radius: var(--border-radius-default);
+    }
+}
+
+.main-menu__more {
+    display: inline-flex;
+    gap: var(--spacing-12);
+    align-items: center;
+    font-size: var(--font-size-default);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--font-line-height-small);
+    color: var(--theme-text-important);
+    text-decoration: none;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25rem;
+    border-radius: var(--border-radius-small);
+
+    &:hover,
+    &:focus-visible {
+        color: var(--theme-text-important);
+        text-decoration-line: underline;
+        text-decoration-color: var(--theme-border);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--theme-outline);
+        outline-offset: var(--spacing-4);
+    }
+}
+
+.main-menu__more-icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.main-menu__more-arrow {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin-left: calc(var(--spacing-4) * -1);
+    transition: transform var(--transition-duration);
+}
+
+.main-menu__more:hover .main-menu__more-arrow,
+.main-menu__more:focus-visible .main-menu__more-arrow {
+    transform: translateX(var(--spacing-4));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // State: zweite Ebene im Off-Canvas geoeffnet
 // Die erste Ebene ist ueberdeckt und deshalb weder per Tastatur noch per Screenreader erreichbar
-@media (width <= 860px) {
+@media (width < 48rem) {
     .main-menu.is--active > .main-menu__item > .main-menu__link {
         visibility: hidden;
     }

@@ -12,14 +12,17 @@
 //   --navigation-item-description-color       (--theme-text-muted)      -active (--theme-text)
 //   --navigation-item-icon-color              (--theme-text)            -active (--theme-text-important)
 //   --navigation-item-icon-background-color   (--theme-subtle)          -active (--theme-subtle-active)
+//   --navigation-item-text-decoration-active  (none)                    Unterstreichung bei Hover und Fokus, z. B.
+//                                                                        underline 1px <Farbe> (einfache Links im Footer)
+//   --navigation-item-current-title-decoration (none)                   Unterstreichung des Titels der aktuellen Seite
+//                                                                        (listing), z. B. underline 2px <Farbe>
 :root {
     --navigation-item-gap: var(--spacing-12);
     --navigation-item-padding-x: var(--spacing-8);
     --navigation-item-padding-y: var(--spacing-8);
     --navigation-item-line-height: var(--font-line-height-small);
-    --navigation-item-current-font-weight: var(--font-weight-semibold);
     --navigation-item-icon-size: 24px;
-    --navigation-item-size: 44px; // Kantenlaenge der Icon-Kachel (navigation-item--icon)
+    --navigation-item-icon-padding: var(--spacing-8); // Abstand des Icons zum Rand der Icon-Kachel (listing)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -36,17 +39,19 @@
     color: var(--navigation-item-font-color, var(--theme-text));
     background-color: var(--navigation-item-background-color, transparent);
     text-decoration: none;
+    text-underline-offset: 0.25rem;
     border-radius: var(--border-radius-default);
 }
 
 .navigation-item[aria-current="page"] {
-    font-weight: var(--navigation-item-current-font-weight);
+    font-weight: var(--font-weight-semibold);
 }
 
 .navigation-item:hover,
 .navigation-item:focus-visible {
     color: var(--navigation-item-font-color-active, var(--theme-text-important));
     background-color: var(--navigation-item-background-color-active, var(--theme-subtle));
+    text-decoration: var(--navigation-item-text-decoration-active, none);
 }
 
 .navigation-item:focus-visible {
@@ -63,16 +68,13 @@
 // ---------------------------------------------------------------------------------------------------------------------
 // Variant: Listing (Icon-Kachel, Titel und Beschreibung)
 .navigation-item--listing {
-    --navigation-item-gap: var(--spacing-16);
-    --navigation-item-line-height: var(--font-line-height);
-
     display: grid;
     grid-template-areas:
         "title"
         "description";
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    row-gap: 0;
+    row-gap: var(--spacing-4);
 
     &:has(.navigation-item__icon) {
         grid-template-areas:
@@ -89,7 +91,7 @@
     .navigation-item__icon {
         box-sizing: content-box;
         grid-area: icon;
-        padding: var(--spacing-8);
+        padding: var(--navigation-item-icon-padding);
         color: var(--navigation-item-icon-color, var(--theme-text));
         background-color: var(--navigation-item-icon-background-color, var(--theme-subtle));
         border-radius: var(--border-radius-default);
@@ -99,17 +101,23 @@
         grid-area: title;
         align-self: end;
         font-weight: var(--font-weight-semibold);
-        line-height: var(--display-line-height);
+        line-height: var(--font-line-height-small);
     }
 
     .navigation-item__title:last-child {
         align-self: center;
     }
 
+    &[aria-current="page"] .navigation-item__title {
+        text-decoration: var(--navigation-item-current-title-decoration, none);
+        text-underline-offset: 0.25rem;
+    }
+
     .navigation-item__description {
         grid-area: description;
         align-self: start;
         font-size: var(--font-size-small);
+        line-height: var(--font-line-height-small);
         color: var(--navigation-item-description-color, var(--theme-text-muted));
     }
 
@@ -132,8 +140,8 @@
 
     position: relative;
     justify-content: center;
-    width: var(--navigation-item-size);
-    height: var(--navigation-item-size);
+    width: 44px; // Kantenlaenge der Icon-Kachel
+    height: 44px;
     margin-inline: 0;
     padding: 0;
     color: var(--navigation-item-icon-color, var(--theme-text));

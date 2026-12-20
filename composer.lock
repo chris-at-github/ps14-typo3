@@ -2366,16 +2366,16 @@
         },
         {
             "name": "ps14/ps14_component",
-            "version": "14.0.0",
+            "version": "14.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/chris-at-github/ps14-component.git",
-                "reference": "479c4423d83457effc22bbd6c6f5d7e345e8e9e6"
+                "reference": "7ea96305e9e5f73de1f31d681c1fbd85c462247c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/chris-at-github/ps14-component/zipball/479c4423d83457effc22bbd6c6f5d7e345e8e9e6",
-                "reference": "479c4423d83457effc22bbd6c6f5d7e345e8e9e6",
+                "url": "https://api.github.com/repos/chris-at-github/ps14-component/zipball/7ea96305e9e5f73de1f31d681c1fbd85c462247c",
+                "reference": "7ea96305e9e5f73de1f31d681c1fbd85c462247c",
                 "shasum": ""
             },
             "require": {
@@ -2416,10 +2416,10 @@
                 "fluid"
             ],
             "support": {
-                "source": "https://github.com/chris-at-github/ps14-component/tree/14.0.0",
+                "source": "https://github.com/chris-at-github/ps14-component/tree/14.1.0",
                 "issues": "https://github.com/chris-at-github/ps14-component/issues"
             },
-            "time": "2026-11-19T21:13:35+00:00"
+            "time": "2026-12-20T20:06:33+00:00"
         },
         {
             "name": "ps14/ps14_container",

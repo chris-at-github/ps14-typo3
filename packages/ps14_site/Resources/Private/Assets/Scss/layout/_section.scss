@@ -102,6 +102,11 @@
         }
     }
 
+    // Element direkt nach der Breadcrumb: Den Abstand dazwischen setzt die Breadcrumb (section--space-after-medium)
+    & > .section--breadcrumb + .section--space-before-auto .section__inner {
+        margin-top: 0;
+    }
+
     // letztes Element auf der Seite erhält Abstand nach unten -> damit es nicht am Footer klebt (wenn Abstand auf Auto)
     & > .section--space-after-auto:last-child {
         padding-bottom: 0.1px;
